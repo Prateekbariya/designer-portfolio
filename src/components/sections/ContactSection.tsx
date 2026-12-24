@@ -92,7 +92,7 @@ export const ContactSection: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="bg-[#F7F7F5] text-[#111318] py-24 md:py-32">
+    <section id="contact" className="mesh-light text-[#111318] py-24 md:py-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="08"
@@ -105,7 +105,7 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Contact Details Panel */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#E2E4E9] space-y-5">
+            <div className="p-6 sm:p-7 rounded-3xl glass-light space-y-5">
               <h3 className="font-display text-xl font-semibold">Direct Details</h3>
 
               <div className="space-y-4 text-sm">
@@ -184,7 +184,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Social Links */}
-            <div className="p-6 rounded-3xl bg-white border border-[#E2E4E9]">
+            <div className="p-6 rounded-3xl glass-light">
               <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block mb-4">
                 Portfolio &amp; Social Profiles
               </span>
@@ -226,7 +226,7 @@ export const ContactSection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2E4E9] space-y-5 shadow-sm"
+            className="lg:col-span-7 p-6 sm:p-8 rounded-3xl glass-light space-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>

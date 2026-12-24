@@ -25,8 +25,12 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({ onSelectProjec
   return (
     <section
       id="branding"
-      className="bg-[#FFFFFF] text-[#111318] py-24 md:py-32 border-t border-[#E2E4E9]"
+      className="bg-[#FFFFFF] text-[#111318] py-24 md:py-32 border-t border-[#E2E4E9] relative overflow-hidden"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-[#2563EB]/10 blur-[110px]"
+      />
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="06"
@@ -54,7 +58,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({ onSelectProjec
               key={project.id}
               delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-[#F7F7F5] border border-[#E2E4E9] hover:border-[#111318] transition-colors flex flex-col cursor-pointer"
+              className="group rounded-2xl overflow-hidden glass-light hover:border-[#2563EB]/50 transition-colors flex flex-col cursor-pointer"
             >
               <div className="aspect-[4/3] overflow-hidden border-b border-[#E2E4E9]">
                 <MockupPlate

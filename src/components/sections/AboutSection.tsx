@@ -7,7 +7,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="bg-[#F7F7F5] text-[#111318] py-24 md:py-32">
+    <section id="about" className="mesh-light text-[#111318] py-24 md:py-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="01"
@@ -49,7 +49,7 @@ export const AboutSection: React.FC = () => {
               )}
             </div>
 
-            <div className="mt-4 p-4 rounded-2xl bg-white border border-[#E2E4E9] flex items-center justify-between gap-3">
+            <div className="mt-4 p-4 rounded-2xl glass-light flex items-center justify-between gap-3">
               <div>
                 <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block">
                   Experience
@@ -67,7 +67,7 @@ export const AboutSection: React.FC = () => {
           {/* Details & Skills */}
           <div className="lg:col-span-8 space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="p-6 rounded-2xl bg-white border border-[#E2E4E9] md:col-span-2">
+              <div className="p-6 rounded-2xl glass-light md:col-span-2">
                 <div className="flex items-center gap-2.5 text-[#2563EB] mb-3">
                   <Sparkles className="w-4 h-4" />
                   <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em]">
@@ -79,7 +79,7 @@ export const AboutSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-[#E2E4E9]">
+              <div className="p-6 rounded-2xl glass-light">
                 <div className="flex items-center gap-2.5 text-[#2563EB] mb-3">
                   <Compass className="w-4 h-4" />
                   <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em]">
@@ -91,7 +91,7 @@ export const AboutSection: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-white border border-[#E2E4E9]">
+              <div className="p-6 rounded-2xl glass-light">
                 <div className="flex items-center gap-2.5 text-[#2563EB] mb-3">
                   <CheckCircle2 className="w-4 h-4" />
                   <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em]">
@@ -109,7 +109,7 @@ export const AboutSection: React.FC = () => {
               {skillGroups.map((group) => (
                 <div
                   key={group.group}
-                  className="p-6 rounded-2xl bg-white border border-[#E2E4E9]"
+                  className="p-6 rounded-2xl glass-light"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
                     <h3 className="font-display text-lg font-semibold text-[#111318]">

@@ -1,122 +1,73 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, ArrowDown } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDownRight, ArrowUpRight, ArrowDown, Sparkles, Box } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
-import { MockupPlate } from '../ui/MockupPlate';
 import { MagneticButton } from '../ui/MagneticButton';
+import { ThreeHeroScene } from '../ui/ThreeHeroScene';
 
-const heroPreviewItems = [
-  {
-    code: 'PH-01',
-    title: 'CardioGuard RX Line',
-    subtitle: 'Pharmaceutical Packaging',
-    variant: 'carton-box' as const,
-    discipline: 'pharmaceutical' as const,
-    href: '#pharmaceutical',
-  },
-  {
-    code: 'CS-03',
-    title: 'Aura Serum 10%',
-    subtitle: 'Luxury Skincare Label',
-    variant: 'dropper-bottle' as const,
-    discipline: 'cosmetics' as const,
-    href: '#cosmetics',
-  },
-  {
-    code: 'NT-02',
-    title: 'PeakForm Whey',
-    subtitle: 'Nutraceutical Tub',
-    variant: 'protein-tub' as const,
-    discipline: 'nutraceutical' as const,
-    href: '#nutraceutical',
-  },
-  {
-    code: 'SM-02',
-    title: '5-Slide Carousel',
-    subtitle: 'Social Media Creative',
-    variant: 'ig-carousel' as const,
-    discipline: 'social-media' as const,
-    href: '#social-media',
-  },
+const quickDisciplines = [
+  { code: '01', label: 'Pharmaceutical', href: '#pharmaceutical', note: 'Cartons · Labels' },
+  { code: '02', label: 'Nutraceutical', href: '#nutraceutical', note: 'Tubs · Pouches' },
+  { code: '03', label: 'Cosmetics', href: '#cosmetics', note: 'Serums · Perfume' },
+  { code: '04', label: 'Social Media', href: '#social-media', note: 'Posts · Carousels' },
 ];
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Scroll-linked parallax transforms
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const colLeftY = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const colRightY = useTransform(scrollYProgress, [0, 1], [0, 70]);
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 44]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.25]);
-
-  // Ambient cursor spotlight inside hero
-  const rawX = useMotionValue(50);
-  const rawY = useMotionValue(40);
-  const spotX = useSpring(rawX, { stiffness: 120, damping: 24 });
-  const spotY = useSpring(rawY, { stiffness: 120, damping: 24 });
-  const spotlightBg = useTransform(
-    [spotX, spotY],
-    ([x, y]) =>
-      `radial-gradient(640px circle at ${x}% ${y}%, rgba(37, 99, 235, 0.16), transparent 60%)`
-  );
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    rawX.set(((e.clientX - rect.left) / rect.width) * 100);
-    rawY.set(((e.clientY - rect.top) / rect.height) * 100);
-  };
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.18]);
+  const floatCardsY = useTransform(scrollYProgress, [0, 1], [0, -64]);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      onMouseMove={handleMouseMove}
-      className="relative min-h-screen bg-[#0F1115] text-[#F7F7F5] surface-grain flex items-center pt-28 pb-20 overflow-hidden"
+      className="relative min-h-screen mesh-dark text-[#F8FAFC] flex items-center pt-28 pb-24 lg:pb-20 overflow-hidden"
     >
-      {/* Dynamic cursor spotlight */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ background: spotlightBg }}
-      />
+      {/* Real Interactive 3D WebGL Sculpture */}
+      <ThreeHeroScene />
 
-      {/* Futuristic ambient orb */}
+      {/* Subtle gradient readability vignette on left for desktop */}
       <div
-        className="absolute -top-32 right-0 w-[560px] h-[560px] rounded-full bg-[#2563EB]/12 blur-[130px] pointer-events-none"
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090E]/88 via-[#07090E]/42 to-transparent z-[1]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#07090E] to-transparent z-[1]"
       />
 
-      {/* Subtle architectural corner reticle marks */}
+      {/* Futuristic corner reticle marks */}
       <span
         aria-hidden="true"
-        className="hidden lg:block absolute top-24 left-8 w-5 h-5 border-t border-l border-[#3B82F6]/40 pointer-events-none"
+        className="hidden lg:block absolute top-24 left-8 w-5 h-5 border-t border-l border-[#38BDF8]/50 z-10 pointer-events-none"
       />
       <span
         aria-hidden="true"
-        className="hidden lg:block absolute bottom-10 right-8 w-5 h-5 border-b border-r border-[#3B82F6]/40 pointer-events-none"
+        className="hidden lg:block absolute bottom-10 right-8 w-5 h-5 border-b border-r border-[#38BDF8]/50 z-10 pointer-events-none"
       />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Copy Column with scroll fade/drift */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left Copy Column */}
           <motion.div
             style={{ y: copyY, opacity: copyOpacity }}
-            className="lg:col-span-6 space-y-7"
+            className="lg:col-span-7 space-y-6 sm:space-y-7"
           >
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-[#262A34] bg-[#161920]/90 backdrop-blur-sm"
+              className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-pill"
             >
-              <span className="w-2 h-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6] animate-pulse" />
-              <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#A3A8B4]">
-                {siteConfig.designerName} · {siteConfig.professionalTitle}
+              <span className="w-2 h-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8] animate-pulse" />
+              <span className="font-mono-meta text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#E2E8F0]">
+                {siteConfig.professionalTitle}
               </span>
             </motion.div>
 
@@ -124,44 +75,36 @@ export const HeroSection: React.FC = () => {
               <motion.h1
                 initial={{ y: '108%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-4xl sm:text-5xl xl:text-[64px] font-semibold tracking-[-0.035em] leading-[1.04] text-white"
+                transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-4xl sm:text-5xl xl:text-[68px] font-semibold tracking-[-0.035em] leading-[1.02] text-white"
               >
                 {siteConfig.heroHeadline.replace('Stand Out.', '')}
-                <span className="font-serif-editorial italic font-normal text-[#3B82F6]">
+                <span className="font-serif-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#38BDF8] to-[#93C5FD]">
                   Stand Out.
                 </span>
               </motion.h1>
             </div>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-[#C4C9D4] leading-relaxed max-w-xl"
+              transition={{ duration: 0.7, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl"
             >
               {siteConfig.heroSubtext}
             </motion.p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm text-[#8B92A2] leading-relaxed max-w-lg"
-            >
-              {siteConfig.heroIntro}
-            </motion.p>
-
+            {/* Glass CTA Row */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-4 pt-2"
+              transition={{ duration: 0.7, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap items-center gap-3.5 pt-1"
             >
               <MagneticButton>
                 <a
                   href="#portfolio"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-colors shadow-lg shadow-[#2563EB]/25"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-sm font-medium transition-all shadow-[0_0_30px_rgba(37,99,235,0.45)]"
                 >
                   View My Work
                   <ArrowDownRight className="w-4 h-4" />
@@ -170,7 +113,7 @@ export const HeroSection: React.FC = () => {
               <MagneticButton>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#343A47] bg-[#161920] hover:bg-white hover:text-[#111318] text-white text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-pill hover:bg-white hover:text-[#07090E] text-white text-sm font-medium transition-all"
                 >
                   Let&apos;s Work Together
                   <ArrowUpRight className="w-4 h-4" />
@@ -178,111 +121,85 @@ export const HeroSection: React.FC = () => {
               </MagneticButton>
             </motion.div>
 
-            {/* Discipline micro-strip + scroll cue */}
+            {/* Floating Glass Discipline Selector */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 1.32 }}
+              className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"
+            >
+              {quickDisciplines.map((item) => (
+                <a
+                  key={item.code}
+                  href={item.href}
+                  className="group p-3.5 rounded-2xl glass-dark hover:border-[#38BDF8]/60 transition-all hover:-translate-y-1"
+                >
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-mono-meta text-[10px] text-[#38BDF8]">{item.code}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-white transition-colors" />
+                  </div>
+                  <p className="font-display text-sm font-semibold text-white">{item.label}</p>
+                  <p className="font-mono-meta text-[9px] text-[#94A3B8] mt-0.5">{item.note}</p>
+                </a>
+              ))}
+            </motion.div>
+
+            {/* Scroll Cue */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.42 }}
-              className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-[#262A34]"
+              transition={{ delay: 1.45 }}
+              className="flex items-center gap-3 pt-2"
             >
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#7D8494]">
-                <span>Pharma</span>
-                <span>Nutra</span>
-                <span>Cosmetics</span>
-                <span>Social Media</span>
-                <span>Branding</span>
-              </div>
               <a
                 href="#about"
-                className="inline-flex items-center gap-1.5 font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#3B82F6] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#38BDF8] hover:text-white transition-colors"
               >
-                Scroll
                 <motion.span
-                  animate={{ y: [0, 4, 0] }}
+                  animate={{ y: [0, 5, 0] }}
                   transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+                  className="w-6 h-6 rounded-full glass-pill flex items-center justify-center"
                 >
-                  <ArrowDown className="w-3.5 h-3.5" />
+                  <ArrowDown className="w-3 h-3" />
                 </motion.span>
+                Scroll to morph 3D stage
               </a>
             </motion.div>
           </motion.div>
 
-          {/* Right Preview Showcase Grid with Opposing Scroll Parallax */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
-            <motion.div style={{ y: colLeftY }} className="space-y-4">
-              {[heroPreviewItems[0], heroPreviewItems[2]].map((item, idx) => (
-                <motion.a
-                  key={item.code}
-                  href={item.href}
-                  initial={{ opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.18 + idx * 0.12,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group block rounded-2xl overflow-hidden border border-[#262A34] bg-[#161920] hover:border-[#3B82F6]/60 transition-colors shadow-xl"
-                >
-                  <div className="aspect-[4/3]">
-                    <MockupPlate
-                      code={item.code}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      variant={item.variant}
-                      discipline={item.discipline}
-                      compact
-                    />
-                  </div>
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#161920] border-t border-[#262A34]">
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-white truncate">{item.title}</p>
-                      <p className="font-mono-meta text-[9px] text-[#7D8494] truncate">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </motion.a>
-              ))}
-            </motion.div>
+          {/* Right Open 3D Stage with Glass Telemetry Badges */}
+          <motion.div
+            style={{ y: floatCardsY }}
+            className="hidden lg:flex lg:col-span-5 flex-col justify-between min-h-[460px] pointer-events-none select-none"
+          >
+            <div className="flex justify-end">
+              <div className="glass-dark rounded-2xl px-4 py-3 animate-float-slow max-w-[230px]">
+                <div className="flex items-center gap-2 text-[#38BDF8] mb-1">
+                  <Box className="w-3.5 h-3.5" />
+                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em]">
+                    Interactive 3D Stage
+                  </span>
+                </div>
+                <p className="text-xs text-[#CBD5E1] leading-snug">
+                  Move cursor &amp; scroll to rotate the sculptural studio core.
+                </p>
+              </div>
+            </div>
 
-            <motion.div style={{ y: colRightY }} className="space-y-4 pt-6 sm:pt-10">
-              {[heroPreviewItems[1], heroPreviewItems[3]].map((item, idx) => (
-                <motion.a
-                  key={item.code}
-                  href={item.href}
-                  initial={{ opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.26 + idx * 0.12,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group block rounded-2xl overflow-hidden border border-[#262A34] bg-[#161920] hover:border-[#3B82F6]/60 transition-colors shadow-xl"
-                >
-                  <div className="aspect-[4/3]">
-                    <MockupPlate
-                      code={item.code}
-                      title={item.title}
-                      subtitle={item.subtitle}
-                      variant={item.variant}
-                      discipline={item.discipline}
-                      compact
-                    />
-                  </div>
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#161920] border-t border-[#262A34]">
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-white truncate">{item.title}</p>
-                      <p className="font-mono-meta text-[9px] text-[#7D8494] truncate">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#3B82F6] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </motion.a>
-              ))}
-            </motion.div>
-          </div>
+            <div className="flex justify-start pl-4">
+              <div className="glass-dark rounded-2xl px-4 py-3">
+                <div className="flex items-center gap-2 text-[#60A5FA] mb-1">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em]">
+                    53+ Portfolio Slots
+                  </span>
+                </div>
+                <p className="font-display text-sm font-semibold text-white">
+                  Pharma · Nutra · Beauty · Social
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

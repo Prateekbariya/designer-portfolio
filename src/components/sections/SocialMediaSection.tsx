@@ -35,7 +35,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   );
 
   return (
-    <section id="social-media" className="bg-[#F7F7F5] text-[#111318] py-24 md:py-32">
+    <section id="social-media" className="mesh-light text-[#111318] py-24 md:py-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="05"
@@ -68,7 +68,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
               viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.45, delay: (idx % 3) * 0.04 }}
               onClick={() => onSelectCreative(item, filtered)}
-              className="group break-inside-avoid block w-full text-left rounded-2xl overflow-hidden bg-white border border-[#E2E4E9] hover:border-[#2563EB] transition-all shadow-sm hover:shadow-xl hover:shadow-black/5 cursor-pointer"
+              className="group break-inside-avoid block w-full text-left rounded-2xl overflow-hidden glass-light hover:border-[#2563EB] transition-all cursor-pointer"
             >
               <div className={`relative w-full overflow-hidden ${masonryAspectClass[item.aspect]}`}>
                 <MockupPlate

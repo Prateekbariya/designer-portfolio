@@ -20,6 +20,8 @@ import { CommandPalette } from './components/ui/CommandPalette';
 import { MarqueeStrip } from './components/ui/MarqueeStrip';
 import { Preloader } from './components/ui/Preloader';
 import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
+import { ScrollStage3D } from './components/ui/ScrollStage3D';
+import { MobileGlassDock } from './components/ui/MobileGlassDock';
 
 const marqueeCapabilities = [
   'Pharmaceutical Packaging',
@@ -29,7 +31,7 @@ const marqueeCapabilities = [
   'Brand Identity Systems',
   'Print-Ready Dielines',
   'Instagram Carousels',
-  'Product Visualization',
+  '3D Product Visualization',
 ];
 
 const marqueeSoftware = [
@@ -77,46 +79,62 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <SmoothScrollProvider>
         <Preloader />
-        <div className="min-h-screen bg-[#0F1115] text-[#111318]">
-        <FuturisticChrome />
-        <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
-        <main>
-          <HeroSection />
-          <MarqueeStrip items={marqueeCapabilities} dark />
-          <AboutSection />
-          <PortfolioOverview />
-          <PharmaceuticalSection onSelectProject={handleOpenProject} />
-          <NutraceuticalSection onSelectProject={handleOpenProject} />
-          <CosmeticsSection onSelectProject={handleOpenProject} />
-          <SocialMediaSection onSelectCreative={handleOpenCreative} />
-          <BrandingSection onSelectProject={handleOpenProject} />
-          <MarqueeStrip items={marqueeSoftware} dark reverse />
-          <ProcessSection />
-          <ContactSection />
-        </main>
-        <Footer />
+        <div className="min-h-screen bg-[#07090E] text-[#111318] pb-24 lg:pb-0">
+          <FuturisticChrome />
+          <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
+          <main>
+            <HeroSection />
+            <MarqueeStrip items={marqueeCapabilities} dark />
+            <ScrollStage3D>
+              <AboutSection />
+            </ScrollStage3D>
+            <PortfolioOverview />
+            <ScrollStage3D>
+              <PharmaceuticalSection onSelectProject={handleOpenProject} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <NutraceuticalSection onSelectProject={handleOpenProject} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <CosmeticsSection onSelectProject={handleOpenProject} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <SocialMediaSection onSelectCreative={handleOpenCreative} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <BrandingSection onSelectProject={handleOpenProject} />
+            </ScrollStage3D>
+            <MarqueeStrip items={marqueeSoftware} dark reverse />
+            <ScrollStage3D>
+              <ProcessSection />
+            </ScrollStage3D>
+            <ContactSection />
+          </main>
+          <Footer />
 
-        <ProjectModal
-          project={selectedProject}
-          allProjects={projectList}
-          onClose={() => setSelectedProject(null)}
-          onNavigate={(project) => setSelectedProject(project)}
-        />
+          <MobileGlassDock onOpenCommandPalette={() => setPaletteOpen(true)} />
 
-        <SocialLightbox
-          creative={selectedCreative}
-          allCreatives={creativeList}
-          onClose={() => setSelectedCreative(null)}
-          onNavigate={(creative) => setSelectedCreative(creative)}
-        />
+          <ProjectModal
+            project={selectedProject}
+            allProjects={projectList}
+            onClose={() => setSelectedProject(null)}
+            onNavigate={(project) => setSelectedProject(project)}
+          />
 
-        <CommandPalette
-          open={paletteOpen}
-          onClose={() => setPaletteOpen(false)}
-          onOpenProject={handleOpenProject}
-          onOpenCreative={handleOpenCreative}
-        />
-      </div>
+          <SocialLightbox
+            creative={selectedCreative}
+            allCreatives={creativeList}
+            onClose={() => setSelectedCreative(null)}
+            onNavigate={(creative) => setSelectedCreative(creative)}
+          />
+
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onOpenProject={handleOpenProject}
+            onOpenCreative={handleOpenCreative}
+          />
+        </div>
       </SmoothScrollProvider>
     </MotionConfig>
   );

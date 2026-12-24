@@ -46,13 +46,13 @@ const indexCards = [
 
 export const PortfolioOverview: React.FC = () => {
   return (
-    <section id="portfolio" className="bg-[#0F1115] text-[#F7F7F5] py-14 border-y border-[#262A34]">
+    <section id="portfolio" className="mesh-dark text-[#F8FAFC] py-16 border-y border-white/10">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
-          <span className="font-mono-meta text-xs uppercase tracking-[0.16em] text-[#3B82F6]">
+          <span className="font-mono-meta text-xs uppercase tracking-[0.16em] text-[#38BDF8]">
             Selected Portfolio Directory
           </span>
-          <span className="font-mono-meta text-xs text-[#7D8494]">
+          <span className="font-mono-meta text-xs text-[#94A3B8]">
             Jump directly to a discipline
           </span>
         </div>
@@ -62,16 +62,16 @@ export const PortfolioOverview: React.FC = () => {
             <a
               key={card.code}
               href={card.href}
-              className="group p-5 rounded-2xl border border-[#262A34] bg-[#161920] hover:border-[#3B82F6] transition-colors flex flex-col justify-between gap-5"
+              className="group p-5 rounded-2xl glass-dark hover:border-[#38BDF8]/70 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-5"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono-meta text-xs text-[#3B82F6]">{card.code}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#7D8494] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span className="font-mono-meta text-xs text-[#38BDF8]">{card.code}</span>
+                <ArrowUpRight className="w-4 h-4 text-[#94A3B8] group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
               </div>
               <div>
                 <h3 className="font-display text-lg font-semibold text-white">{card.label}</h3>
-                <p className="font-mono-meta text-[10px] text-[#3B82F6] mt-0.5">{card.count}</p>
-                <p className="text-xs text-[#8B92A2] mt-2 leading-relaxed">{card.note}</p>
+                <p className="font-mono-meta text-[10px] text-[#60A5FA] mt-0.5">{card.count}</p>
+                <p className="text-xs text-[#94A3B8] mt-2 leading-relaxed">{card.note}</p>
               </div>
             </a>
           ))}

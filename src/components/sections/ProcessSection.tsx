@@ -32,7 +32,7 @@ export const ProcessSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="process"
-      className="bg-[#0F1115] text-[#F7F7F5] py-24 md:py-32 surface-grain overflow-hidden"
+      className="mesh-dark text-[#F7F7F5] py-24 md:py-32 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
@@ -62,7 +62,7 @@ export const ProcessSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.55, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative p-7 rounded-2xl border border-[#262A34] bg-[#161920]/90 hover:border-[#3B82F6] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-8"
+                className="group relative p-7 rounded-2xl glass-dark hover:border-[#38BDF8]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-8"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-display text-4xl font-semibold text-[#2E3443] group-hover:text-[#3B82F6] transition-colors">

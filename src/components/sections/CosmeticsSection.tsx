@@ -23,7 +23,7 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
   );
 
   return (
-    <section id="cosmetics" className="bg-[#0F1115] text-[#F7F7F5] py-24 md:py-32 surface-grain">
+    <section id="cosmetics" className="mesh-dark text-[#F7F7F5] py-24 md:py-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="04"
@@ -54,7 +54,7 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
               dark
               delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-[#161920] border border-[#262A34] hover:border-[#D8CFC4]/60 transition-colors duration-300 flex flex-col cursor-pointer"
+              className="group rounded-2xl overflow-hidden glass-dark hover:border-[#D8CFC4]/60 transition-colors duration-300 flex flex-col cursor-pointer"
             >
               <div className="aspect-[4/5] overflow-hidden border-b border-[#262A34]">
                 <MockupPlate

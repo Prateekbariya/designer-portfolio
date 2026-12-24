@@ -28,7 +28,7 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
   );
 
   return (
-    <section id="pharmaceutical" className="bg-[#F7F7F5] text-[#111318] py-24 md:py-32">
+    <section id="pharmaceutical" className="mesh-light text-[#111318] py-24 md:py-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="02"
@@ -56,7 +56,7 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
               key={project.id}
               delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-white border border-[#E2E4E9] hover:border-[#2563EB]/60 transition-colors duration-300 flex flex-col cursor-pointer shadow-sm hover:shadow-xl hover:shadow-black/5"
+              className="group rounded-2xl overflow-hidden glass-light hover:border-[#2563EB]/60 transition-colors duration-300 flex flex-col cursor-pointer"
             >
               <div className="aspect-[4/3] overflow-hidden border-b border-[#E2E4E9]">
                 <MockupPlate

@@ -26,25 +26,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#0F1115]/92 backdrop-blur-md border-b border-[#262A34] py-3'
-            : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 flex items-center justify-between gap-4">
+      <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-[1400px] mx-auto px-4 sm:px-5 py-2.5 rounded-full flex items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled ? 'glass-dark-strong' : 'glass-dark'
+          }`}
+        >
           {/* Wordmark */}
           <a
             href="#home"
-            className="flex items-center gap-2 font-display text-lg font-bold tracking-[-0.03em] text-white shrink-0"
+            className="flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-[-0.03em] text-white shrink-0"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
             <span>{siteConfig.studioWordmark}</span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-0.5">
             {navItems.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -52,14 +50,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                   key={item.id}
                   href={`#${item.id}`}
                   className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                    isActive ? 'text-white' : 'text-[#A3A8B4] hover:text-white'
+                    isActive ? 'text-white' : 'text-[#A3B0C6] hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
                       transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-white/10 border border-white/15"
+                      className="absolute inset-0 rounded-full bg-white/14 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -69,21 +67,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           </nav>
 
           {/* CTA + Command Palette + Mobile Toggle */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {onOpenCommandPalette && (
               <button
                 type="button"
                 onClick={onOpenCommandPalette}
                 aria-label="Open quick search"
-                className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#262A34] bg-[#161920]/90 hover:border-[#3B82F6] text-[#A3A8B4] hover:text-white text-[11px] font-mono-meta transition-colors cursor-pointer"
+                className="hidden md:inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-pill hover:border-[#38BDF8] text-[#CBD5E1] hover:text-white text-[11px] font-mono-meta transition-colors cursor-pointer"
               >
-                <Search className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <Search className="w-3.5 h-3.5 text-[#38BDF8]" />
                 <span>⌘K</span>
               </button>
             )}
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors shadow-lg shadow-[#2563EB]/25"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-xs font-medium transition-all shadow-[0_0_20px_rgba(37,99,235,0.45)]"
             >
               Let&apos;s Talk
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -92,33 +90,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="xl:hidden w-10 h-10 rounded-full border border-[#262A34] bg-[#161920] text-white flex items-center justify-center cursor-pointer"
+              className="xl:hidden w-9 h-9 rounded-full glass-pill text-white flex items-center justify-center cursor-pointer"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Glass Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#0F1115]/98 backdrop-blur-xl xl:hidden flex flex-col justify-between p-6"
+            className="fixed inset-0 z-50 glass-dark-strong xl:hidden flex flex-col justify-between p-6"
           >
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 font-display text-lg font-bold text-white">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]" />
                 {siteConfig.studioWordmark}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
-                className="w-10 h-10 rounded-full border border-[#262A34] text-white flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-full glass-pill text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -134,10 +132,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.03 }}
                   className={`flex items-baseline gap-4 font-display text-2xl sm:text-3xl font-semibold transition-colors ${
-                    activeId === item.id ? 'text-[#3B82F6]' : 'text-[#F7F7F5] hover:text-[#3B82F6]'
+                    activeId === item.id ? 'text-[#38BDF8]' : 'text-[#F8FAFC] hover:text-[#38BDF8]'
                   }`}
                 >
-                  <span className="font-mono-meta text-xs text-[#6B7280]">
+                  <span className="font-mono-meta text-xs text-[#64748B]">
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                   {item.label}
@@ -148,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="w-full py-3.5 rounded-full bg-[#2563EB] text-white font-medium text-center flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white font-medium text-center flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(37,99,235,0.45)]"
             >
               Let&apos;s Talk
               <ArrowUpRight className="w-4 h-4" />

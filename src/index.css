@@ -2,32 +2,33 @@
 
 :root {
   /* Core Palette */
-  --bg-dark: #0f1115;
-  --bg-dark-elevated: #161920;
-  --border-dark: #262a34;
+  --bg-dark: #07090e;
+  --bg-dark-elevated: #0e121b;
+  --border-dark: rgba(255, 255, 255, 0.12);
 
-  --bg-light: #f7f7f5;
+  --bg-light: #f4f6fa;
   --bg-white: #ffffff;
-  --bg-stone: #ecece8;
-  --border-light: #e2e4e9;
+  --bg-stone: #eaedf3;
+  --border-light: rgba(15, 23, 42, 0.1);
 
-  /* Accent: Electric Blue (Swap to #7C3AED / #A78BFA for Vibrant Purple) */
+  /* Accent: Electric Blue + Cyan Specular Highlight */
   --accent: #2563eb;
   --accent-bright: #3b82f6;
-  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent-cyan: #38bdf8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
 
   /* Typography Ink */
-  --ink-dark: #111318;
-  --ink-muted: #525866;
-  --ink-light: #f7f7f5;
-  --ink-light-muted: #a3a8b4;
+  --ink-dark: #0d111a;
+  --ink-muted: #4e5668;
+  --ink-light: #f8fafc;
+  --ink-light-muted: #9aa4b8;
 
   /* Discipline Canvas Tints */
-  --tint-pharma: #eef2f7;
-  --tint-nutra: #f2efe9;
-  --tint-cosmetic: #1c191d;
-  --tint-social: #f1f2f5;
-  --tint-branding: #f0f0ec;
+  --tint-pharma: #eaf0f8;
+  --tint-nutra: #eef2ec;
+  --tint-cosmetic: #16141a;
+  --tint-social: #edf0f7;
+  --tint-branding: #eef0f4;
 }
 
 @layer base {
@@ -39,6 +40,7 @@
 
   body {
     overflow-x: hidden;
+    background-color: var(--bg-dark);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -59,41 +61,114 @@
   }
 }
 
-/* Subtle architectural grid texture for futuristic dark chapters */
-.surface-grain {
+/* ===== True Glassmorphism Design Surfaces ===== */
+.glass-dark {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 27, 40, 0.62) 0%,
+    rgba(10, 13, 21, 0.48) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 20px 50px -20px rgba(0, 0, 0, 0.65);
+}
+
+.glass-dark-strong {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 22, 34, 0.82) 0%,
+    rgba(9, 12, 20, 0.72) 100%
+  );
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 24px 60px -18px rgba(0, 0, 0, 0.75);
+}
+
+.glass-light {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(244, 246, 252, 0.65) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 14px 40px -18px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Futuristic ambient mesh orbs behind frosted glass */
+.mesh-dark {
+  background-color: #07090e;
   background-image:
+    radial-gradient(at 15% 18%, rgba(37, 99, 235, 0.22) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+    radial-gradient(at 72% 86%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 56px 56px, 56px 56px;
 }
 
+.mesh-light {
+  background-color: #f1f4fa;
+  background-image:
+    radial-gradient(at 10% 12%, rgba(59, 130, 246, 0.11) 0px, transparent 48%),
+    radial-gradient(at 92% 28%, rgba(56, 189, 248, 0.1) 0px, transparent 45%),
+    radial-gradient(at 50% 92%, rgba(99, 102, 241, 0.08) 0px, transparent 50%);
+}
+
+/* Legacy class alias for dark sections */
+.surface-grain {
+  background-image:
+    radial-gradient(at 18% 20%, rgba(37, 99, 235, 0.18) 0px, transparent 50%),
+    radial-gradient(at 82% 78%, rgba(56, 189, 248, 0.12) 0px, transparent 48%),
+    linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+/* Kinetic marquee animations */
 @keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-33.3333%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
 }
-
 @keyframes marqueeScrollReverse {
-  0% {
-    transform: translateX(-33.3333%);
-  }
-  100% {
-    transform: translateX(0);
-  }
+  0% { transform: translateX(-33.3333%); }
+  100% { transform: translateX(0); }
 }
-
 .animate-marquee {
   animation: marqueeScroll 32s linear infinite;
 }
-
 .animate-marquee-reverse {
   animation: marqueeScrollReverse 34s linear infinite;
 }
 
-/* Hide scrollbars cleanly on horizontal filter strips */
+/* Subtle floating animation for glass badges */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -102,18 +177,18 @@
   scrollbar-width: none;
 }
 
-/* Refined custom scrollbar */
+/* Custom sleek scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #14171d;
+  background: #0a0d14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #363c4a;
+  background: #2b3448;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4b5468;
+  background: #3b82f6;
 }
