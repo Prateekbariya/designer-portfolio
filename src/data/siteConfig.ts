@@ -38,7 +38,7 @@ export const siteConfig: SiteConfig = {
     socialLinks: {
       facebook: 'https://www.facebook.com/pratik.baria.71',
       instagram: 'https://www.instagram.com/prateek_baria',
-      behance: '',
+      behance: 'https://www.behance.net/pratikbaria',
       linkedin: '',
     },
   },
