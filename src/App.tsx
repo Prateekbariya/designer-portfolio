@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import type { ProjectItem, SocialCreativeItem } from './types/portfolio';
 import { Navbar } from './components/layout/Navbar';
@@ -15,6 +15,31 @@ import { ProcessSection } from './components/sections/ProcessSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { SocialLightbox } from './components/ui/SocialLightbox';
+import { FuturisticChrome } from './components/ui/FuturisticChrome';
+import { CommandPalette } from './components/ui/CommandPalette';
+import { MarqueeStrip } from './components/ui/MarqueeStrip';
+
+const marqueeCapabilities = [
+  'Pharmaceutical Packaging',
+  'Nutraceutical Labels',
+  'Luxury Cosmetics',
+  'Social Media Creatives',
+  'Brand Identity Systems',
+  'Print-Ready Dielines',
+  'Instagram Carousels',
+  'Product Visualization',
+];
+
+const marqueeSoftware = [
+  'Adobe Photoshop',
+  'Adobe Illustrator',
+  'Adobe InDesign',
+  'CorelDRAW',
+  'CMYK Pre-Press',
+  'Spot UV & Foil Specs',
+  'Digital Ad Systems',
+  'Packaging Architecture',
+];
 
 export const App: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
@@ -22,6 +47,19 @@ export const App: React.FC = () => {
 
   const [selectedCreative, setSelectedCreative] = useState<SocialCreativeItem | null>(null);
   const [creativeList, setCreativeList] = useState<SocialCreativeItem[]>([]);
+
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const handleOpenProject = (project: ProjectItem, list: ProjectItem[]) => {
     setSelectedProject(project);
@@ -36,9 +74,11 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0F1115] text-[#111318]">
-        <Navbar />
+        <FuturisticChrome />
+        <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
         <main>
           <HeroSection />
+          <MarqueeStrip items={marqueeCapabilities} dark />
           <AboutSection />
           <PortfolioOverview />
           <PharmaceuticalSection onSelectProject={handleOpenProject} />
@@ -46,6 +86,7 @@ export const App: React.FC = () => {
           <CosmeticsSection onSelectProject={handleOpenProject} />
           <SocialMediaSection onSelectCreative={handleOpenCreative} />
           <BrandingSection onSelectProject={handleOpenProject} />
+          <MarqueeStrip items={marqueeSoftware} dark reverse />
           <ProcessSection />
           <ContactSection />
         </main>
@@ -63,6 +104,13 @@ export const App: React.FC = () => {
           allCreatives={creativeList}
           onClose={() => setSelectedCreative(null)}
           onNavigate={(creative) => setSelectedCreative(creative)}
+        />
+
+        <CommandPalette
+          open={paletteOpen}
+          onClose={() => setPaletteOpen(false)}
+          onOpenProject={handleOpenProject}
+          onOpenCreative={handleOpenCreative}
         />
       </div>
     </MotionConfig>

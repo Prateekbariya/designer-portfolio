@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import { cosmeticCategories, cosmeticProjects } from '../../data/cosmetics';
 import { SectionHeader } from '../ui/SectionHeader';
 import { FilterBar } from '../ui/FilterBar';
 import { MockupPlate } from '../ui/MockupPlate';
+import { TiltCard } from '../ui/TiltCard';
 
 interface CosmeticsSectionProps {
   onSelectProject: (project: ProjectItem, list: ProjectItem[]) => void;
@@ -49,15 +49,12 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project, idx) => (
-            <motion.article
+            <TiltCard
               key={project.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.55, delay: (idx % 3) * 0.05 }}
+              dark
+              delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-[#161920] border border-[#262A34] hover:border-[#D8CFC4]/60 transition-all duration-300 flex flex-col cursor-pointer"
+              className="group rounded-2xl overflow-hidden bg-[#161920] border border-[#262A34] hover:border-[#D8CFC4]/60 transition-colors duration-300 flex flex-col cursor-pointer"
             >
               <div className="aspect-[4/5] overflow-hidden border-b border-[#262A34]">
                 <MockupPlate
@@ -89,7 +86,7 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
                   <ArrowUpRight className="w-4 h-4 text-[#D8CFC4] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </div>
-            </motion.article>
+            </TiltCard>
           ))}
         </div>
       </div>

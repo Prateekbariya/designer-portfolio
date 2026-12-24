@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import {
@@ -9,6 +8,7 @@ import {
 import { SectionHeader } from '../ui/SectionHeader';
 import { FilterBar } from '../ui/FilterBar';
 import { MockupPlate } from '../ui/MockupPlate';
+import { TiltCard } from '../ui/TiltCard';
 
 interface PharmaceuticalSectionProps {
   onSelectProject: (project: ProjectItem, list: ProjectItem[]) => void;
@@ -52,15 +52,11 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project, idx) => (
-            <motion.article
+            <TiltCard
               key={project.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, delay: (idx % 3) * 0.05 }}
+              delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-white border border-[#E2E4E9] hover:border-[#2563EB]/50 transition-all duration-300 flex flex-col cursor-pointer shadow-sm hover:shadow-xl hover:shadow-black/5"
+              className="group rounded-2xl overflow-hidden bg-white border border-[#E2E4E9] hover:border-[#2563EB]/60 transition-colors duration-300 flex flex-col cursor-pointer shadow-sm hover:shadow-xl hover:shadow-black/5"
             >
               <div className="aspect-[4/3] overflow-hidden border-b border-[#E2E4E9]">
                 <MockupPlate
@@ -98,7 +94,7 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
                   </span>
                 </div>
               </div>
-            </motion.article>
+            </TiltCard>
           ))}
         </div>
       </div>

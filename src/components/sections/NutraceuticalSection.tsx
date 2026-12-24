@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../../types/portfolio';
 import {
@@ -9,6 +8,7 @@ import {
 import { SectionHeader } from '../ui/SectionHeader';
 import { FilterBar } from '../ui/FilterBar';
 import { MockupPlate } from '../ui/MockupPlate';
+import { TiltCard } from '../ui/TiltCard';
 
 interface NutraceuticalSectionProps {
   onSelectProject: (project: ProjectItem, list: ProjectItem[]) => void;
@@ -55,15 +55,11 @@ export const NutraceuticalSection: React.FC<NutraceuticalSectionProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((project, idx) => (
-            <motion.article
+            <TiltCard
               key={project.id}
-              layout
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.5, delay: (idx % 3) * 0.05 }}
+              delay={(idx % 3) * 0.05}
               onClick={() => onSelectProject(project, filtered)}
-              className="group rounded-2xl overflow-hidden bg-[#F7F7F5] border border-[#E2E4E9] hover:border-[#111318] transition-all duration-300 flex flex-col cursor-pointer"
+              className="group rounded-2xl overflow-hidden bg-[#F7F7F5] border border-[#E2E4E9] hover:border-[#111318] transition-colors duration-300 flex flex-col cursor-pointer"
             >
               <div className="aspect-[4/5] overflow-hidden border-b border-[#E2E4E9]">
                 <MockupPlate
@@ -99,7 +95,7 @@ export const NutraceuticalSection: React.FC<NutraceuticalSectionProps> = ({
                   <ArrowUpRight className="w-4 h-4 text-[#111318] group-hover:text-[#2563EB] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
               </div>
-            </motion.article>
+            </TiltCard>
           ))}
         </div>
       </div>

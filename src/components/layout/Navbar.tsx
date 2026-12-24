@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Search } from 'lucide-react';
 import { navItems, siteConfig } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 const sectionIds = navItems.map((i) => i.id);
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenCommandPalette?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useScrollSpy(sectionIds, 180);
@@ -64,11 +68,22 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* CTA + Command Palette + Mobile Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label="Open quick search"
+                className="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-full border border-[#262A34] bg-[#161920]/90 hover:border-[#3B82F6] text-[#A3A8B4] hover:text-white text-[11px] font-mono-meta transition-colors cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5 text-[#3B82F6]" />
+                <span>⌘K</span>
+              </button>
+            )}
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors shadow-lg shadow-[#2563EB]/25"
             >
               Let&apos;s Talk
               <ArrowUpRight className="w-3.5 h-3.5" />
