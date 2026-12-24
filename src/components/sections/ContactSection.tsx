@@ -92,7 +92,7 @@ export const ContactSection: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="mesh-light text-[#111318] py-14 md:py-20">
+    <section id="contact" className="mesh-light text-[#111318] pt-8 pb-12 md:pt-10 md:pb-14">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="08"

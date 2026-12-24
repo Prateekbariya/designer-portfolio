@@ -17,10 +17,10 @@ export const ScrollStage3D: React.FC<ScrollStage3DProps> = ({ children, classNam
     offset: ['start end', 'start 0.22'],
   });
 
-  const rotateX = useTransform(scrollYProgress, [0, 1], [7, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.955, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [48, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 0.35, 1], [0.5, 0.92, 1]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [4, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.98, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.25, 1], [0.7, 0.96, 1]);
 
   return (
     <div ref={ref} style={{ perspective: '1600px' }} className={className}>

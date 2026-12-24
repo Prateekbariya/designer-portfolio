@@ -30,7 +30,7 @@ export const NutraceuticalSection: React.FC<NutraceuticalSectionProps> = ({
   return (
     <section
       id="nutraceutical"
-      className="bg-[#FFFFFF] text-[#111318] py-14 md:py-20 border-t border-[#E2E4E9] relative overflow-hidden"
+      className="bg-[#FFFFFF] text-[#111318] pt-8 pb-12 md:pt-10 md:pb-14 border-t border-[#E2E4E9] relative overflow-hidden"
     >
       <div
         aria-hidden="true"

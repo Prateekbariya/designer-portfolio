@@ -32,7 +32,7 @@ export const ProcessSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="process"
-      className="mesh-dark text-[#F7F7F5] py-14 md:py-20 overflow-hidden"
+      className="mesh-dark text-[#F7F7F5] pt-8 pb-12 md:pt-10 md:pb-14 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
