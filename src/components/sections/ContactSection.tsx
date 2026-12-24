@@ -92,14 +92,14 @@ export const ContactSection: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="mesh-light text-[#111318] py-24 md:py-32">
+    <section id="contact" className="mesh-light text-[#111318] py-14 md:py-20">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="08"
           eyebrow="Contact"
           title="Have a Project in Mind?"
           italicAccent="Let's Create Something Amazing."
-          description="Share your packaging, branding, or social media brief below. All contact placeholders can be updated in src/data/siteConfig.ts."
+          description="Share your packaging, branding, or social media brief below to get started."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">

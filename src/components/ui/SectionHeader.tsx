@@ -26,7 +26,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.45 }}
-      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b ${
+      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 mb-8 border-b ${
         dark ? 'border-[#262A34]' : 'border-[#E2E4E9]'
       }`}
     >

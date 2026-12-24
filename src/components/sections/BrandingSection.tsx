@@ -25,7 +25,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({ onSelectProjec
   return (
     <section
       id="branding"
-      className="bg-[#FFFFFF] text-[#111318] py-24 md:py-32 border-t border-[#E2E4E9] relative overflow-hidden"
+      className="bg-[#FFFFFF] text-[#111318] py-14 md:py-20 border-t border-[#E2E4E9] relative overflow-hidden"
     >
       <div
         aria-hidden="true"

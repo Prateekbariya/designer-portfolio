@@ -28,7 +28,7 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
   );
 
   return (
-    <section id="pharmaceutical" className="mesh-light text-[#111318] py-24 md:py-32">
+    <section id="pharmaceutical" className="mesh-light text-[#111318] py-14 md:py-20">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="02"
