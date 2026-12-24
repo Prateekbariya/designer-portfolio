@@ -18,6 +18,8 @@ import { SocialLightbox } from './components/ui/SocialLightbox';
 import { FuturisticChrome } from './components/ui/FuturisticChrome';
 import { CommandPalette } from './components/ui/CommandPalette';
 import { MarqueeStrip } from './components/ui/MarqueeStrip';
+import { Preloader } from './components/ui/Preloader';
+import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
 
 const marqueeCapabilities = [
   'Pharmaceutical Packaging',
@@ -73,7 +75,9 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0F1115] text-[#111318]">
+      <SmoothScrollProvider>
+        <Preloader />
+        <div className="min-h-screen bg-[#0F1115] text-[#111318]">
         <FuturisticChrome />
         <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
         <main>
@@ -113,6 +117,7 @@ export const App: React.FC = () => {
           onOpenCreative={handleOpenCreative}
         />
       </div>
+      </SmoothScrollProvider>
     </MotionConfig>
   );
 };

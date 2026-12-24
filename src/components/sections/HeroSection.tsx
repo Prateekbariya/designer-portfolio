@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'fram
 import { ArrowDownRight, ArrowUpRight, ArrowDown } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { MockupPlate } from '../ui/MockupPlate';
+import { MagneticButton } from '../ui/MagneticButton';
 
 const heroPreviewItems = [
   {
@@ -119,17 +120,19 @@ export const HeroSection: React.FC = () => {
               </span>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl sm:text-5xl xl:text-[64px] font-semibold tracking-[-0.035em] leading-[1.03] text-white"
-            >
-              {siteConfig.heroHeadline.replace('Stand Out.', '')}
-              <span className="font-serif-editorial italic font-normal text-[#3B82F6]">
-                Stand Out.
-              </span>
-            </motion.h1>
+            <div className="overflow-hidden py-1">
+              <motion.h1
+                initial={{ y: '108%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.9, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-4xl sm:text-5xl xl:text-[64px] font-semibold tracking-[-0.035em] leading-[1.04] text-white"
+              >
+                {siteConfig.heroHeadline.replace('Stand Out.', '')}
+                <span className="font-serif-editorial italic font-normal text-[#3B82F6]">
+                  Stand Out.
+                </span>
+              </motion.h1>
+            </div>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -152,23 +155,27 @@ export const HeroSection: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <a
-                href="#portfolio"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-all shadow-lg shadow-[#2563EB]/25 hover:scale-[1.02]"
-              >
-                View My Work
-                <ArrowDownRight className="w-4 h-4" />
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#343A47] bg-[#161920] hover:bg-white hover:text-[#111318] text-white text-sm font-medium transition-all hover:scale-[1.02]"
-              >
-                Let&apos;s Work Together
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
+              <MagneticButton>
+                <a
+                  href="#portfolio"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium transition-colors shadow-lg shadow-[#2563EB]/25"
+                >
+                  View My Work
+                  <ArrowDownRight className="w-4 h-4" />
+                </a>
+              </MagneticButton>
+              <MagneticButton>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-[#343A47] bg-[#161920] hover:bg-white hover:text-[#111318] text-white text-sm font-medium transition-colors"
+                >
+                  Let&apos;s Work Together
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </MagneticButton>
             </motion.div>
 
             {/* Discipline micro-strip + scroll cue */}
