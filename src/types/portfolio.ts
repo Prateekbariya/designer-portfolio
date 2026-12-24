@@ -118,9 +118,10 @@ export interface SiteConfig {
     whatsappDigits: string;
     locationPlaceholder: string;
     socialLinks: {
-      linkedin: string;
-      behance: string;
+      facebook: string;
       instagram: string;
+      behance: string;
+      linkedin: string;
     };
   };
 }

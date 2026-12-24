@@ -29,16 +29,17 @@ export const siteConfig: SiteConfig = {
   },
   contact: {
     headline: "Have a Project in Mind? Let's Create Something Amazing.",
-    emailPlaceholder: '[your.email@domain.com]',
-    phonePlaceholder: '[+XX XXXXX XXXXX]',
-    whatsappPlaceholder: '[+XX XXXXX XXXXX]',
-    /** Replace with digits only including country code (e.g. '919876543210') to enable live WhatsApp chat. */
-    whatsappDigits: '',
-    locationPlaceholder: '[City, Country]',
+    emailPlaceholder: 'creativemstdesigner@gmail.com',
+    phonePlaceholder: '+91 99793 17877',
+    whatsappPlaceholder: '+91 99793 17877',
+    /** Digits only including country code to enable live WhatsApp chat. */
+    whatsappDigits: '919979317877',
+    locationPlaceholder: 'Vadodara, Gujarat',
     socialLinks: {
-      linkedin: '',
+      facebook: 'https://www.facebook.com/pratik.baria.71',
+      instagram: 'https://www.instagram.com/prateek_baria',
       behance: '',
-      instagram: '',
+      linkedin: '',
     },
   },
 };

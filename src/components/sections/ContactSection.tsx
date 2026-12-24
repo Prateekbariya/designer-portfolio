@@ -86,9 +86,9 @@ export const ContactSection: React.FC = () => {
   };
 
   const socialProfiles = [
-    { label: 'LinkedIn', url: siteConfig.contact.socialLinks.linkedin, handle: '[LinkedIn Profile]' },
-    { label: 'Behance', url: siteConfig.contact.socialLinks.behance, handle: '[Behance Profile]' },
-    { label: 'Instagram', url: siteConfig.contact.socialLinks.instagram, handle: '[Instagram Profile]' },
+    { label: 'Facebook', url: siteConfig.contact.socialLinks.facebook, handle: 'pratik.baria.71' },
+    { label: 'Instagram', url: siteConfig.contact.socialLinks.instagram, handle: 'prateek_baria' },
+    { label: 'Behance', url: siteConfig.contact.socialLinks.behance, handle: 'Pratik Bariya' },
   ];
 
   return (
@@ -117,9 +117,12 @@ export const ContactSection: React.FC = () => {
                     <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block">
                       Email Address
                     </span>
-                    <span className="font-medium text-[#111318]">
+                    <a
+                      href={`mailto:${siteConfig.contact.emailPlaceholder}`}
+                      className="font-medium text-[#111318] hover:text-[#2563EB] transition-colors break-all"
+                    >
                       {siteConfig.contact.emailPlaceholder}
-                    </span>
+                    </a>
                   </div>
                 </div>
 
@@ -131,9 +134,12 @@ export const ContactSection: React.FC = () => {
                     <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block">
                       Phone / WhatsApp
                     </span>
-                    <span className="font-medium text-[#111318]">
+                    <a
+                      href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, '')}`}
+                      className="font-medium text-[#111318] hover:text-[#2563EB] transition-colors"
+                    >
                       {siteConfig.contact.phonePlaceholder}
-                    </span>
+                    </a>
                   </div>
                 </div>
 
@@ -193,7 +199,10 @@ export const ContactSection: React.FC = () => {
                       className="flex items-center justify-between p-3 rounded-xl border border-[#E2E4E9] hover:border-[#2563EB] text-sm font-medium text-[#111318] transition-colors"
                     >
                       <span>{profile.label}</span>
-                      <ExternalLink className="w-4 h-4 text-[#2563EB]" />
+                      <span className="inline-flex items-center gap-2 font-mono-meta text-[11px] text-[#525866]">
+                        {profile.handle}
+                        <ExternalLink className="w-3.5 h-3.5 text-[#2563EB]" />
+                      </span>
                     </a>
                   ) : (
                     <div
