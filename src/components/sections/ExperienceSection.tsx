@@ -1,37 +1,56 @@
 import React from 'react';
-import { Briefcase, Building2, Award } from 'lucide-react';
+import { Briefcase, Building2, GraduationCap, Languages } from 'lucide-react';
 import { SectionHeader } from '../ui/SectionHeader';
 
 const experienceItems = [
   {
-    period: '[Year – Present]',
-    role: 'Graphic Designer & Visual Brand Specialist',
-    company: '[Company / Studio Name Placeholder]',
-    summary:
-      'Leading packaging, product labeling, brand identity, and social media creative campaigns across Pharma, Nutraceuticals, Homecare, FMCG, and Personal Care.',
+    period: '2020 – Present',
+    role: 'Graphic Designer',
+    company: 'Ronak Group',
+    bullets: [
+      'Pharmaceutical packaging design reflecting brand identity, audience appeal, and regulatory requirements.',
+      'End-to-end product design from new concepts to production artwork updates.',
+      'Cosmetic packaging applying current trends with strong attention to detail and aesthetics.',
+      'Marketing collateral including flyers, banners, danglers, and stationery with clear visual hierarchy.',
+      'Print & digital design adaptation maintaining consistent brand guidelines across formats.',
+      'Video editing and motion content using Adobe Premiere Pro and After Effects.',
+      'AI content creation (images and videos) using tools such as ChatGPT and Google Gemini.',
+      'Social media creatives that build brand presence and audience engagement.',
+    ],
   },
   {
-    period: '[Year – Year]',
-    role: 'Packaging & Print Designer',
-    company: '[Previous Company Placeholder]',
-    summary:
-      'Created print-ready carton boxes, syrup & supplement labels, brochures, catalogues, and promotional visual aids.',
+    period: '2016 – 2020',
+    role: 'Graphic Designer',
+    company: 'Office Beacon',
+    bullets: [
+      'Logo design and redesign: created new logos and recreated existing marks to meet client requirements.',
+      'Client-focused delivery as part of a collaborative design team.',
+    ],
   },
 ];
 
-const achievementItems = [
+const educationItems = [
   {
-    title: 'Multi-Industry Packaging Systems',
-    detail: 'Consistent design execution across Pharma, Nutraceuticals, Homecare, FMCG & Personal Care.',
+    degree: "Bachelor's Degree",
+    school: 'Sigma Institute of Engineering',
+    meta: 'GTU · 2013 – 2016',
   },
   {
-    title: 'Print-Ready Production Accuracy',
-    detail: 'CMYK dielines, embossing, foil stamping, and Spot UV artwork prepared for commercial printing.',
+    degree: 'Diploma',
+    school: 'Sigma Institute of Engineering',
+    meta: 'GTU · 2010 – 2013',
   },
   {
-    title: 'Digital & Social Campaign Consistency',
-    detail: 'Translating physical product identities into scroll-stopping social media posts, carousels, and ads.',
+    degree: '10th Standard (GSEB)',
+    school: 'Silver Oak School',
+    meta: '2010',
   },
+];
+
+const languageItems = [
+  { name: 'English', level: 'Proficient' },
+  { name: 'Hindi', level: 'Fluent' },
+  { name: 'Gujarati', level: 'Fluent' },
 ];
 
 export const ExperienceSection: React.FC = () => {
@@ -41,58 +60,88 @@ export const ExperienceSection: React.FC = () => {
         <SectionHeader
           index="04"
           eyebrow="Experience"
-          title="Work Experience,"
-          italicAccent="Companies & Achievements."
-          description="Editable career timeline and key highlights — replace bracketed placeholders with your actual company names and dates."
+          title="10 Years of"
+          italicAccent="Experience & Education."
+          description="Hands-on experience across pharmaceutical packaging, cosmetic design, branding, motion graphics, and AI-powered creative production."
           dark
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Timeline */}
-          <div className="lg:col-span-7 space-y-4">
+          {/* Work Experience Timeline */}
+          <div className="lg:col-span-8 space-y-5">
             {experienceItems.map((item) => (
               <div
-                key={item.role}
-                className="p-6 rounded-2xl glass-dark hover:border-[#38BDF8]/50 transition-colors space-y-2.5"
+                key={item.company}
+                className="p-6 rounded-2xl glass-dark hover:border-[#38BDF8]/50 transition-colors space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 font-mono-meta text-xs text-[#38BDF8]">
                     <Briefcase className="w-3.5 h-3.5" />
                     {item.period}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
-                    <Building2 className="w-3.5 h-3.5" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#CBD5E1]">
+                    <Building2 className="w-3.5 h-3.5 text-[#38BDF8]" />
                     {item.company}
                   </span>
                 </div>
-                <h3 className="font-display text-xl font-semibold text-white">{item.role}</h3>
-                <p className="text-sm text-[#CBD5E1] leading-relaxed">{item.summary}</p>
+                <h3 className="font-display text-2xl font-semibold text-white">
+                  {item.role}, <span className="text-[#38BDF8]">{item.company}</span>
+                </h3>
+                <ul className="space-y-1.5 pt-1">
+                  {item.bullets.map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-2.5 text-sm text-[#CBD5E1] leading-relaxed"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] mt-2 shrink-0" />
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
 
-          {/* Achievements */}
-          <div className="lg:col-span-5 p-6 rounded-2xl glass-dark space-y-5">
-            <div className="flex items-center gap-2 text-[#38BDF8]">
-              <Award className="w-4 h-4" />
-              <span className="font-mono-meta text-xs uppercase tracking-[0.14em]">
-                Key Achievements
-              </span>
+          {/* Education & Languages */}
+          <div className="lg:col-span-4 space-y-5">
+            <div className="p-6 rounded-2xl glass-dark space-y-4">
+              <div className="flex items-center gap-2 text-[#38BDF8]">
+                <GraduationCap className="w-4 h-4" />
+                <span className="font-mono-meta text-xs uppercase tracking-[0.14em]">
+                  Education
+                </span>
+              </div>
+              <div className="space-y-4">
+                {educationItems.map((edu) => (
+                  <div
+                    key={edu.degree}
+                    className="pb-3.5 border-b border-white/10 last:border-b-0 last:pb-0"
+                  >
+                    <h4 className="font-display text-base font-semibold text-white">
+                      {edu.degree}
+                    </h4>
+                    <p className="text-sm text-[#CBD5E1]">{edu.school}</p>
+                    <p className="font-mono-meta text-[11px] text-[#38BDF8] mt-0.5">{edu.meta}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="space-y-4">
-              {achievementItems.map((ach, idx) => (
-                <div key={ach.title} className="pb-4 border-b border-white/10 last:border-b-0 last:pb-0">
-                  <span className="font-mono-meta text-[10px] text-[#38BDF8]">
-                    0{idx + 1}
-                  </span>
-                  <h4 className="font-display text-base font-semibold text-white mt-0.5">
-                    {ach.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-[#94A3B8] mt-1 leading-relaxed">
-                    {ach.detail}
-                  </p>
-                </div>
-              ))}
+
+            <div className="p-6 rounded-2xl glass-dark space-y-4">
+              <div className="flex items-center gap-2 text-[#38BDF8]">
+                <Languages className="w-4 h-4" />
+                <span className="font-mono-meta text-xs uppercase tracking-[0.14em]">
+                  Languages
+                </span>
+              </div>
+              <div className="space-y-2.5">
+                {languageItems.map((lang) => (
+                  <div key={lang.name} className="flex items-center justify-between text-sm">
+                    <span className="font-medium text-white">{lang.name}</span>
+                    <span className="font-mono-meta text-[11px] text-[#94A3B8]">{lang.level}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -16,9 +16,9 @@ const highlights = [
     note: 'Creative designs and visual communication projects.',
   },
   {
-    value: 'XX+',
+    value: '10+',
     label: 'Years of Experience',
-    note: 'Professional graphic design experience.',
+    note: 'Pharmaceutical, cosmetic packaging, branding & digital design.',
   },
   {
     value: '07+',

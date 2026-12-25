@@ -15,10 +15,10 @@ export const siteConfig: SiteConfig = {
   heroIntro:
     'Dedicated to building sharp, print-ready packaging systems and scroll-stopping digital campaigns across healthcare, wellness, and beauty.',
   about: {
-    yearsExperience: 'Packaging & Brand Specialist',
+    yearsExperience: '10+ Years Experience',
     availability: 'Available for Freelance & Agency Projects',
     intro:
-      'I am a Graphic Designer & Visual Brand Specialist focused on helping pharmaceutical, nutraceutical, and cosmetic brands communicate trust, clarity, and distinction — from regulatory-conscious medicine cartons to luxury beauty shelves and high-converting social media feeds.',
+      'Graphic Designer with 10 years of experience in packaging design (pharmaceutical and cosmetic), brand identity, logo design, and marketing collateral for print and digital. Skilled in 2D & 3D mockups, logo animation, video editing, and social media content using Adobe Creative Suite and CorelDRAW — plus AI-generated images and AI videos.',
     industryExpertise:
       'Pharmaceutical Packaging, Nutraceutical Product Lines, Cosmetic & Personal Care Branding, Social Media Campaigns, and Print Collateral.',
     philosophy:
