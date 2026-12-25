@@ -62,22 +62,35 @@ export const ProcessSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.55, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="group relative p-7 rounded-2xl glass-dark hover:border-[#38BDF8]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-8"
+                className="group relative rounded-2xl glass-dark hover:border-[#38BDF8]/60 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-4xl font-semibold text-[#2E3443] group-hover:text-[#3B82F6] transition-colors">
-                    {step.number}
-                  </span>
-                  <span className="w-11 h-11 rounded-xl border border-[#262A34] bg-[#0F1115] group-hover:bg-[#2563EB] group-hover:text-white flex items-center justify-center text-[#3B82F6] transition-colors">
-                    <Icon className="w-5 h-5" />
-                  </span>
+                {/* Related step visual with smooth bottom-to-top dark fade */}
+                <div className="relative h-44 w-full overflow-hidden shrink-0 bg-[#090D16]">
+                  <img
+                    src={`/process/step-${step.number}.jpg`}
+                    alt={step.title}
+                    className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105 select-none"
+                    draggable={false}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F1A] via-[#0B0F1A]/35 to-transparent"
+                  />
+                  <div className="relative z-10 flex items-center justify-between p-4">
+                    <span className="font-mono-meta text-xs font-semibold px-2.5 py-1 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/15 text-[#38BDF8]">
+                      {step.number}
+                    </span>
+                    <span className="w-9 h-9 rounded-xl border border-white/15 bg-[#07090E]/75 backdrop-blur-md group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] flex items-center justify-center text-[#38BDF8] transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                  </div>
                 </div>
 
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-white">
+                <div className="p-6 pt-2 flex-1 flex flex-col">
+                  <h3 className="font-display text-xl font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
                     {step.title}
                   </h3>
-                  <p className="text-sm text-[#A3A8B4] mt-2.5 leading-relaxed">
+                  <p className="text-sm text-[#A3A8B4] mt-2 leading-relaxed">
                     {step.description}
                   </p>
                 </div>
