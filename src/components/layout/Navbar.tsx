@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Search } from 'lucide-react';
+import { Menu, X, Download, Search } from 'lucide-react';
 import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
@@ -77,11 +77,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               </button>
             )}
             <a
-              href="#contact"
+              href="#experience"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-xs font-medium transition-all shadow-[0_0_20px_rgba(37,99,235,0.45)]"
             >
-              Let&apos;s Talk
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <Download className="w-3.5 h-3.5" />
+              Download CV
             </a>
             <button
               type="button"
@@ -138,12 +138,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             </nav>
 
             <a
-              href="#contact"
+              href="#experience"
               onClick={() => setMobileOpen(false)}
               className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white font-medium text-center flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(37,99,235,0.45)]"
             >
-              Let&apos;s Talk
-              <ArrowUpRight className="w-4 h-4" />
+              <Download className="w-4 h-4" />
+              Download CV
             </a>
           </motion.div>
         )}

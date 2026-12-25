@@ -48,10 +48,6 @@ export const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'portfolio', label: 'Portfolio' },
-  { id: 'pharmaceutical', label: 'Pharmaceutical' },
-  { id: 'nutraceutical', label: 'Nutraceutical' },
-  { id: 'cosmetics', label: 'Cosmetics' },
-  { id: 'social-media', label: 'Social Media' },
-  { id: 'branding', label: 'Branding' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;

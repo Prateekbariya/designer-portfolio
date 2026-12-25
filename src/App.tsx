@@ -12,6 +12,7 @@ import { CosmeticsSection } from './components/sections/CosmeticsSection';
 import { SocialMediaSection } from './components/sections/SocialMediaSection';
 import { BrandingSection } from './components/sections/BrandingSection';
 import { ProcessSection } from './components/sections/ProcessSection';
+import { ExperienceSection } from './components/sections/ExperienceSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { SocialLightbox } from './components/ui/SocialLightbox';
@@ -107,6 +108,9 @@ export const App: React.FC = () => {
             <MarqueeStrip items={marqueeSoftware} dark reverse />
             <ScrollStage3D>
               <ProcessSection />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <ExperienceSection />
             </ScrollStage3D>
             <ContactSection />
           </main>
