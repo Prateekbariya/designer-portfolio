@@ -16,6 +16,25 @@ export const pharmaceuticalCategories = [
 
 export const pharmaceuticalProjects: ProjectItem[] = [
   {
+    id: 'ph-real-01',
+    code: 'PH-01',
+    discipline: 'pharmaceutical',
+    title: 'Pranadol Advance 500mg',
+    brand: 'MCD Pharma',
+    category: 'Medicine Packaging Design',
+    description:
+      'High-legibility pharmaceutical mono carton design for 500mg Paracetamol tablets featuring clinical blue hierarchy, symptom relief iconography, and clean barcode placement.',
+    year: '2026',
+    packagingType: 'Mono Carton (24 Tablets)',
+    designConcept:
+      'Structured medical blue gradient with clear dosage callout and anatomical relief graphic for instant pharmacist & patient recognition.',
+    deliverables: ['Carton Box Dieline', '3D Box Mockup', 'Print-Ready Artwork'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '24 Tablets Carton',
+    mockupVariant: 'carton-box',
+    imageSrc: '/portfolio/pharma/pranadol-advance.jpg',
+  },
+  {
     id: 'ph-01',
     code: 'PH-01',
     discipline: 'pharmaceutical',

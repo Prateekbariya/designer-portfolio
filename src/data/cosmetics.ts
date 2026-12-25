@@ -16,6 +16,48 @@ export const cosmeticCategories = [
 
 export const cosmeticProjects: ProjectItem[] = [
   {
+    id: 'cs-real-hairolyn',
+    code: 'CS-01',
+    discipline: 'cosmetics',
+    title: 'Hairolyn Herbal Hair Growth Oil',
+    brand: 'Hairolyn',
+    category: 'Hair Oil Packaging',
+    description:
+      'Ayurvedic herbal hair growth oil bottle packaging crafted in dual Yellow & Royal Maroon editions with botanical line textures and clear benefit seals.',
+    year: '2026',
+    packagingType: '200ml Flip-Top Hair Oil Bottle',
+    designConcept:
+      'Traditional Ayurvedic trust blended with rich metallic caps and modern benefit iconography.',
+    deliverables: ['Bottle Label (2 Variants)', 'Botanical Studio Renders'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '200 ml Bottle',
+    mockupVariant: 'dropper-bottle',
+    imageSrc: '/portfolio/cosmetics/hairolyn-maroon.jpg',
+    gallery: [
+      { label: 'Royal Maroon Edition', imageSrc: '/portfolio/cosmetics/hairolyn-maroon.jpg' },
+      { label: 'Ayurvedic Yellow Edition', imageSrc: '/portfolio/cosmetics/hairolyn-yellow.jpg' },
+    ],
+  },
+  {
+    id: 'cs-real-face-wash',
+    code: 'CS-02',
+    discipline: 'cosmetics',
+    title: 'Gentle Face Wash — Botanical Extracts',
+    brand: 'Clean Skincare Concept',
+    category: 'Skincare Packaging',
+    description:
+      'Minimalist 100ml face wash squeeze tube featuring emerald botanical foil header and crisp, uncluttered clean-beauty typography.',
+    year: '2026',
+    packagingType: '100ml Squeeze Tube',
+    designConcept:
+      'Deep forest green botanical top band contrasted against matte white stock conveys purity and gentle daily care.',
+    deliverables: ['Tube Artwork', 'Nature Photography Mockup'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '100 ml / 3.53 FL.OZ',
+    mockupVariant: 'tube',
+    imageSrc: '/portfolio/cosmetics/gentle-face-wash.jpg',
+  },
+  {
     id: 'cs-real-masks',
     code: 'CS-01',
     discipline: 'cosmetics',

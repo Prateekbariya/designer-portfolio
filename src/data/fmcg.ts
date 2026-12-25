@@ -4,9 +4,51 @@ export const fmcgCategories = [
   'All',
   'Beverages & Juices',
   'Drinking Water',
+  'Homecare',
 ] as const;
 
 export const fmcgProjects: ProjectItem[] = [
+  {
+    id: 'hm-real-divyadhup',
+    code: 'HC-01',
+    discipline: 'branding',
+    title: 'Divyadhup Incense Sticks Series',
+    brand: 'Divyadhup',
+    category: 'Homecare',
+    description:
+      'Luxury incense stick box packaging line across Rose, Sandalwood, and Lavender fragrances featuring mandala line art and warm spiritual styling.',
+    year: '2026',
+    packagingType: 'Incense Stick Box (20 Sticks / 15g)',
+    designConcept:
+      'Fragrance-coded rich pastel and earth tones paired with delicate gold-style mandala geometry for premium pooja & homecare shelf appeal.',
+    deliverables: ['3 Fragrance Box Designs', 'Studio Lifestyle Renders'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'AI Image Generation'],
+    dimensions: '20 Sticks / 15g Box',
+    mockupVariant: 'carton-box',
+    imageSrc: '/portfolio/homecare/divyadhup-rose.jpg',
+    gallery: [
+      { label: 'Rose Fragrance', imageSrc: '/portfolio/homecare/divyadhup-rose.jpg' },
+      { label: 'Sandalwood Fragrance', imageSrc: '/portfolio/homecare/divyadhup-sandalwood.jpg' },
+      { label: 'Lavender Fragrance', imageSrc: '/portfolio/homecare/divyadhup-lavender.jpg' },
+    ],
+  },
+  {
+    id: 'hm-real-toilet-cleaner',
+    code: 'HC-02',
+    discipline: 'branding',
+    title: 'SAC Adeshwar Eco Toilet Bowl Cleaner',
+    brand: 'SAC Adeshwar',
+    category: 'Homecare',
+    description:
+      '1 Litre organic acid formula toilet bowl cleaner label design with crisp lemon-fresh visual energy and clear benefit badges.',
+    year: '2026',
+    packagingType: '1 Litre Angled Neck Bottle Label',
+    deliverables: ['Die-Cut Bottle Label', 'Realistic Product Mockup'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '1 Litre Bottle',
+    mockupVariant: 'syrup-bottle',
+    imageSrc: '/portfolio/homecare/toilet-cleaner.jpg',
+  },
   {
     id: 'fm-real-sky-pure',
     code: 'FM-01',
