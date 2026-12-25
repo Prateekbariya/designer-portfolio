@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { siteConfig } from '../../data/siteConfig';
+import { BrandLogo } from './BrandLogo';
 
 export const Preloader: React.FC = () => {
   const [visible, setVisible] = useState(true);
@@ -50,11 +50,8 @@ export const Preloader: React.FC = () => {
         >
           {/* Top bar */}
           <div className="flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#7D8494]">
-            <span className="flex items-center gap-2 text-white">
-              <span className="w-2 h-2 rounded-full bg-[#3B82F6] shadow-[0_0_8px_#3B82F6]" />
-              {siteConfig.studioWordmark}
-            </span>
-            <span>Portfolio Experience</span>
+            <BrandLogo compact />
+            <span className="hidden sm:inline">Portfolio Experience</span>
           </div>
 
           {/* Center kinetic wordmark */}

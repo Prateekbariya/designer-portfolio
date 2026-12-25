@@ -7,7 +7,7 @@ import type { SiteConfig } from '../types/portfolio';
  */
 export const siteConfig: SiteConfig = {
   designerName: 'Pratik Bariya',
-  studioWordmark: 'PRATIK.',
+  studioWordmark: 'MASTER CREATIVE DESIGNER',
   professionalTitle: 'Graphic Designer & Visual Brand Specialist',
   heroHeadline: 'Creative Designs That Make Brands Stand Out.',
   heroSubtext:

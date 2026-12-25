@@ -38,8 +38,8 @@ export const ContactSection: React.FC = () => {
 
   const whatsappUrl = siteConfig.contact.whatsappDigits
     ? `https://wa.me/${siteConfig.contact.whatsappDigits}?text=${encodeURIComponent(
-        'Hello! I would like to discuss a graphic design project.'
-      )}`
+      'Hello! I would like to discuss a graphic design project.'
+    )}`
     : null;
 
   const validate = () => {
@@ -239,9 +239,8 @@ export const ContactSection: React.FC = () => {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Your full name"
-                  className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors ${
-                    errors.name ? 'border-red-500' : 'border-[#E2E4E9]'
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors ${errors.name ? 'border-red-500' : 'border-[#E2E4E9]'
+                    }`}
                 />
                 {errors.name && <p className="text-xs text-red-600 mt-1">{errors.name}</p>}
               </div>
@@ -256,9 +255,8 @@ export const ContactSection: React.FC = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@company.com"
-                  className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors ${
-                    errors.email ? 'border-red-500' : 'border-[#E2E4E9]'
-                  }`}
+                  className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors ${errors.email ? 'border-red-500' : 'border-[#E2E4E9]'
+                    }`}
                 />
                 {errors.email && <p className="text-xs text-red-600 mt-1">{errors.email}</p>}
               </div>
@@ -308,9 +306,8 @@ export const ContactSection: React.FC = () => {
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Tell me about your products, packaging dimensions, timeline, or campaign goals..."
-                className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors resize-y ${
-                  errors.details ? 'border-red-500' : 'border-[#E2E4E9]'
-                }`}
+                className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors resize-y ${errors.details ? 'border-red-500' : 'border-[#E2E4E9]'
+                  }`}
               />
               {errors.details && <p className="text-xs text-red-600 mt-1">{errors.details}</p>}
             </div>

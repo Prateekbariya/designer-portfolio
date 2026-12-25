@@ -26,9 +26,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       whileInView={{ opacity: 1 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.45 }}
-      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 mb-6 border-b ${
-        dark ? 'border-[#262A34]' : 'border-[#E2E4E9]'
-      }`}
+      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 mb-6 border-b ${dark ? 'border-[#262A34]' : 'border-[#E2E4E9]'
+        }`}
     >
       <div className="max-w-2xl">
         <div className="flex items-center gap-3 mb-2 overflow-hidden">
@@ -47,9 +46,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
               aria-hidden="true"
             />
             <span
-              className={`font-mono-meta text-xs uppercase tracking-[0.16em] ${
-                dark ? 'text-[#A3A8B4]' : 'text-[#525866]'
-              }`}
+              className={`font-mono-meta text-xs uppercase tracking-[0.16em] ${dark ? 'text-[#A3A8B4]' : 'text-[#525866]'
+                }`}
             >
               {eyebrow}
             </span>
@@ -63,9 +61,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
             whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.78, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className={`font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] ${
-              dark ? 'text-[#F7F7F5]' : 'text-[#111318]'
-            }`}
+            className={`font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] ${dark ? 'text-[#F7F7F5]' : 'text-[#111318]'
+              }`}
           >
             {title}{' '}
             {italicAccent && (
@@ -81,9 +78,8 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-          className={`mt-4 text-base sm:text-lg leading-relaxed ${
-            dark ? 'text-[#A3A8B4]' : 'text-[#525866]'
-          }`}
+          className={`mt-4 text-base sm:text-lg leading-relaxed ${dark ? 'text-[#A3A8B4]' : 'text-[#525866]'
+            }`}
         >
           {description}
         </motion.p>

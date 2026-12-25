@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Search } from 'lucide-react';
-import { navItems, siteConfig } from '../../data/siteConfig';
+import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
+import { BrandLogo } from '../ui/BrandLogo';
 
 const sectionIds = navItems.map((i) => i.id);
 
@@ -33,12 +34,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           }`}
         >
           {/* Wordmark */}
-          <a
-            href="#home"
-            className="flex items-center gap-2 font-display text-base sm:text-lg font-bold tracking-[-0.03em] text-white shrink-0"
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#38BDF8] shadow-[0_0_10px_#38BDF8]" />
-            <span>{siteConfig.studioWordmark}</span>
+          <a href="#home" className="shrink-0" aria-label="Master Creative Designer Home">
+            <BrandLogo compact />
           </a>
 
           {/* Desktop Navigation */}
@@ -108,10 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             className="fixed inset-0 z-50 glass-dark-strong xl:hidden flex flex-col justify-between p-6"
           >
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2 font-display text-lg font-bold text-white">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#38BDF8]" />
-                {siteConfig.studioWordmark}
-              </span>
+              <BrandLogo compact />
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

@@ -1,17 +1,15 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { navItems, siteConfig } from '../../data/siteConfig';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#0F1115] text-[#F7F7F5] border-t border-[#262A34]">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-16">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-12 border-b border-[#262A34]">
-          <div className="max-w-lg">
-            <div className="flex items-center gap-2 font-display text-xl font-bold mb-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB]" />
-              {siteConfig.studioWordmark}
-            </div>
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-10 border-b border-[#262A34]">
+          <div className="max-w-lg space-y-4">
+            <BrandLogo showTagline />
             <p className="text-sm text-[#A3A8B4] leading-relaxed">
               {siteConfig.designerName} — {siteConfig.professionalTitle}. Specializing in
               Pharmaceutical, Nutraceutical, Cosmetic Packaging, Branding, and Social Media

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F1115"/>
-  <rect x="6" y="6" width="52" height="52" rx="12" stroke="#262A34" stroke-width="1.5"/>
-  <path d="M20 44V20H33C38.5228 20 43 24.4772 43 30V34C43 39.5228 38.5228 44 33 44H20Z" stroke="#F7F7F5" stroke-width="3.5" stroke-linejoin="round"/>
-  <circle cx="44" cy="20" r="4" fill="#2563EB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68" fill="none">
+  <polygon points="32,4 58,15 32,26 6,15" fill="#329AD6"/>
+  <polygon points="6,17.5 30.5,28 30.5,63 6,52.5" fill="#2E96D3"/>
+  <polygon points="33.5,28 58,17.5 58,52.5 33.5,63" fill="#3BA4DF"/>
+  <text x="18.2" y="48" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Arial, sans-serif">C</text>
+  <text x="45.8" y="48" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Arial, sans-serif">D</text>
 </svg>
