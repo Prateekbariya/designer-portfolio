@@ -16,6 +16,36 @@ export const cosmeticCategories = [
 
 export const cosmeticProjects: ProjectItem[] = [
   {
+    id: 'cs-real-masks',
+    code: 'CS-01',
+    discipline: 'cosmetics',
+    title: 'Facial Sheet Mask Collection',
+    brand: 'Skincare Packaging Series',
+    category: 'Skincare Packaging',
+    description:
+      'Cohesive single-use facial sheet mask pouch packaging series featuring colour-coded variants, front/back instruction diagrams, and clean botanical illustrations.',
+    year: '2026',
+    packagingType: 'Single-Sachet Sheet Mask Pouch',
+    designConcept:
+      'Bright variant-specific pastel headers paired with clean white ingredient panels and illustrated usage icons for effortless shelf differentiation.',
+    deliverables: [
+      'Front & Back Pouch Artwork',
+      'How-to-Use Icon Set',
+      'Botanical Studio Mockups',
+    ],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: 'Standard Sheet Mask Sachet',
+    mockupVariant: 'pouch',
+    imageSrc: '/portfolio/cosmetics/mask-hyaluronic.jpg',
+    gallery: [
+      { label: 'Hyaluronic — Deep Moisturizing', imageSrc: '/portfolio/cosmetics/mask-hyaluronic.jpg' },
+      { label: 'Charcoal — Perfect D-Toxing', imageSrc: '/portfolio/cosmetics/mask-charcoal.jpg' },
+      { label: 'Aloe Vera — Skin Soothing', imageSrc: '/portfolio/cosmetics/mask-aloe-vera.jpg' },
+      { label: 'Snail — Ultra Lifting', imageSrc: '/portfolio/cosmetics/mask-snail.jpg' },
+      { label: 'Diamond — Express Shining', imageSrc: '/portfolio/cosmetics/mask-diamond.jpg' },
+    ],
+  },
+  {
     id: 'cs-01',
     code: 'CS-01',
     discipline: 'cosmetics',
