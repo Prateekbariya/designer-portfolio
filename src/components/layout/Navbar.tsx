@@ -14,20 +14,39 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const [nearTop, setNearTop] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const activeId = useScrollSpy(sectionIds, 180);
   useBodyScrollLock(mobileOpen);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 36);
+      setNavVisible(y < 80);
+    };
+    const onMouseMove = (e: MouseEvent) => {
+      setNearTop(e.clientY <= 88);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('mousemove', onMouseMove);
+    };
   }, []);
+
+  const showHeader = navVisible || nearTop || mobileOpen;
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          showHeader ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+        }`}
+      >
         <div
           className={`pointer-events-auto max-w-[1400px] mx-auto px-4 sm:px-5 py-2.5 rounded-full flex items-center justify-between gap-4 transition-all duration-300 ${
             scrolled ? 'glass-dark-strong' : 'glass-dark'
