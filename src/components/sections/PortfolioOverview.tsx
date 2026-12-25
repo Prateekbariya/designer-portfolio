@@ -84,10 +84,10 @@ export const PortfolioOverview: React.FC = () => {
                 key={cat.code}
                 href={cat.href}
                 onContextMenu={(e) => e.preventDefault()}
-                className="group relative rounded-2xl glass-dark hover:border-[#38BDF8]/70 hover:-translate-y-1.5 transition-all duration-300 flex flex-col overflow-hidden min-h-[270px]"
+                className="group relative rounded-2xl border border-white/12 bg-[#090D16] hover:border-[#38BDF8]/70 hover:-translate-y-1.5 hover:shadow-[0_12px_36px_-8px_rgba(56,189,248,0.28)] transition-all duration-300 flex flex-col overflow-hidden"
               >
-                {/* Individual visual artwork area (bottom-to-top fade) */}
-                <div className="relative h-36 w-full overflow-hidden shrink-0">
+                {/* Individual visual artwork area (seamless bottom-to-top fade) */}
+                <div className="relative h-40 w-full overflow-hidden shrink-0">
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
@@ -100,8 +100,8 @@ export const PortfolioOverview: React.FC = () => {
                           }
                         : {
                             backgroundImage: 'url(/portfolio-categories.jpg)',
-                            backgroundSize: '740% auto',
-                            backgroundPosition: `${bgPosX} 86%`,
+                            backgroundSize: '760% auto',
+                            backgroundPosition: `${bgPosX} 88%`,
                             backgroundRepeat: 'no-repeat',
                           }
                     }
@@ -109,21 +109,23 @@ export const PortfolioOverview: React.FC = () => {
                   {/* Smooth Down-to-Up Dark Fade */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0A0E17] via-[#0A0E17]/35 to-[#0A0E17]/20"
+                    className="absolute inset-0 bg-gradient-to-t from-[#090D16] via-[#090D16]/25 to-transparent"
                   />
 
-                  {/* Top index + arrow overlay */}
-                  <div className="relative z-10 flex items-center justify-between p-3.5">
-                    <span className="font-mono-meta text-xs text-[#38BDF8] drop-shadow">
+                  {/* Top crisp frosted pills for index & arrow */}
+                  <div className="relative z-10 flex items-center justify-between p-2.5">
+                    <span className="font-mono-meta text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/15 text-[#38BDF8]">
                       {cat.code}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-white/80 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all drop-shadow" />
+                    <span className="w-6 h-6 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/85 group-hover:bg-[#38BDF8] group-hover:text-[#07090E] group-hover:border-[#38BDF8] transition-colors">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
                 </div>
 
-                {/* Card Copy */}
-                <div className="p-4 pt-2 flex-1 flex flex-col justify-end bg-[#0A0E17]/90">
-                  <h3 className="font-display text-base font-semibold text-white leading-snug">
+                {/* Top-aligned copy so every title sits on one clean horizontal line */}
+                <div className="p-4 pt-2 flex-1 flex flex-col justify-start bg-[#090D16]">
+                  <h3 className="font-display text-[15px] font-semibold text-white leading-snug group-hover:text-[#38BDF8] transition-colors">
                     {cat.label}
                   </h3>
                   <p className="text-[11px] text-[#94A3B8] mt-1.5 leading-relaxed">
