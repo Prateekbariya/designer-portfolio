@@ -31,7 +31,9 @@ export const AboutSection: React.FC = () => {
                 <img
                   src={siteConfig.about.portraitSrc}
                   alt={siteConfig.designerName}
-                  className="w-full h-full object-cover absolute inset-0"
+                  draggable={false}
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="w-full h-full object-cover object-top absolute inset-0 select-none pointer-events-none"
                 />
               ) : (
                 <>

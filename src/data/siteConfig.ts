@@ -25,7 +25,7 @@ export const siteConfig: SiteConfig = {
       'Great packaging earns a second glance before a single word is read. Every color, grid line, hierarchy shift, and finish should serve the product’s credibility and the customer’s confidence.',
     creativeApproach:
       'I pair strategic research and shelf positioning with disciplined typography, clean dielines, and print-accurate production files — ensuring designs look equally sharp in hand and across digital touchpoints.',
-    portraitSrc: undefined,
+    portraitSrc: '/profile.jpg',
   },
   contact: {
     headline: "Have a Project in Mind? Let's Create Something Amazing.",
