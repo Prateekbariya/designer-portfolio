@@ -11,10 +11,47 @@ export const brandingCategories = [
   'Invitation Cards',
   'Product Catalogues',
   'Marketing Materials',
+  'FMCG Packaging',
   'Packaging Concepts',
 ] as const;
 
 export const brandingProjects: ProjectItem[] = [
+  {
+    id: 'br-real-pure-nature',
+    code: 'FM-01',
+    discipline: 'branding',
+    title: 'Pure Nature FreshDrop — 250ml Juice Cans',
+    brand: 'Pure Nature',
+    category: 'FMCG Packaging',
+    description:
+      'Complete 6-flavour FMCG beverage can packaging line (Kiwi, Guava, Strawberry, Orange, Apple & Grape) with 100% natural, no-added-sugar positioning and clean nutrition layout.',
+    year: '2026',
+    packagingType: '250ml Aluminium Beverage Cans',
+    designConcept:
+      'Crisp white matte base with bold colour-coded flavour typography and fresh fruit splashes for immediate shelf recall.',
+    deliverables: [
+      '6 Flavour Can Wraps',
+      'Nutrition Facts & Barcode Grid',
+      'Solo & Group 3D Mockups',
+    ],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '250 ml Can Wrap',
+    mockupVariant: 'carton-box',
+    imageSrc: '/portfolio/pure-nature/group-apple-orange-kiwi.jpg',
+    gallery: [
+      { label: 'Apple, Orange & Kiwi', imageSrc: '/portfolio/pure-nature/group-apple-orange-kiwi.jpg' },
+      { label: 'Apple, Kiwi & Guava', imageSrc: '/portfolio/pure-nature/group-apple-kiwi-guava.jpg' },
+      { label: 'Grape, Strawberry & Guava', imageSrc: '/portfolio/pure-nature/group-grape-straw-guava.jpg' },
+      { label: 'Strawberry, Orange & Guava', imageSrc: '/portfolio/pure-nature/group-straw-orange-guava.jpg' },
+      { label: 'Orange, Guava & Apple', imageSrc: '/portfolio/pure-nature/group-orange-guava-apple.jpg' },
+      { label: 'Kiwi Flavour', imageSrc: '/portfolio/pure-nature/kiwi.jpg' },
+      { label: 'Guava Flavour', imageSrc: '/portfolio/pure-nature/guava.jpg' },
+      { label: 'Strawberry Flavour', imageSrc: '/portfolio/pure-nature/strawberry.jpg' },
+      { label: 'Orange Flavour', imageSrc: '/portfolio/pure-nature/orange.jpg' },
+      { label: 'Apple Flavour', imageSrc: '/portfolio/pure-nature/apple.jpg' },
+      { label: 'Grape Flavour', imageSrc: '/portfolio/pure-nature/grape.jpg' },
+    ],
+  },
   {
     id: 'br-real-01',
     code: 'BR-01',
