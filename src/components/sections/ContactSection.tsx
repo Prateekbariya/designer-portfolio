@@ -92,14 +92,29 @@ export const ContactSection: React.FC = () => {
   ];
 
   return (
-    <section id="contact" className="mesh-light text-[#111318] pt-8 pb-12 md:pt-10 md:pb-14">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+    <section
+      id="contact"
+      className="relative overflow-hidden text-[#111318] pt-10 pb-14 md:pt-12 md:pb-16"
+    >
+      {/* Matching Desk Background Image */}
+      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+        <img
+          src="/hero-bg.jpg"
+          alt=""
+          loading="lazy"
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#07090E]/78 backdrop-blur-[2px]" />
+      </div>
+
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
           index="08"
           eyebrow="Contact"
           title="Have a Project in Mind?"
           italicAccent="Let's Create Something Amazing."
           description="Share your packaging, branding, or social media brief below to get started."
+          dark
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
