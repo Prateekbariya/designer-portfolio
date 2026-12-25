@@ -47,7 +47,11 @@ export const fmcgProjects: ProjectItem[] = [
     tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     dimensions: '1 Litre Bottle',
     mockupVariant: 'syrup-bottle',
-    imageSrc: '/portfolio/homecare/toilet-cleaner.jpg',
+    imageSrc: '/portfolio/homecare/toilet-cleaner-promo.jpg',
+    gallery: [
+      { label: 'Promotional Feature Poster', imageSrc: '/portfolio/homecare/toilet-cleaner-promo.jpg' },
+      { label: 'Product Bottle Render', imageSrc: '/portfolio/homecare/toilet-cleaner.jpg' },
+    ],
   },
   {
     id: 'fm-real-sky-pure',
