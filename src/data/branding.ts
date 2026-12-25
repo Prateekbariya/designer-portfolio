@@ -16,6 +16,27 @@ export const brandingCategories = [
 
 export const brandingProjects: ProjectItem[] = [
   {
+    id: 'br-real-adeshwara-brochure',
+    code: 'BR-01',
+    discipline: 'branding',
+    title: 'Adeshwara Chemicals — Corporate Brochure',
+    brand: 'Adeshwara Chemicals',
+    category: 'Brochures',
+    description:
+      'Clean corporate tri-fold/bi-fold product brochure presenting Complete Ingredient Solutions, specialty chemicals, surfactants, fragrances, and ready-to-use bases.',
+    year: '2026',
+    packagingType: 'Print Corporate Brochure',
+    deliverables: ['Cover & Back Layout', 'Inner Product Directory Spread', 'Print-Ready PDF'],
+    tools: ['Adobe InDesign', 'Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: 'A4 Bi-Fold Spread',
+    mockupVariant: 'brochure',
+    imageSrc: '/portfolio/branding/adeshwara-cover.jpg',
+    gallery: [
+      { label: 'Cover & Back Mockup', imageSrc: '/portfolio/branding/adeshwara-cover.jpg' },
+      { label: 'Inner Product Spread', imageSrc: '/portfolio/branding/adeshwara-spread.jpg' },
+    ],
+  },
+  {
     id: 'br-real-01',
     code: 'BR-01',
     discipline: 'branding',
