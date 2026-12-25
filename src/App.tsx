@@ -97,7 +97,7 @@ export const App: React.FC = () => {
     <MotionConfig reducedMotion="user">
       <SmoothScrollProvider>
         <Preloader />
-        <div className="min-h-screen bg-[#07090E] text-[#111318] pb-24 lg:pb-0">
+        <div className="min-h-screen w-full overflow-x-clip bg-[#07090E] text-[#111318] pb-24 lg:pb-0">
           <FuturisticChrome />
           <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
           <main>

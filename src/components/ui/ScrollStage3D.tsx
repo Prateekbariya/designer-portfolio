@@ -23,7 +23,7 @@ export const ScrollStage3D: React.FC<ScrollStage3DProps> = ({ children, classNam
   const opacity = useTransform(scrollYProgress, [0, 0.25, 1], [0.7, 0.96, 1]);
 
   return (
-    <div ref={ref} style={{ perspective: '1600px' }} className={className}>
+    <div ref={ref} style={{ perspective: '1600px' }} className={`overflow-x-clip ${className}`}>
       <motion.div
         style={{
           rotateX,
