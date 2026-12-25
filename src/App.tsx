@@ -62,8 +62,24 @@ export const App: React.FC = () => {
         setPaletteOpen((prev) => !prev);
       }
     };
+    const onContextMenu = (e: MouseEvent) => {
+      if ((e.target as HTMLElement | null)?.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
+    const onDragStart = (e: DragEvent) => {
+      if ((e.target as HTMLElement | null)?.tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('contextmenu', onContextMenu);
+    document.addEventListener('dragstart', onDragStart);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('contextmenu', onContextMenu);
+      document.removeEventListener('dragstart', onDragStart);
+    };
   }, []);
 
   const handleOpenProject = (project: ProjectItem, list: ProjectItem[]) => {

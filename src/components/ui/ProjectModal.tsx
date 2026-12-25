@@ -104,9 +104,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
             {/* Content */}
             <div className="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* Visual Showcase */}
+              {/* Visual Showcase (uncropped full artwork) */}
               <div className="lg:col-span-7 space-y-4">
-                <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E2E4E9]">
+                <div
+                  className="aspect-[4/3] sm:aspect-auto sm:min-h-[460px] max-h-[75vh] w-full rounded-2xl overflow-hidden border border-[#E2E4E9] bg-[#F1F4F9] flex items-center justify-center"
+                  onContextMenu={(e) => e.preventDefault()}
+                >
                   <MockupPlate
                     code={project.code}
                     title={project.title}

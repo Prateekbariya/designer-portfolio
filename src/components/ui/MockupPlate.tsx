@@ -42,12 +42,23 @@ export const MockupPlate: React.FC<MockupPlateProps> = ({
 }) => {
   if (imageSrc) {
     return (
-      <div className={`relative w-full h-full overflow-hidden ${disciplineBg[discipline]} ${className}`}>
+      <div
+        className={`relative w-full h-full overflow-hidden select-none ${disciplineBg[discipline]} ${className}`}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+      >
         <img
           src={imageSrc}
           alt={title}
           loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+          draggable={false}
+          className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+        />
+        {/* Transparent anti-save/copy shield */}
+        <div
+          className="absolute inset-0 z-10"
+          aria-hidden="true"
+          onContextMenu={(e) => e.preventDefault()}
         />
       </div>
     );
