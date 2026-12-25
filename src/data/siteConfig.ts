@@ -6,8 +6,8 @@ import type { SiteConfig } from '../types/portfolio';
  * No fake contact information or invented credentials are used.
  */
 export const siteConfig: SiteConfig = {
-  designerName: '[Your Name]',
-  studioWordmark: 'STUDIO.',
+  designerName: 'Pratik Bariya',
+  studioWordmark: 'PRATIK.',
   professionalTitle: 'Graphic Designer & Visual Brand Specialist',
   heroHeadline: 'Creative Designs That Make Brands Stand Out.',
   heroSubtext:
@@ -15,7 +15,7 @@ export const siteConfig: SiteConfig = {
   heroIntro:
     'Dedicated to building sharp, print-ready packaging systems and scroll-stopping digital campaigns across healthcare, wellness, and beauty.',
   about: {
-    yearsExperience: '[X+ Years Experience]',
+    yearsExperience: 'Packaging & Brand Specialist',
     availability: 'Available for Freelance & Agency Projects',
     intro:
       'I am a Graphic Designer & Visual Brand Specialist focused on helping pharmaceutical, nutraceutical, and cosmetic brands communicate trust, clarity, and distinction — from regulatory-conscious medicine cartons to luxury beauty shelves and high-converting social media feeds.',
