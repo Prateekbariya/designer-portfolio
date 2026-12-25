@@ -16,6 +16,32 @@ export const nutraceuticalCategories = [
 
 export const nutraceuticalProjects: ProjectItem[] = [
   {
+    id: 'nt-real-chocotein',
+    code: 'NT-01',
+    discipline: 'nutraceutical',
+    title: 'Chocotein Protein Bars (5 Flavours)',
+    brand: 'Chocotein',
+    category: 'Protein Powder Packaging',
+    description:
+      'Outdoor-inspired 50g protein bar wrapper series (10g Protein, 5g Fiber, Gluten Free, No Added Sugar) across 5 fruit-chocolate flavours.',
+    year: '2026',
+    packagingType: '50g Flow-Wrap Bar Packaging',
+    designConcept:
+      'Mountain silhouette storytelling with vibrant flavour-coded gradients built for active, on-the-go fitness audiences.',
+    deliverables: ['5 Flavour Wrappers', 'Lifestyle Campaign Photography'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'AI Image Generation'],
+    dimensions: '50g Bar Wrapper',
+    mockupVariant: 'pouch',
+    imageSrc: '/portfolio/nutra/chocotein-blueberry.jpg',
+    gallery: [
+      { label: 'Choco Blueberry Bar', imageSrc: '/portfolio/nutra/chocotein-blueberry.jpg' },
+      { label: 'Choco Strawberry Bar', imageSrc: '/portfolio/nutra/chocotein-strawberry.jpg' },
+      { label: 'Choco Grape Bar', imageSrc: '/portfolio/nutra/chocotein-grape.jpg' },
+      { label: 'Choco Guava Bar', imageSrc: '/portfolio/nutra/chocotein-guava.jpg' },
+      { label: 'Choco Pineapple Bar', imageSrc: '/portfolio/nutra/chocotein-pineapple.jpg' },
+    ],
+  },
+  {
     id: 'nt-real-01',
     code: 'NT-01',
     discipline: 'nutraceutical',

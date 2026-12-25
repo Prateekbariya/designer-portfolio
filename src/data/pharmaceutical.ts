@@ -33,6 +33,7 @@ export const pharmaceuticalProjects: ProjectItem[] = [
     imageSrc: '/portfolio/pharma/couflex-shelf.jpg',
     gallery: [
       { label: 'Pharmacy Shelf Render', imageSrc: '/portfolio/pharma/couflex-shelf.jpg' },
+      { label: 'Flatlay Grid Composition', imageSrc: '/portfolio/pharma/couflex-flatlay.jpg' },
       { label: 'Hand-Held Lifestyle Shot', imageSrc: '/portfolio/pharma/couflex-hand.jpg' },
       { label: 'Pharmacist Campaign 1', imageSrc: '/portfolio/pharma/couflex-pharmacist-1.jpg' },
       { label: 'Pharmacist Campaign 2', imageSrc: '/portfolio/pharma/couflex-pharmacist-2.jpg' },

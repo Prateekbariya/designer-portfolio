@@ -33,6 +33,23 @@ export const fmcgProjects: ProjectItem[] = [
     ],
   },
   {
+    id: 'hm-real-glass-cleaner',
+    code: 'HC-03',
+    discipline: 'branding',
+    title: 'SAC Adeshwar All Purpose Glass Cleaner',
+    brand: 'SAC Adeshwar',
+    category: 'Homecare',
+    description:
+      '500ml trigger spray bottle label design for streak-free glass & mirror cleaner with clear 5x shine and quick-dry benefits.',
+    year: '2026',
+    packagingType: '500ml Trigger Spray Bottle',
+    deliverables: ['Front Label Design', 'Home Interior Mockup'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '500 ml Bottle',
+    mockupVariant: 'syrup-bottle',
+    imageSrc: '/portfolio/homecare/glass-cleaner.jpg',
+  },
+  {
     id: 'hm-real-toilet-cleaner',
     code: 'HC-02',
     discipline: 'branding',
