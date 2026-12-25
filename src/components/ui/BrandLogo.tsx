@@ -27,7 +27,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <span className="flex flex-col leading-none">
         <span
           className={`font-display font-bold tracking-[0.02em] uppercase text-[#3BA4DF] whitespace-nowrap ${
-            compact ? 'text-[12px] sm:text-[13px]' : 'text-sm sm:text-base'
+            compact ? 'text-[10.5px] sm:text-[13px]' : 'text-xs sm:text-base'
           }`}
         >
           Master Creative Designer
