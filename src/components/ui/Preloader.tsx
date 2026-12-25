@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BrandLogo } from './BrandLogo';
 
 export const Preloader: React.FC = () => {
   const [visible, setVisible] = useState(true);
@@ -16,21 +15,20 @@ export const Preloader: React.FC = () => {
       return;
     }
 
-    const duration = 950;
+    const duration = 1250;
     const start = performance.now();
     let frameId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const ratio = Math.min(elapsed / duration, 1);
-      // Smooth ease-out progress curve
       const eased = 1 - Math.pow(1 - ratio, 3);
       setProgress(Math.round(eased * 100));
 
       if (ratio < 1) {
         frameId = requestAnimationFrame(tick);
       } else {
-        setTimeout(() => setVisible(false), 180);
+        setTimeout(() => setVisible(false), 260);
       }
     };
 
@@ -46,44 +44,39 @@ export const Preloader: React.FC = () => {
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.78, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] bg-[#0B0D11] text-[#F7F7F5] flex flex-col justify-between p-6 sm:p-10 lg:p-14"
+          className="fixed inset-0 z-[100] bg-[#07090E] text-[#F8FAFC] flex flex-col items-center justify-center p-6 overflow-hidden"
         >
-          {/* Top bar */}
-          <div className="flex items-center justify-between font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#7D8494]">
-            <BrandLogo compact />
-            <span className="hidden sm:inline">Portfolio Experience</span>
-          </div>
+          {/* Ambient sky-blue glow behind the MCD logo */}
+          <div
+            className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#2D9BE0]/20 blur-[100px] pointer-events-none"
+            aria-hidden="true"
+          />
 
-          {/* Center kinetic wordmark */}
-          <div className="overflow-hidden text-center">
-            <motion.p
-              initial={{ y: '100%', opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em]"
-            >
-              Packaging{' '}
-              <span className="font-serif-editorial italic font-normal text-[#3B82F6]">
-                &amp; Visual
-              </span>{' '}
-              Identity
-            </motion.p>
-          </div>
+          {/* Official Master Creative Designer Logo */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.86, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex flex-col items-center gap-6"
+          >
+            <img
+              src="/mcd-logo.png"
+              alt="Master Creative Designer — We design your dreams"
+              className="w-44 sm:w-56 md:w-64 h-auto object-contain drop-shadow-[0_0_28px_rgba(45,155,224,0.35)]"
+            />
+          </motion.div>
 
-          {/* Bottom counter & progress line */}
-          <div className="space-y-3">
-            <div className="flex items-end justify-between">
-              <span className="font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#7D8494]">
-                Loading Showcase
-              </span>
-              <span className="font-display text-4xl sm:text-6xl font-semibold tabular-nums tracking-[-0.04em] text-white">
-                {String(progress).padStart(3, '0')}
-                <span className="text-[#3B82F6] text-2xl sm:text-3xl">%</span>
+          {/* Bottom Progress Rail & Counter */}
+          <div className="relative z-10 w-full max-w-xs mt-10 space-y-2.5">
+            <div className="flex items-center justify-between font-mono-meta text-[11px] tracking-[0.16em] text-[#94A3B8]">
+              <span className="uppercase">Loading Portfolio</span>
+              <span className="text-white tabular-nums font-medium">
+                {String(progress).padStart(3, '0')}%
               </span>
             </div>
-            <div className="h-[2px] w-full bg-[#262A34] overflow-hidden rounded-full">
+            <div className="h-[2px] w-full bg-white/10 overflow-hidden rounded-full">
               <div
-                className="h-full bg-gradient-to-r from-[#2563EB] to-[#60A5FA] transition-[width] duration-75"
+                className="h-full bg-gradient-to-r from-[#2D9BE0] via-[#38BDF8] to-[#60A5FA] shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-[width] duration-75"
                 style={{ width: `${progress}%` }}
               />
             </div>
