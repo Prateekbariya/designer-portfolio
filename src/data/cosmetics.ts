@@ -56,6 +56,11 @@ export const cosmeticProjects: ProjectItem[] = [
     dimensions: '100 ml / 3.53 FL.OZ',
     mockupVariant: 'tube',
     imageSrc: '/portfolio/cosmetics/gentle-face-wash.jpg',
+    gallery: [
+      { label: 'Botanical Flatlay', imageSrc: '/portfolio/cosmetics/gentle-face-wash.jpg' },
+      { label: 'Warm Studio Stone Shot', imageSrc: '/portfolio/cosmetics/gentle-face-wash-stone.jpg' },
+      { label: 'Forest Moss Shot', imageSrc: '/portfolio/cosmetics/gentle-face-wash-moss.jpg' },
+    ],
   },
   {
     id: 'cs-real-masks',

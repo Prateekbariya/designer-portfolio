@@ -9,6 +9,29 @@ export const fmcgCategories = [
 
 export const fmcgProjects: ProjectItem[] = [
   {
+    id: 'hm-real-floor-cleaner',
+    code: 'HC-01',
+    discipline: 'branding',
+    title: 'Smart Crystal Floor Cleaner (5L)',
+    brand: 'Smart Crystal',
+    category: 'Homecare',
+    description:
+      'Complete 5-litre floor cleaner jerrycan label range across 4 fresh variants — Lemon, Rose, Jasmine, and Lavender — engineered for bold retail visibility.',
+    year: '2026',
+    packagingType: '5 Litre HDPE Jerrycan Label',
+    deliverables: ['4 Fragrance Variants', 'Transparent Cutout Mockups'],
+    tools: ['CorelDRAW', 'Adobe Photoshop'],
+    dimensions: '5 Litres Jerrycan',
+    mockupVariant: 'syrup-bottle',
+    imageSrc: '/portfolio/homecare/floor-lemon.png',
+    gallery: [
+      { label: 'Lemon Fragrance', imageSrc: '/portfolio/homecare/floor-lemon.png' },
+      { label: 'Rose Fragrance', imageSrc: '/portfolio/homecare/floor-rose.png' },
+      { label: 'Jasmine Fragrance', imageSrc: '/portfolio/homecare/floor-jasmine.png' },
+      { label: 'Lavender Fragrance', imageSrc: '/portfolio/homecare/floor-lavender.png' },
+    ],
+  },
+  {
     id: 'hm-real-divyadhup',
     code: 'HC-01',
     discipline: 'branding',
@@ -30,6 +53,9 @@ export const fmcgProjects: ProjectItem[] = [
       { label: 'Rose Fragrance', imageSrc: '/portfolio/homecare/divyadhup-rose.jpg' },
       { label: 'Sandalwood Fragrance', imageSrc: '/portfolio/homecare/divyadhup-sandalwood.jpg' },
       { label: 'Lavender Fragrance', imageSrc: '/portfolio/homecare/divyadhup-lavender.jpg' },
+      { label: 'Rose — Botanical Moss Shot', imageSrc: '/portfolio/homecare/divyadhup-rose-moss.jpg' },
+      { label: 'Sandalwood — Botanical Moss Shot', imageSrc: '/portfolio/homecare/divyadhup-sandalwood-moss.jpg' },
+      { label: 'Lavender — Botanical Moss Shot', imageSrc: '/portfolio/homecare/divyadhup-lavender-moss.jpg' },
     ],
   },
   {
