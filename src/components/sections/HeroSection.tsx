@@ -1,15 +1,20 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, ArrowDown, Sparkles, Box } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, Phone, FileText, Layers } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { MagneticButton } from '../ui/MagneticButton';
 import { ThreeHeroScene } from '../ui/ThreeHeroScene';
+import { BrandLogo } from '../ui/BrandLogo';
 
-const quickDisciplines = [
-  { code: '01', label: 'Pharmaceutical', href: '#pharmaceutical', note: 'Cartons · Labels' },
-  { code: '02', label: 'Nutraceutical', href: '#nutraceutical', note: 'Tubs · Pouches' },
-  { code: '03', label: 'Cosmetics', href: '#cosmetics', note: 'Serums · Perfume' },
-  { code: '04', label: 'Social Media', href: '#social-media', note: 'Posts · Carousels' },
+const socialLinks = [
+  { label: 'Behance', short: 'Bē', href: siteConfig.contact.socialLinks.behance },
+  { label: 'Facebook', short: 'f', href: siteConfig.contact.socialLinks.facebook },
+  { label: 'Instagram', short: 'IG', href: siteConfig.contact.socialLinks.instagram },
+  {
+    label: 'WhatsApp',
+    short: 'WA',
+    href: `https://wa.me/${siteConfig.contact.whatsappDigits}`,
+  },
 ];
 
 export const HeroSection: React.FC = () => {
@@ -19,188 +24,168 @@ export const HeroSection: React.FC = () => {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, 56]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.18]);
-  const floatCardsY = useTransform(scrollYProgress, [0, 1], [0, -64]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, 52]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.2]);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative min-h-screen mesh-dark text-[#F8FAFC] flex items-center pt-28 pb-24 lg:pb-20 overflow-hidden"
+      className="relative min-h-screen mesh-dark text-[#F8FAFC] flex flex-col justify-between pt-24 pb-8 px-5 md:px-10 lg:px-16 overflow-hidden"
     >
-      {/* Real Interactive 3D WebGL Sculpture */}
+      {/* Real Interactive 3D WebGL Sculpture on the Right */}
       <ThreeHeroScene />
 
-      {/* Subtle gradient readability vignette on left for desktop */}
+      {/* Moody Cinematic Vignette for Razor-Sharp Left Typography */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090E]/88 via-[#07090E]/42 to-transparent z-[1]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#07090E]/92 via-[#07090E]/55 to-transparent z-[1]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#07090E] to-transparent z-[1]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07090E] to-transparent z-[1]"
       />
 
-      {/* Futuristic corner reticle marks */}
-      <span
-        aria-hidden="true"
-        className="hidden lg:block absolute top-24 left-8 w-5 h-5 border-t border-l border-[#38BDF8]/50 z-10 pointer-events-none"
-      />
-      <span
-        aria-hidden="true"
-        className="hidden lg:block absolute bottom-10 right-8 w-5 h-5 border-b border-r border-[#38BDF8]/50 z-10 pointer-events-none"
-      />
+      {/* Top Subtle Info Strip */}
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full flex items-center justify-between pt-2">
+        <span className="hidden sm:inline-flex items-center gap-2 font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#94A3B8]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] animate-pulse" />
+          Master Creative Designer · Vadodara
+        </span>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Copy Column */}
+        <a
+          href={`tel:${siteConfig.contact.phonePlaceholder.replace(/\s+/g, '')}`}
+          className="ml-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-xs font-mono-meta text-white hover:border-[#38BDF8] transition-colors"
+        >
+          <Phone className="w-3.5 h-3.5 text-[#38BDF8]" />
+          <span>{siteConfig.contact.phonePlaceholder}</span>
+        </a>
+      </div>
+
+      {/* Main Stacked Iconic Hero Nameplate */}
+      <motion.div
+        style={{ y: copyY, opacity: copyOpacity }}
+        className="relative z-10 max-w-[1440px] mx-auto w-full my-auto py-8"
+      >
+        <div className="max-w-2xl space-y-5">
+          {/* Compact MCD Brand Mark */}
           <motion.div
-            style={{ y: copyY, opacity: copyOpacity }}
-            className="lg:col-span-7 space-y-6 sm:space-y-7"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.85 }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass-pill"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8] animate-pulse" />
-              <span className="font-mono-meta text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#E2E8F0]">
-                {siteConfig.professionalTitle}
-              </span>
-            </motion.div>
+            <BrandLogo compact showTagline />
+          </motion.div>
 
-            <div className="overflow-hidden py-1">
-              <motion.h1
-                initial={{ y: '108%' }}
+          {/* Stacked BARIYA / PRATIK */}
+          <div className="pt-2">
+            <div className="overflow-hidden">
+              <motion.p
+                initial={{ y: '110%' }}
                 animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-                className="font-display text-4xl sm:text-5xl xl:text-[68px] font-semibold tracking-[-0.035em] leading-[1.02] text-white"
+                transition={{ duration: 0.78, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-3xl sm:text-5xl lg:text-[54px] font-medium tracking-[0.06em] text-white/95 leading-none"
               >
-                {siteConfig.heroHeadline.replace('Stand Out.', '')}
-                <span className="font-serif-editorial italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#38BDF8] to-[#93C5FD]">
-                  Stand Out.
-                </span>
+                BARIYA
+              </motion.p>
+            </div>
+            <div className="overflow-hidden -mt-1 sm:-mt-2">
+              <motion.h1
+                initial={{ y: '110%' }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.88, delay: 1.04, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-6xl sm:text-8xl lg:text-[118px] font-bold tracking-[-0.03em] leading-[0.95] text-transparent bg-clip-text bg-gradient-to-r from-[#2D9BE0] via-[#38BDF8] to-[#60A5FA] drop-shadow-[0_0_40px_rgba(56,189,248,0.28)]"
+              >
+                PRATIK
               </motion.h1>
             </div>
-
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-lg text-[#CBD5E1] leading-relaxed max-w-xl"
+              transition={{ duration: 0.65, delay: 1.18 }}
+              className="mt-3 text-sm sm:text-lg lg:text-xl font-light text-[#E2E8F0] tracking-[0.34em] uppercase"
             >
-              {siteConfig.heroSubtext}
+              Graphic Designer
             </motion.p>
+          </div>
 
-            {/* Glass CTA Row */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-3.5 pt-1"
-            >
-              <MagneticButton>
-                <a
-                  href="#portfolio"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-sm font-medium transition-all shadow-[0_0_30px_rgba(37,99,235,0.45)]"
-                >
-                  View My Work
-                  <ArrowDownRight className="w-4 h-4" />
-                </a>
-              </MagneticButton>
-              <MagneticButton>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full glass-pill hover:bg-white hover:text-[#07090E] text-white text-sm font-medium transition-all"
-                >
-                  Let&apos;s Work Together
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </MagneticButton>
-            </motion.div>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 1.24 }}
+            className="text-sm sm:text-base text-[#94A3B8] max-w-lg leading-relaxed"
+          >
+            Pharmaceutical, Nutraceutical &amp; Cosmetic Packaging · Brand Identity · Social Media
+            Creative Specialist.
+          </motion.p>
 
-            {/* Floating Glass Discipline Selector */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 1.32 }}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4"
-            >
-              {quickDisciplines.map((item) => (
-                <a
-                  key={item.code}
-                  href={item.href}
-                  className="group p-3.5 rounded-2xl glass-dark hover:border-[#38BDF8]/60 transition-all hover:-translate-y-1"
-                >
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="font-mono-meta text-[10px] text-[#38BDF8]">{item.code}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-white transition-colors" />
-                  </div>
-                  <p className="font-display text-sm font-semibold text-white">{item.label}</p>
-                  <p className="font-mono-meta text-[9px] text-[#94A3B8] mt-0.5">{item.note}</p>
-                </a>
-              ))}
-            </motion.div>
-
-            {/* Scroll Cue */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.45 }}
-              className="flex items-center gap-3 pt-2"
-            >
+          {/* Iconic Dual Pill CTAs: Resume & Portfolio */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 1.32 }}
+            className="flex flex-wrap items-center gap-3.5 pt-2"
+          >
+            <MagneticButton>
               <a
                 href="#about"
-                className="inline-flex items-center gap-2 font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#38BDF8] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full glass-pill hover:bg-white hover:text-[#07090E] text-white text-sm font-medium transition-all"
               >
-                <motion.span
-                  animate={{ y: [0, 5, 0] }}
-                  transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-                  className="w-6 h-6 rounded-full glass-pill flex items-center justify-center"
-                >
-                  <ArrowDown className="w-3 h-3" />
-                </motion.span>
-                Scroll to morph 3D stage
+                <FileText className="w-4 h-4 text-[#38BDF8]" />
+                Resume
               </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Right Open 3D Stage with Glass Telemetry Badges */}
-          <motion.div
-            style={{ y: floatCardsY }}
-            className="hidden lg:flex lg:col-span-5 flex-col justify-between min-h-[460px] pointer-events-none select-none"
-          >
-            <div className="flex justify-end">
-              <div className="glass-dark rounded-2xl px-4 py-3 animate-float-slow max-w-[230px]">
-                <div className="flex items-center gap-2 text-[#38BDF8] mb-1">
-                  <Box className="w-3.5 h-3.5" />
-                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em]">
-                    Interactive 3D Stage
-                  </span>
-                </div>
-                <p className="text-xs text-[#CBD5E1] leading-snug">
-                  Move cursor &amp; scroll to rotate the sculptural studio core.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex justify-start pl-4">
-              <div className="glass-dark rounded-2xl px-4 py-3">
-                <div className="flex items-center gap-2 text-[#60A5FA] mb-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em]">
-                    53+ Portfolio Slots
-                  </span>
-                </div>
-                <p className="font-display text-sm font-semibold text-white">
-                  Pharma · Nutra · Beauty · Social
-                </p>
-              </div>
-            </div>
+            </MagneticButton>
+            <MagneticButton>
+              <a
+                href="#portfolio"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#2D9BE0] to-[#38BDF8] hover:from-[#2563EB] hover:to-[#2D9BE0] text-white text-sm font-semibold transition-all shadow-[0_0_28px_rgba(56,189,248,0.42)]"
+              >
+                <Layers className="w-4 h-4" />
+                Portfolio
+              </a>
+            </MagneticButton>
           </motion.div>
         </div>
+      </motion.div>
+
+      {/* Bottom Social Strip + Scroll Hint */}
+      <div className="relative z-10 max-w-[1440px] mx-auto w-full flex flex-wrap items-center justify-between gap-4 pt-4">
+        <div className="flex items-center gap-2.5">
+          {socialLinks.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+              className="w-9 h-9 rounded-full glass-pill flex items-center justify-center font-display text-xs font-semibold text-[#E2E8F0] hover:text-white hover:border-[#38BDF8] hover:-translate-y-0.5 transition-all"
+            >
+              {social.short}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            className="hidden sm:inline-flex items-center gap-1 ml-2 font-mono-meta text-[11px] text-[#94A3B8] hover:text-[#38BDF8] transition-colors"
+          >
+            Let&apos;s Talk
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <a
+          href="#about"
+          className="inline-flex items-center gap-2 font-mono-meta text-[10px] uppercase tracking-[0.18em] text-[#38BDF8] hover:text-white transition-colors"
+        >
+          <span>Scroll to Explore</span>
+          <motion.span
+            animate={{ y: [0, 4, 0] }}
+            transition={{ repeat: Infinity, duration: 1.7, ease: 'easeInOut' }}
+            className="w-6 h-6 rounded-full glass-pill flex items-center justify-center"
+          >
+            <ArrowDown className="w-3 h-3" />
+          </motion.span>
+        </a>
       </div>
     </section>
   );
