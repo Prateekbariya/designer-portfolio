@@ -17,6 +17,34 @@ export const brandingCategories = [
 
 export const brandingProjects: ProjectItem[] = [
   {
+    id: 'br-real-sky-pure',
+    code: 'FM-02',
+    discipline: 'branding',
+    title: 'Sky Pure — Premium Drinking Water',
+    brand: 'Sky Pure',
+    category: 'FMCG Packaging',
+    description:
+      'Vertical 1000ml mineral water bottle label design paired with mountain-source aesthetics, ice splash product renders, and office lifestyle creatives.',
+    year: '2026',
+    packagingType: '1000ml PET Bottle Wrap Label',
+    designConcept:
+      'Deep royal-purple vertical label band with crisp snow-peak line illustration for clean, unmistakable shelf distinction.',
+    deliverables: [
+      'Bottle Label Design',
+      'Ice Splash Hero Render',
+      'Mountain Stream & Office Lifestyle Visuals',
+    ],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'AI Image Generation'],
+    dimensions: '1000 ml Bottle Label',
+    mockupVariant: 'syrup-bottle',
+    imageSrc: '/portfolio/sky-pure/ice-splash.jpg',
+    gallery: [
+      { label: 'Ice Splash Creative', imageSrc: '/portfolio/sky-pure/ice-splash.jpg' },
+      { label: 'Mountain Stream Visual', imageSrc: '/portfolio/sky-pure/mountain-stream.jpg' },
+      { label: 'Office Lifestyle Post', imageSrc: '/portfolio/sky-pure/office-lifestyle.jpg' },
+    ],
+  },
+  {
     id: 'br-real-pure-nature',
     code: 'FM-01',
     discipline: 'branding',
