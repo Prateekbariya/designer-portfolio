@@ -20,6 +20,20 @@ export const socialMediaCategories = [
 
 export const socialMediaCreatives: SocialCreativeItem[] = [
   {
+    id: 'sm-divineglam-sunscreen',
+    code: 'SM-CS',
+    title: 'DivineGlam Sunscreen SPF70+ Promo',
+    category: 'Cosmetic Promotional Posts',
+    platform: 'Instagram',
+    formatLabel: '1080 × 1080 px (1:1)',
+    aspect: 'square',
+    caption: 'High-impact sky-blue cosmetic promo for DivineGlam Sunscreen Cream SPF70+ PA+++ highlighting UVA/UVB protection.',
+    tools: ['Adobe Photoshop', 'Adobe Illustrator'],
+    mockupVariant: 'ig-post',
+    imageSrc: '/portfolio/social/divineglam-sunscreen-post.jpg',
+    featured: true,
+  },
+  {
     id: 'sm-typo-01',
     code: 'TY-01',
     title: 'FOCUS — Typography Post',

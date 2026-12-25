@@ -2,12 +2,38 @@ import type { ProjectItem } from '../types/portfolio';
 
 export const fmcgCategories = [
   'All',
+  'Spices & Food',
   'Beverages & Juices',
   'Drinking Water',
   'Homecare',
 ] as const;
 
 export const fmcgProjects: ProjectItem[] = [
+  {
+    id: 'fm-real-pure-villages',
+    code: 'FM-03',
+    discipline: 'branding',
+    title: 'Pure From Villages — Spice Powder Pouches (500g)',
+    brand: 'Pure From Villages',
+    category: 'Spices & Food',
+    description:
+      'Authentic Indian spice pouch packaging series across Coriander, Jeera, Turmeric, and Chilli powders with top-down wooden bowl photography, grass-silhouette divider, and clean white lower panel.',
+    year: '2026',
+    packagingType: '500g Laminated Pillow Pouch',
+    designConcept:
+      'Colour-coded natural spice photography paired with minimalist typography and Taste, Tradition & Real Aroma icons for instant supermarket shelf appeal.',
+    deliverables: ['4 Spice Pouch Designs', 'Realistic 3D Pouch Mockups'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '500g Pouch Pack',
+    mockupVariant: 'carton-box',
+    imageSrc: '/portfolio/fmcg/pure-villages-chilli.jpg',
+    gallery: [
+      { label: 'Chilli Powder (500g)', imageSrc: '/portfolio/fmcg/pure-villages-chilli.jpg' },
+      { label: 'Turmeric Powder (500g)', imageSrc: '/portfolio/fmcg/pure-villages-turmeric.jpg' },
+      { label: 'Coriander Powder (500g)', imageSrc: '/portfolio/fmcg/pure-villages-coriander.jpg' },
+      { label: 'Jeera Powder (500g)', imageSrc: '/portfolio/fmcg/pure-villages-jeera.jpg' },
+    ],
+  },
   {
     id: 'hm-real-floor-cleaner',
     code: 'HC-01',
