@@ -36,7 +36,7 @@ const categories: CategoryCard[] = [
   {
     code: '04',
     label: 'FMCG',
-    href: '#branding',
+    href: '#fmcg',
     note: 'Fast-moving retail packaging, pouches & shelf displays',
     sliceIndex: 3,
   },

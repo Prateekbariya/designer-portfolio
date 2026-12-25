@@ -10,6 +10,7 @@ import { PharmaceuticalSection } from './components/sections/PharmaceuticalSecti
 import { NutraceuticalSection } from './components/sections/NutraceuticalSection';
 import { CosmeticsSection } from './components/sections/CosmeticsSection';
 import { SocialMediaSection } from './components/sections/SocialMediaSection';
+import { FmcgSection } from './components/sections/FmcgSection';
 import { BrandingSection } from './components/sections/BrandingSection';
 import { ProcessSection } from './components/sections/ProcessSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
@@ -117,6 +118,9 @@ export const App: React.FC = () => {
             </ScrollStage3D>
             <ScrollStage3D>
               <SocialMediaSection onSelectCreative={handleOpenCreative} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <FmcgSection onSelectProject={handleOpenProject} />
             </ScrollStage3D>
             <ScrollStage3D>
               <BrandingSection onSelectProject={handleOpenProject} />
