@@ -14,52 +14,45 @@ interface CategoryCard {
 const categories: CategoryCard[] = [
   {
     code: '01',
-    label: 'Pharma',
+    label: 'Pharmaceutical Design',
     href: '#pharmaceutical',
     note: 'Medicine cartons, blister packs, syrup labels & detailing aids',
     sliceIndex: 0,
   },
   {
     code: '02',
-    label: 'Nutraceuticals',
+    label: 'Nutraceutical Product Design',
     href: '#nutraceutical',
     note: 'Protein tubs, vitamins, herbal pouches & wellness lines',
     sliceIndex: 1,
   },
   {
     code: '03',
-    label: 'Homecare',
-    href: '#branding',
-    note: 'Detergent, surface cleaner & household product labels',
-    sliceIndex: 2,
-  },
-  {
-    code: '04',
-    label: 'FMCG',
-    href: '#fmcg',
-    note: 'Fast-moving retail packaging, pouches & shelf displays',
-    sliceIndex: 3,
-  },
-  {
-    code: '05',
-    label: 'Personal Care',
+    label: 'Cosmetics & Beauty Design',
     href: '#cosmetics',
     note: 'Skincare, serums, creams, haircare & perfume packaging',
     sliceIndex: 4,
   },
   {
-    code: '06',
-    label: 'Branding & Packaging',
-    href: '#branding',
-    note: 'Logos, brand identity, brochures, flyers & catalogues',
-    sliceIndex: 5,
-  },
-  {
-    code: '07',
-    label: 'Social Media',
+    code: '04',
+    label: 'Social Media Creative Portfolio',
     href: '#social-media',
     note: 'Instagram posts, carousels, ads, stories & banners',
     sliceIndex: 6,
+  },
+  {
+    code: '05',
+    label: 'FMCG Packaging',
+    href: '#fmcg',
+    note: 'Spices, beverages, homecare & fast-moving retail packaging',
+    sliceIndex: 3,
+  },
+  {
+    code: '06',
+    label: 'Branding & Other Creative Work',
+    href: '#branding',
+    note: 'Logos, brand identity, brochures, flyers & catalogues',
+    sliceIndex: 5,
   },
 ];
 
@@ -72,11 +65,11 @@ export const PortfolioOverview: React.FC = () => {
             Portfolio Categories
           </span>
           <span className="font-mono-meta text-xs text-[#94A3B8]">
-            All 7 Core Disciplines
+            All 6 Core Disciplines
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
           {categories.map((cat) => {
             const bgPosX = `${(cat.sliceIndex / 6) * 100}%`;
             return (

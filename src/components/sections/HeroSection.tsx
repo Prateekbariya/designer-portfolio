@@ -11,7 +11,7 @@ const highlights = [
     note: 'Pharma, Nutraceuticals, Homecare, FMCG & Personal Care.',
   },
   {
-    value: 'XX+',
+    value: '50+',
     label: 'Projects Completed',
     note: 'Creative designs and visual communication projects.',
   },

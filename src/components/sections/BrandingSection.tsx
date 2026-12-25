@@ -33,7 +33,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({ onSelectProjec
       />
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="06"
+          index="07"
           eyebrow="Branding & Other Creative Work"
           title="Cohesive identities &"
           italicAccent="print collateral."
