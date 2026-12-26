@@ -196,3 +196,104 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #3b82f6;
 }
+
+/* ── Day Mode Theme Override ────────────────────────────── */
+html.day-mode,
+html.day-mode body {
+  background-color: #f4f7fb !important;
+  color: #0f172a !important;
+}
+
+html.day-mode .mesh-dark {
+  background-color: #eef3fa !important;
+  background-image:
+    radial-gradient(at 14% 12%, rgba(37, 99, 235, 0.1) 0px, transparent 48%),
+    radial-gradient(at 86% 22%, rgba(56, 189, 248, 0.1) 0px, transparent 44%),
+    linear-gradient(rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.03) 1px, transparent 1px) !important;
+  color: #0f172a !important;
+}
+
+html.day-mode .mesh-dark h1,
+html.day-mode .mesh-dark h2,
+html.day-mode .mesh-dark h3,
+html.day-mode .mesh-dark .text-white,
+html.day-mode .mesh-dark .text-\[\#F8FAFC\],
+html.day-mode .mesh-dark .text-\[\#F7F7F5\] {
+  color: #0f172a !important;
+}
+
+html.day-mode .mesh-dark p,
+html.day-mode .mesh-dark .text-\[\#CBD5E1\],
+html.day-mode .mesh-dark .text-\[\#A3A8B4\],
+html.day-mode .mesh-dark .text-\[\#94A3B8\],
+html.day-mode .mesh-dark .text-\[\#E2E8F0\] {
+  color: #475569 !important;
+}
+
+html.day-mode .mesh-dark .glass-dark {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12) !important;
+}
+
+html.day-mode .mesh-dark a[class*="bg-[#090D16]"] {
+  background-color: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.day-mode .mesh-dark a[class*="bg-[#090D16]"] div[class*="bg-[#090D16]"] {
+  background-color: #ffffff !important;
+}
+
+html.day-mode .mesh-dark a[class*="bg-[#090D16]"] div[class*="from-[#090D16]"] {
+  background: linear-gradient(to top, #ffffff, rgba(255, 255, 255, 0.25), transparent) !important;
+}
+
+html.day-mode .mesh-dark .border-white\/10,
+html.day-mode .mesh-dark .border-white\/12,
+html.day-mode .mesh-dark .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.day-mode .glass-dark-strong {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+  color: #0f172a !important;
+}
+
+html.day-mode header .glass-dark,
+html.day-mode header .glass-dark-strong {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.day-mode header nav a,
+html.day-mode header nav button {
+  color: #334155 !important;
+}
+
+html.day-mode header nav a:hover,
+html.day-mode header nav button:hover {
+  color: #0f172a !important;
+}
+
+html.day-mode header .glass-pill {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+}
+
+html.day-mode footer {
+  background-color: #e6edf7 !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html.day-mode ::-webkit-scrollbar-track {
+  background: #e6edf7;
+}
+
+html.day-mode ::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}

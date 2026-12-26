@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Download, Search, ChevronDown } from 'lucide-react';
+import { Menu, X, Download, Search, ChevronDown, Sun, Moon } from 'lucide-react';
 import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
@@ -19,9 +19,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>('portfolio');
+  const [dayMode, setDayMode] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.localStorage.getItem('mcd-theme') === 'day';
+  });
   const closeTimerRef = useRef<number | null>(null);
   const activeId = useScrollSpy(sectionIds, 180);
   useBodyScrollLock(mobileOpen);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (dayMode) {
+      root.classList.add('day-mode');
+      window.localStorage.setItem('mcd-theme', 'day');
+    } else {
+      root.classList.remove('day-mode');
+      window.localStorage.setItem('mcd-theme', 'night');
+    }
+  }, [dayMode]);
 
   const handleDropdownEnter = (id: string) => {
     if (closeTimerRef.current !== null) {
@@ -187,8 +202,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             })}
           </nav>
 
-          {/* CTA + Command Palette + Mobile Toggle */}
+          {/* CTA + Theme Toggle + Command Palette + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setDayMode((prev) => !prev)}
+              aria-label={dayMode ? 'Switch to Night Mode' : 'Switch to Day Mode'}
+              title={dayMode ? 'Night Mode' : 'Day Mode'}
+              className="w-8 h-8 rounded-full glass-pill hover:border-[#38BDF8] text-[#CBD5E1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            >
+              {dayMode ? (
+                <Moon className="w-3.5 h-3.5 text-[#2563EB]" />
+              ) : (
+                <Sun className="w-3.5 h-3.5 text-[#FBBF24]" />
+              )}
+            </button>
             {onOpenCommandPalette && (
               <button
                 type="button"
