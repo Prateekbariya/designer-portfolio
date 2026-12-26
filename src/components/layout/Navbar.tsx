@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X, Download, Search, ChevronDown } from 'lucide-react';
 import { navItems } from '../../data/siteConfig';
@@ -19,8 +19,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>('portfolio');
+  const closeTimerRef = useRef<number | null>(null);
   const activeId = useScrollSpy(sectionIds, 180);
   useBodyScrollLock(mobileOpen);
+
+  const handleDropdownEnter = (id: string) => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setOpenDropdown(id);
+  };
+
+  const handleDropdownLeave = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenDropdown(null);
+      closeTimerRef.current = null;
+    }, 260);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -40,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
     };
   }, []);
 
-  const showHeader = navVisible || nearTop || mobileOpen;
+  const showHeader = navVisible || nearTop || mobileOpen || openDropdown !== null;
 
   return (
     <>
@@ -91,14 +118,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                 <div
                   key={item.id}
                   className="relative"
-                  onMouseEnter={() => setOpenDropdown(item.id)}
-                  onMouseLeave={() => setOpenDropdown(null)}
+                  onMouseEnter={() => handleDropdownEnter(item.id)}
+                  onMouseLeave={handleDropdownLeave}
                 >
-                  <a
-                    href={`#${item.id}`}
-                    onClick={() => setOpenDropdown(null)}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenDropdown((prev) => (prev === item.id ? null : item.id))
+                    }
                     aria-expanded={isOpen}
-                    className={`relative inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`relative inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                       isActive || isOpen ? 'text-white' : 'text-[#A3B0C6] hover:text-white'
                     }`}
                   >
@@ -115,16 +144,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                         isOpen ? 'rotate-180 text-[#38BDF8]' : ''
                       }`}
                     />
-                  </a>
+                  </button>
 
                   <AnimatePresence>
                     {isOpen && (
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
                         transition={{ duration: 0.16, ease: 'easeOut' }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[320px] z-50"
+                        onMouseEnter={() => handleDropdownEnter(item.id)}
+                        onMouseLeave={handleDropdownLeave}
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[320px] z-50"
                       >
                         <div className="rounded-2xl glass-dark-strong border border-white/15 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
                           {item.children?.map((sub, subIdx) => (
