@@ -51,11 +51,11 @@ export const AboutSection: React.FC = () => {
               )}
             </div>
 
-            {/* Signature under Portrait */}
+            {/* Calligraphy Signature under Portrait */}
             <div className="mt-5 text-center px-2">
               <p
-                style={{ fontFamily: "'Mrs Saint Delafield', cursive" }}
-                className="text-5xl sm:text-6xl text-[#111318] leading-none select-none -rotate-3 inline-block"
+                style={{ fontFamily: "'Great Vibes', cursive" }}
+                className="text-4xl sm:text-5xl text-[#111318] leading-tight tracking-wide select-none"
               >
                 {siteConfig.designerName}
               </p>
