@@ -25,16 +25,27 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
   onClose,
   onNavigate,
 }) => {
-  const [slideIndex, setSlideIndex] = useState(0);
   useBodyScrollLock(Boolean(creative));
+  const [lens, setLens] = useState<{ active: boolean; x: number; y: number; pctX: number; pctY: number }>({
+    active: false,
+    x: 0,
+    y: 0,
+    pctX: 50,
+    pctY: 50,
+  });
 
   useEffect(() => {
-    setSlideIndex(0);
+    setLens((prev) => ({ ...prev, active: false }));
   }, [creative?.id]);
 
-  const slides = creative?.slides ?? [];
-  const hasSlides = slides.length > 1;
-  const activeSlide = hasSlides ? slides[slideIndex] ?? slides[0] : null;
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const pctX = Math.max(0, Math.min(100, (x / rect.width) * 100));
+    const pctY = Math.max(0, Math.min(100, (y / rect.height) * 100));
+    setLens({ active: true, x, y, pctX, pctY });
+  };
 
   useEffect(() => {
     if (!creative) return;
@@ -106,41 +117,41 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
             </button>
 
             <motion.div
-              key={`${creative.id}-${slideIndex}`}
+              key={creative.id}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className={`relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${aspectClass[creative.aspect]}`}
+              onMouseMove={creative.imageSrc ? handleMouseMove : undefined}
+              onMouseLeave={() => setLens((prev) => ({ ...prev, active: false }))}
+              onContextMenu={(e) => e.preventDefault()}
+              className={`relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${
+                creative.imageSrc ? 'cursor-zoom-in' : ''
+              } ${aspectClass[creative.aspect]}`}
             >
               <MockupPlate
                 code={creative.code}
-                title={activeSlide?.label ?? creative.title}
+                title={creative.title}
                 subtitle={creative.platform}
                 variant={creative.mockupVariant}
                 discipline="social-media"
-                imageSrc={activeSlide?.imageSrc ?? creative.imageSrc}
+                imageSrc={creative.imageSrc}
                 dark={creative.mockupVariant === 'story-vertical' || creative.mockupVariant === 'banner-wide'}
               />
 
-              {hasSlides && (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => setSlideIndex((i) => (i - 1 + slides.length) % slides.length)}
-                    aria-label="Previous slide"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#38BDF8] hover:text-[#07090E] transition-colors cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSlideIndex((i) => (i + 1) % slides.length)}
-                    aria-label="Next slide"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#38BDF8] hover:text-[#07090E] transition-colors cursor-pointer"
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </>
+              {/* Circular Binoculars / Magnifier Zoom Lens */}
+              {creative.imageSrc && lens.active && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none hidden sm:block absolute w-[190px] h-[190px] rounded-full border-2 border-[#38BDF8] shadow-[0_0_30px_rgba(0,0,0,0.65),0_0_18px_rgba(56,189,248,0.45)] z-30"
+                  style={{
+                    left: `${lens.x - 95}px`,
+                    top: `${lens.y - 95}px`,
+                    backgroundImage: `url(${creative.imageSrc})`,
+                    backgroundRepeat: 'no-repeat',
+                    backgroundSize: '250% 250%',
+                    backgroundPosition: `${lens.pctX}% ${lens.pctY}%`,
+                  }}
+                />
               )}
             </motion.div>
 
@@ -160,28 +171,10 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
-              {activeSlide ? `${creative.title} — ${activeSlide.label}` : creative.title}
+              {creative.title}
             </h3>
             <p className="text-sm text-[#A3A8B4]">{creative.caption}</p>
-            {hasSlides && (
-              <div className="flex items-center justify-center gap-1.5 pt-2">
-                {slides.map((s, idx) => (
-                  <button
-                    key={s.imageSrc}
-                    type="button"
-                    onClick={() => setSlideIndex(idx)}
-                    aria-label={`Slide ${idx + 1}: ${s.label}`}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === slideIndex ? 'w-6 bg-[#38BDF8]' : 'w-1.5 bg-white/30 hover:bg-white/60'
-                    }`}
-                  />
-                ))}
-              </div>
-            )}
             <p className="font-mono-meta text-[11px] text-[#6B7280] pt-1">
-              {hasSlides
-                ? `Slide ${slideIndex + 1} / ${slides.length} · `
-                : ''}
               {String(currentIndex + 1).padStart(2, '0')} / {String(allCreatives.length).padStart(2, '0')} · Use ← → keys or ESC to close
             </p>
           </div>
