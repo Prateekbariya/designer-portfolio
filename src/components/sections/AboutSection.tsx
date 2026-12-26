@@ -54,12 +54,12 @@ export const AboutSection: React.FC = () => {
             {/* Calligraphy Signature under Portrait */}
             <div className="mt-5 text-center px-2">
               <p
-                style={{ fontFamily: "'Great Vibes', cursive" }}
-                className="text-4xl sm:text-5xl text-[#111318] leading-tight tracking-wide select-none"
+                style={{ fontFamily: "'Satisfy', cursive" }}
+                className="text-4xl sm:text-[42px] text-[#111318] leading-tight select-none -rotate-2 inline-block"
               >
                 {siteConfig.designerName}
               </p>
-              <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em] text-[#2563EB] mt-1">
+              <p className="font-mono-meta text-[10px] uppercase tracking-[0.2em] text-[#2563EB] mt-1.5">
                 {siteConfig.professionalTitle}
               </p>
             </div>
