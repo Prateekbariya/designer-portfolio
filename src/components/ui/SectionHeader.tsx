@@ -30,7 +30,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
         dark ? 'border-white/15' : 'border-[#E2E4E9]'
       }`}
     >
-      <div className="flex-1 min-w-0 lg:pr-6">
+      <div className={rightSlot ? 'max-w-2xl' : 'w-full'}>
         <div className="flex items-center gap-3 mb-2">
           <span className="font-mono-meta text-xs text-[#38BDF8] tracking-[0.14em]">
             {index}

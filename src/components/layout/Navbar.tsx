@@ -19,24 +19,20 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>('portfolio');
-  const [dayMode, setDayMode] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.localStorage.getItem('mcd-theme') === 'day';
+  const [theme, setTheme] = useState<'night' | 'day'>(() => {
+    if (typeof window === 'undefined') return 'night';
+    return window.localStorage.getItem('mcd-theme') === 'day' ? 'day' : 'night';
   });
   const closeTimerRef = useRef<number | null>(null);
-  const activeId = useScrollSpy(sectionIds, 180);
-  useBodyScrollLock(mobileOpen);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (dayMode) {
-      root.classList.add('day-mode');
-      window.localStorage.setItem('mcd-theme', 'day');
-    } else {
-      root.classList.remove('day-mode');
-      window.localStorage.setItem('mcd-theme', 'night');
-    }
-  }, [dayMode]);
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('mcd-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'night' ? 'day' : 'night'));
+  const activeId = useScrollSpy(sectionIds, 180);
+  useBodyScrollLock(mobileOpen);
 
   const handleDropdownEnter = (id: string) => {
     if (closeTimerRef.current !== null) {
@@ -206,15 +202,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => setDayMode((prev) => !prev)}
-              aria-label={dayMode ? 'Switch to Night Mode' : 'Switch to Day Mode'}
-              title={dayMode ? 'Night Mode' : 'Day Mode'}
-              className="w-8 h-8 rounded-full glass-pill hover:border-[#38BDF8] text-[#CBD5E1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              onClick={toggleTheme}
+              aria-label={theme === 'night' ? 'Switch to Day mode' : 'Switch to Night mode'}
+              title={theme === 'night' ? 'Day Mode' : 'Night Mode'}
+              className="w-9 h-9 rounded-full glass-pill hover:border-[#38BDF8] text-[#CBD5E1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             >
-              {dayMode ? (
-                <Moon className="w-3.5 h-3.5 text-[#2563EB]" />
+              {theme === 'night' ? (
+                <Sun className="w-4 h-4 text-[#FBBF24]" />
               ) : (
-                <Sun className="w-3.5 h-3.5 text-[#FBBF24]" />
+                <Moon className="w-4 h-4 text-[#38BDF8]" />
               )}
             </button>
             {onOpenCommandPalette && (
