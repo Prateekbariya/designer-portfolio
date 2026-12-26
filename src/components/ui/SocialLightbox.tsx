@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { SocialCreativeItem } from '../../types/portfolio';
@@ -26,26 +26,6 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
   onNavigate,
 }) => {
   useBodyScrollLock(Boolean(creative));
-  const [lens, setLens] = useState<{ active: boolean; x: number; y: number; pctX: number; pctY: number }>({
-    active: false,
-    x: 0,
-    y: 0,
-    pctX: 50,
-    pctY: 50,
-  });
-
-  useEffect(() => {
-    setLens((prev) => ({ ...prev, active: false }));
-  }, [creative?.id]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const pctX = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    const pctY = Math.max(0, Math.min(100, (y / rect.height) * 100));
-    setLens({ active: true, x, y, pctX, pctY });
-  };
 
   useEffect(() => {
     if (!creative) return;
@@ -121,12 +101,7 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              onMouseMove={creative.imageSrc ? handleMouseMove : undefined}
-              onMouseLeave={() => setLens((prev) => ({ ...prev, active: false }))}
-              onContextMenu={(e) => e.preventDefault()}
-              className={`relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${
-                creative.imageSrc ? 'cursor-zoom-in' : ''
-              } ${aspectClass[creative.aspect]}`}
+              className={`w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${aspectClass[creative.aspect]}`}
             >
               <MockupPlate
                 code={creative.code}
@@ -137,22 +112,6 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
                 imageSrc={creative.imageSrc}
                 dark={creative.mockupVariant === 'story-vertical' || creative.mockupVariant === 'banner-wide'}
               />
-
-              {/* Circular Binoculars / Magnifier Zoom Lens */}
-              {creative.imageSrc && lens.active && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none hidden sm:block absolute w-[190px] h-[190px] rounded-full border-2 border-[#38BDF8] shadow-[0_0_30px_rgba(0,0,0,0.65),0_0_18px_rgba(56,189,248,0.45)] z-30"
-                  style={{
-                    left: `${lens.x - 95}px`,
-                    top: `${lens.y - 95}px`,
-                    backgroundImage: `url(${creative.imageSrc})`,
-                    backgroundRepeat: 'no-repeat',
-                    backgroundSize: '250% 250%',
-                    backgroundPosition: `${lens.pctX}% ${lens.pctY}%`,
-                  }}
-                />
-              )}
             </motion.div>
 
             <button

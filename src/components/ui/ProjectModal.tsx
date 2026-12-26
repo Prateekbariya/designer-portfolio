@@ -19,28 +19,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onNavigate,
 }) => {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [lens, setLens] = useState<{ active: boolean; x: number; y: number; pctX: number; pctY: number }>({
-    active: false,
-    x: 0,
-    y: 0,
-    pctX: 50,
-    pctY: 50,
-  });
   useBodyScrollLock(Boolean(project));
 
   useEffect(() => {
     setActiveSlide(0);
-    setLens((prev) => ({ ...prev, active: false }));
   }, [project?.id]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const pctX = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    const pctY = Math.max(0, Math.min(100, (y / rect.height) * 100));
-    setLens({ active: true, x, y, pctX, pctY });
-  };
 
   useEffect(() => {
     if (!project) return;
@@ -124,13 +107,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               {/* Visual Showcase */}
               <div className="lg:col-span-7 space-y-4">
                 <div
-                  className={`relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E2E4E9] ${
-                    slides[activeSlide]?.imageSrc ?? project.imageSrc ? 'cursor-zoom-in' : ''
-                  }`}
-                  onMouseMove={
-                    slides[activeSlide]?.imageSrc ?? project.imageSrc ? handleMouseMove : undefined
-                  }
-                  onMouseLeave={() => setLens((prev) => ({ ...prev, active: false }))}
+                  className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#E2E4E9]"
                   onContextMenu={(e) => e.preventDefault()}
                 >
                   <MockupPlate
@@ -142,22 +119,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     imageSrc={slides[activeSlide]?.imageSrc ?? project.imageSrc}
                     dark={project.discipline === 'cosmetics'}
                   />
-
-                  {/* Circular Image Magnifier / Hover Zoom Lens */}
-                  {(slides[activeSlide]?.imageSrc ?? project.imageSrc) && lens.active && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none hidden sm:block absolute w-[190px] h-[190px] rounded-full border-2 border-[#38BDF8] shadow-[0_0_28px_rgba(0,0,0,0.45),0_0_16px_rgba(56,189,248,0.45)] z-30"
-                      style={{
-                        left: `${lens.x - 95}px`,
-                        top: `${lens.y - 95}px`,
-                        backgroundImage: `url(${slides[activeSlide]?.imageSrc ?? project.imageSrc})`,
-                        backgroundRepeat: 'no-repeat',
-                        backgroundSize: '250% 250%',
-                        backgroundPosition: `${lens.pctX}% ${lens.pctY}%`,
-                      }}
-                    />
-                  )}
                 </div>
                 {slides.length > 1 && (
                   <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
