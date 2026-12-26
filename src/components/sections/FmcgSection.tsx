@@ -29,7 +29,7 @@ export const FmcgSection: React.FC<FmcgSectionProps> = ({ onSelectProject }) => 
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="06"
+          index="05"
           eyebrow="FMCG Packaging"
           title="Retail-ready beverage &"
           italicAccent="consumer goods."

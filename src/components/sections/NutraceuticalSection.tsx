@@ -38,7 +38,7 @@ export const NutraceuticalSection: React.FC<NutraceuticalSectionProps> = ({
       />
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="03"
+          index="02"
           eyebrow="Nutraceutical Product Design"
           title="Shelf-ready wellness &"
           italicAccent="supplement lines."

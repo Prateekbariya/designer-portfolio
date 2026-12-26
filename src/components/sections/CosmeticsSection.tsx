@@ -26,7 +26,7 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
     <section id="cosmetics" className="mesh-dark text-[#F7F7F5] pt-8 pb-12 md:pt-10 md:pb-14">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="04"
+          index="03"
           eyebrow="Cosmetics & Beauty Design"
           title="Luxury tactile"
           italicAccent="beauty identity."
