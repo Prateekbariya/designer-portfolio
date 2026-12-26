@@ -68,11 +68,11 @@ export const HeroSection: React.FC = () => {
       {/* Main Intro & Hero Heading */}
       <div className="relative z-10 max-w-[1440px] mx-auto w-full my-auto py-8">
         <div className="max-w-3xl space-y-5">
-          <p className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill text-[11px] uppercase tracking-[0.16em] text-[#38BDF8] font-medium">
+          <p className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-pill text-xs sm:text-sm uppercase tracking-[0.18em] text-[#38BDF8] font-semibold">
             Creative Graphic Designer
           </p>
 
-          <p className="text-base sm:text-lg text-white/90 font-medium">
+          <p className="text-xl sm:text-2xl lg:text-3xl text-white/95 font-semibold tracking-[-0.01em]">
             Hello, I&apos;m <span className="text-[#38BDF8]">{siteConfig.designerName}</span>
           </p>
 
