@@ -14,6 +14,7 @@ import { FmcgSection } from './components/sections/FmcgSection';
 import { BrandingSection } from './components/sections/BrandingSection';
 import { ProcessSection } from './components/sections/ProcessSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
+import { TestimonialsSection } from './components/sections/TestimonialsSection';
 import { ContactSection } from './components/sections/ContactSection';
 import { ProjectModal } from './components/ui/ProjectModal';
 import { SocialLightbox } from './components/ui/SocialLightbox';
@@ -131,6 +132,9 @@ export const App: React.FC = () => {
             </ScrollStage3D>
             <ScrollStage3D>
               <ExperienceSection />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <TestimonialsSection />
             </ScrollStage3D>
             <ContactSection />
           </main>
