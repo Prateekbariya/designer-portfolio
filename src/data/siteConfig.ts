@@ -44,10 +44,34 @@ export const siteConfig: SiteConfig = {
   },
 };
 
-export const navItems = [
+export interface NavSubItem {
+  id: string;
+  label: string;
+  note: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  children?: NavSubItem[];
+}
+
+export const navItems: NavItem[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'portfolio', label: 'Portfolio' },
+  {
+    id: 'portfolio',
+    label: 'Portfolio',
+    children: [
+      { id: 'pharmaceutical', label: 'Pharmaceutical Design', note: 'Cartons, labels, syrups & brochures' },
+      { id: 'nutraceutical', label: 'Nutraceutical Product Design', note: 'Supplements, gummies & protein bars' },
+      { id: 'cosmetics', label: 'Cosmetics & Beauty Design', note: 'Skincare, hair oil & beauty masks' },
+      { id: 'social-media', label: 'Social Media Creative Portfolio', note: 'Instagram posts, carousels & promos' },
+      { id: 'fmcg', label: 'FMCG Packaging', note: 'Spices, juices, water & homecare' },
+      { id: 'branding', label: 'Branding & Other Creative Work', note: 'Brochures, posters & invitations' },
+      { id: 'process', label: 'My Design Process', note: '6-step workflow from brief to print' },
+    ],
+  },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
-] as const;
+];

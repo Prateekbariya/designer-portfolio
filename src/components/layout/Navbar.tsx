@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Download, Search } from 'lucide-react';
+import { Menu, X, Download, Search, ChevronDown } from 'lucide-react';
 import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
@@ -17,6 +17,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [navVisible, setNavVisible] = useState(true);
   const [nearTop, setNearTop] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>('portfolio');
   const activeId = useScrollSpy(sectionIds, 180);
   useBodyScrollLock(mobileOpen);
 
@@ -61,23 +63,95 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           <nav aria-label="Primary navigation" className="hidden xl:flex items-center gap-0.5">
             {navItems.map((item) => {
               const isActive = activeId === item.id;
+              const hasChildren = Boolean(item.children?.length);
+              const isOpen = openDropdown === item.id;
+
+              if (!hasChildren) {
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                      isActive ? 'text-white' : 'text-[#A3B0C6] hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/14 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <div
                   key={item.id}
-                  href={`#${item.id}`}
-                  className={`relative px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                    isActive ? 'text-white' : 'text-[#A3B0C6] hover:text-white'
-                  }`}
+                  className="relative"
+                  onMouseEnter={() => setOpenDropdown(item.id)}
+                  onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-white/14 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                  <a
+                    href={`#${item.id}`}
+                    onClick={() => setOpenDropdown(null)}
+                    aria-expanded={isOpen}
+                    className={`relative inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
+                      isActive || isOpen ? 'text-white' : 'text-[#A3B0C6] hover:text-white'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/14 border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                    <ChevronDown
+                      className={`relative z-10 w-3.5 h-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#38BDF8]' : ''
+                      }`}
                     />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </a>
+                  </a>
+
+                  <AnimatePresence>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[320px] z-50"
+                      >
+                        <div className="rounded-2xl glass-dark-strong border border-white/15 p-2 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+                          {item.children?.map((sub, subIdx) => (
+                            <a
+                              key={sub.id}
+                              href={`#${sub.id}`}
+                              onClick={() => setOpenDropdown(null)}
+                              className="group flex items-start gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10 transition-colors"
+                            >
+                              <span className="font-mono-meta text-[10px] text-[#38BDF8] mt-0.5 shrink-0">
+                                {String(subIdx + 1).padStart(2, '0')}
+                              </span>
+                              <span className="flex-1 min-w-0">
+                                <span className="block text-xs font-semibold text-white group-hover:text-[#38BDF8] transition-colors leading-snug">
+                                  {sub.label}
+                                </span>
+                                <span className="block text-[11px] text-[#94A3B8] mt-0.5 leading-snug truncate">
+                                  {sub.note}
+                                </span>
+                              </span>
+                            </a>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </nav>
@@ -135,25 +209,61 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-3 my-auto py-8" aria-label="Mobile navigation">
-              {navItems.map((item, idx) => (
-                <motion.a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => setMobileOpen(false)}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: idx * 0.03 }}
-                  className={`flex items-baseline gap-4 font-display text-2xl sm:text-3xl font-semibold transition-colors ${
-                    activeId === item.id ? 'text-[#38BDF8]' : 'text-[#F8FAFC] hover:text-[#38BDF8]'
-                  }`}
-                >
-                  <span className="font-mono-meta text-xs text-[#64748B]">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  {item.label}
-                </motion.a>
-              ))}
+            <nav className="flex flex-col gap-3 my-auto py-8 overflow-y-auto" aria-label="Mobile navigation">
+              {navItems.map((item, idx) => {
+                const hasChildren = Boolean(item.children?.length);
+                const isExpanded = mobileExpanded === item.id;
+                return (
+                  <div key={item.id}>
+                    <div className="flex items-center justify-between gap-2">
+                      <motion.a
+                        href={`#${item.id}`}
+                        onClick={() => setMobileOpen(false)}
+                        initial={{ opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.03 }}
+                        className={`flex items-baseline gap-4 font-display text-2xl sm:text-3xl font-semibold transition-colors ${
+                          activeId === item.id ? 'text-[#38BDF8]' : 'text-[#F8FAFC] hover:text-[#38BDF8]'
+                        }`}
+                      >
+                        <span className="font-mono-meta text-xs text-[#64748B]">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        {item.label}
+                      </motion.a>
+                      {hasChildren && (
+                        <button
+                          type="button"
+                          onClick={() => setMobileExpanded(isExpanded ? null : item.id)}
+                          aria-label={`Toggle ${item.label} sub-menu`}
+                          className="w-9 h-9 rounded-full glass-pill flex items-center justify-center text-white/80 cursor-pointer"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              isExpanded ? 'rotate-180 text-[#38BDF8]' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    {hasChildren && isExpanded && (
+                      <div className="mt-2 ml-9 pl-3 border-l border-white/15 flex flex-col gap-2">
+                        {item.children?.map((sub) => (
+                          <a
+                            key={sub.id}
+                            href={`#${sub.id}`}
+                            onClick={() => setMobileOpen(false)}
+                            className="text-sm text-[#CBD5E1] hover:text-[#38BDF8] py-0.5 transition-colors"
+                          >
+                            {sub.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </nav>
 
             <a
