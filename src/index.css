@@ -197,49 +197,4 @@
   background: #3b82f6;
 }
 
-/* --------------------------------------------------
-   Day Mode Theme Override (toggled via html[data-theme="day"])
--------------------------------------------------- */
-html[data-theme='day'] body,
-html[data-theme='day'] .mesh-dark {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-}
 
-html[data-theme='day'] .mesh-dark h1,
-html[data-theme='day'] .mesh-dark h2,
-html[data-theme='day'] .mesh-dark h3,
-html[data-theme='day'] .mesh-dark .text-white,
-html[data-theme='day'] .mesh-dark .text-\[\#F8FAFC\],
-html[data-theme='day'] .mesh-dark .text-\[\#F7F7F5\] {
-  color: #0f172a !important;
-}
-
-html[data-theme='day'] .mesh-dark p,
-html[data-theme='day'] .mesh-dark .text-\[\#94A3B8\],
-html[data-theme='day'] .mesh-dark .text-\[\#A3A8B4\],
-html[data-theme='day'] .mesh-dark .text-\[\#CBD5E1\],
-html[data-theme='day'] .mesh-dark .text-\[\#E2E8F0\] {
-  color: #334155 !important;
-}
-
-html[data-theme='day'] .mesh-dark .glass-dark {
-  background: rgba(255, 255, 255, 0.88) !important;
-  border-color: #cbd5e1 !important;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08) !important;
-}
-
-html[data-theme='day'] .mesh-dark .border-white\/10,
-html[data-theme='day'] .mesh-dark .border-white\/12,
-html[data-theme='day'] .mesh-dark .border-white\/15 {
-  border-color: #cbd5e1 !important;
-}
-
-html[data-theme='day'] .mesh-dark .bg-\[\#090D16\] {
-  background-color: #ffffff !important;
-}
-
-html[data-theme='day'] footer {
-  background-color: #f1f5f9 !important;
-  color: #0f172a !important;
-}

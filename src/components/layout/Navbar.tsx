@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X, Download, Search, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Menu, X, Download, Search, ChevronDown } from 'lucide-react';
 import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
@@ -19,18 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>('portfolio');
-  const [theme, setTheme] = useState<'night' | 'day'>(() => {
-    if (typeof window === 'undefined') return 'night';
-    return window.localStorage.getItem('mcd-theme') === 'day' ? 'day' : 'night';
-  });
   const closeTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('mcd-theme', theme);
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((prev) => (prev === 'night' ? 'day' : 'night'));
   const activeId = useScrollSpy(sectionIds, 180);
   useBodyScrollLock(mobileOpen);
 
@@ -198,21 +187,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             })}
           </nav>
 
-          {/* CTA + Theme Toggle + Command Palette + Mobile Toggle */}
+          {/* CTA + Command Palette + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'night' ? 'Switch to Day mode' : 'Switch to Night mode'}
-              title={theme === 'night' ? 'Day Mode' : 'Night Mode'}
-              className="w-9 h-9 rounded-full glass-pill hover:border-[#38BDF8] text-[#CBD5E1] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            >
-              {theme === 'night' ? (
-                <Sun className="w-4 h-4 text-[#FBBF24]" />
-              ) : (
-                <Moon className="w-4 h-4 text-[#38BDF8]" />
-              )}
-            </button>
             {onOpenCommandPalette && (
               <button
                 type="button"
