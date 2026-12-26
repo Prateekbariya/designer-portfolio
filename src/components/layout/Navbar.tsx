@@ -82,7 +82,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           }`}
         >
           {/* Wordmark */}
-          <a href="#home" className="shrink-0" aria-label="Master Creative Designer Home">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              window.location.href = '/';
+            }}
+            className="shrink-0"
+            aria-label="Master Creative Designer Home"
+          >
             <BrandLogo compact />
           </a>
 
