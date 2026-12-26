@@ -71,6 +71,8 @@ export interface SocialCreativeItem {
   mockupVariant: MockupVariant;
   /** Replace with imported/public image path when real creative is ready */
   imageSrc?: string;
+  /** Optional multi-slide carousel images for Instagram Carousel posts */
+  slides?: Array<{ label: string; imageSrc: string }>;
   featured?: boolean;
 }
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { SocialCreativeItem } from '../../types/portfolio';
@@ -25,7 +25,16 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
   onClose,
   onNavigate,
 }) => {
+  const [slideIndex, setSlideIndex] = useState(0);
   useBodyScrollLock(Boolean(creative));
+
+  useEffect(() => {
+    setSlideIndex(0);
+  }, [creative?.id]);
+
+  const slides = creative?.slides ?? [];
+  const hasSlides = slides.length > 1;
+  const activeSlide = hasSlides ? slides[slideIndex] ?? slides[0] : null;
 
   useEffect(() => {
     if (!creative) return;
@@ -97,21 +106,42 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
             </button>
 
             <motion.div
-              key={creative.id}
+              key={`${creative.id}-${slideIndex}`}
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className={`w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${aspectClass[creative.aspect]}`}
+              className={`relative w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl border border-[#262A34] ${aspectClass[creative.aspect]}`}
             >
               <MockupPlate
                 code={creative.code}
-                title={creative.title}
+                title={activeSlide?.label ?? creative.title}
                 subtitle={creative.platform}
                 variant={creative.mockupVariant}
                 discipline="social-media"
-                imageSrc={creative.imageSrc}
+                imageSrc={activeSlide?.imageSrc ?? creative.imageSrc}
                 dark={creative.mockupVariant === 'story-vertical' || creative.mockupVariant === 'banner-wide'}
               />
+
+              {hasSlides && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIndex((i) => (i - 1 + slides.length) % slides.length)}
+                    aria-label="Previous slide"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#38BDF8] hover:text-[#07090E] transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSlideIndex((i) => (i + 1) % slides.length)}
+                    aria-label="Next slide"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/80 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#38BDF8] hover:text-[#07090E] transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </>
+              )}
             </motion.div>
 
             <button
@@ -130,10 +160,28 @@ export const SocialLightbox: React.FC<SocialLightboxProps> = ({
             onClick={(e) => e.stopPropagation()}
           >
             <h3 className="font-display text-lg sm:text-xl font-semibold text-white">
-              {creative.title}
+              {activeSlide ? `${creative.title} — ${activeSlide.label}` : creative.title}
             </h3>
             <p className="text-sm text-[#A3A8B4]">{creative.caption}</p>
+            {hasSlides && (
+              <div className="flex items-center justify-center gap-1.5 pt-2">
+                {slides.map((s, idx) => (
+                  <button
+                    key={s.imageSrc}
+                    type="button"
+                    onClick={() => setSlideIndex(idx)}
+                    aria-label={`Slide ${idx + 1}: ${s.label}`}
+                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                      idx === slideIndex ? 'w-6 bg-[#38BDF8]' : 'w-1.5 bg-white/30 hover:bg-white/60'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
             <p className="font-mono-meta text-[11px] text-[#6B7280] pt-1">
+              {hasSlides
+                ? `Slide ${slideIndex + 1} / ${slides.length} · `
+                : ''}
               {String(currentIndex + 1).padStart(2, '0')} / {String(allCreatives.length).padStart(2, '0')} · Use ← → keys or ESC to close
             </p>
           </div>
