@@ -23,7 +23,7 @@ const experienceItems = [
     role: 'Graphic Designer',
     company: 'Office Beacon',
     bullets: [
-      'Logo design and redesign: created new logos and recreated existing marks to meet client requirements.',
+      'Print-media, Logo Design, Redrawing & Vector Tracing: created new logos and accurately recreated/traced existing marks to meet client requirements.',
       'Client-focused delivery as part of a collaborative design team.',
     ],
   },
@@ -58,7 +58,7 @@ export const ExperienceSection: React.FC = () => {
     <section id="experience" className="mesh-dark text-[#F8FAFC] pt-10 pb-14 md:pt-12 md:pb-16">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="04"
+          index="08"
           eyebrow="Experience"
           title="10 Years of"
           italicAccent="Experience & Education."

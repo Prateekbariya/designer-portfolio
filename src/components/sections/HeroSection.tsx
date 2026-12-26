@@ -11,7 +11,7 @@ const highlights = [
     note: 'Pharma, Nutraceuticals, Homecare, FMCG & Personal Care.',
   },
   {
-    value: '50+',
+    value: '70+',
     label: 'Projects Completed',
     note: 'Creative designs and visual communication projects.',
   },
@@ -21,9 +21,9 @@ const highlights = [
     note: 'Pharmaceutical, cosmetic packaging, branding & digital design.',
   },
   {
-    value: '07+',
+    value: '12+',
     label: 'Design Expertise',
-    note: 'Branding, Packaging, Print, Digital & Advertising.',
+    note: 'Branding, Packaging, Print, Digital, Social Media, AI Image & Video Generation, Reels, Instagram, YouTube, Facebook & Pinterest Handling.',
   },
 ];
 
