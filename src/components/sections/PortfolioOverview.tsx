@@ -35,24 +35,24 @@ const categories: CategoryCard[] = [
   },
   {
     code: '04',
-    label: 'Social Media Creative Portfolio',
-    href: '#social-media',
-    note: 'Instagram posts, carousels, ads, stories & banners',
-    sliceIndex: 6,
-  },
-  {
-    code: '05',
     label: 'FMCG Packaging',
     href: '#fmcg',
     note: 'Spices, beverages, homecare & fast-moving retail packaging',
     sliceIndex: 3,
   },
   {
-    code: '06',
+    code: '05',
     label: 'Branding & Other Creative Work',
     href: '#branding',
     note: 'Logos, brand identity, brochures, flyers & catalogues',
     sliceIndex: 5,
+  },
+  {
+    code: '06',
+    label: 'Social Media Creative Portfolio',
+    href: '#social-media',
+    note: 'Instagram posts, carousels, ads, stories & banners',
+    sliceIndex: 6,
   },
 ];
 

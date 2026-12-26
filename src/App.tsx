@@ -118,13 +118,13 @@ export const App: React.FC = () => {
               <CosmeticsSection onSelectProject={handleOpenProject} />
             </ScrollStage3D>
             <ScrollStage3D>
-              <SocialMediaSection onSelectCreative={handleOpenCreative} />
-            </ScrollStage3D>
-            <ScrollStage3D>
               <FmcgSection onSelectProject={handleOpenProject} />
             </ScrollStage3D>
             <ScrollStage3D>
               <BrandingSection onSelectProject={handleOpenProject} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <SocialMediaSection onSelectCreative={handleOpenCreative} />
             </ScrollStage3D>
             <MarqueeStrip items={marqueeSoftware} dark reverse />
             <ScrollStage3D>
