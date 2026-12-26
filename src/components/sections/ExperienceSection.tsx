@@ -4,7 +4,7 @@ import { SectionHeader } from '../ui/SectionHeader';
 
 const experienceItems = [
   {
-    period: '2020 – Present',
+    period: '2020 – Present · 6 Years',
     role: 'Graphic Designer',
     company: 'Ronak Group',
     bullets: [
@@ -19,7 +19,7 @@ const experienceItems = [
     ],
   },
   {
-    period: '2016 – 2020',
+    period: '2016 – 2020 · 4 Years',
     role: 'Graphic Designer',
     company: 'Office Beacon',
     bullets: [

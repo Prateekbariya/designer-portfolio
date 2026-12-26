@@ -18,7 +18,7 @@ const highlights = [
   {
     value: '10+',
     label: 'Years of Experience',
-    note: 'Pharmaceutical, cosmetic packaging, branding & digital design.',
+    note: '6 yrs at Ronak Group (Packaging & Branding) + 4 yrs at Office Beacon (Print-media, Logo Design, Redrawing & Tracing).',
   },
   {
     value: '12+',
