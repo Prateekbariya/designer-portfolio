@@ -71,8 +71,8 @@ export interface SocialCreativeItem {
   mockupVariant: MockupVariant;
   /** Replace with imported/public image path when real creative is ready */
   imageSrc?: string;
-  /** Optional multi-slide carousel images for Instagram Carousel posts */
-  slides?: Array<{ label: string; imageSrc: string }>;
+  /** Optional multi-slide images for Instagram Carousel posts */
+  slides?: string[];
   featured?: boolean;
 }
 
@@ -81,12 +81,12 @@ export interface ProcessStep {
   title: string;
   description: string;
   iconName:
-    | 'MessageSquareText'
-    | 'Search'
-    | 'Lightbulb'
-    | 'PenTool'
-    | 'SlidersHorizontal'
-    | 'PackageCheck';
+  | 'MessageSquareText'
+  | 'Search'
+  | 'Lightbulb'
+  | 'PenTool'
+  | 'SlidersHorizontal'
+  | 'PackageCheck';
 }
 
 export interface SkillGroup {
