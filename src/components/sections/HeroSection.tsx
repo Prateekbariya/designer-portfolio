@@ -18,7 +18,7 @@ const highlights = [
   {
     value: '10+',
     label: 'Years of Experience',
-    note: '6 yrs at Ronak Group (Packaging & Branding) + 4 yrs at Office Beacon (Print-media, Logo Design, Redrawing & Tracing).',
+    note: '6 yrs · Ronak Group (Packaging & Branding)\n4 yrs · Office Beacon (Print, Logo & Tracing)',
   },
   {
     value: '12+',
@@ -119,7 +119,7 @@ export const HeroSection: React.FC = () => {
             >
               <p className="text-3xl font-bold text-[#38BDF8] tabular-nums">{item.value}</p>
               <p className="text-sm font-semibold text-white mt-1">{item.label}</p>
-              <p className="text-xs text-[#CBD5E1] mt-1 leading-relaxed">{item.note}</p>
+              <p className="text-xs text-[#CBD5E1] mt-1 leading-relaxed whitespace-pre-line">{item.note}</p>
             </div>
           ))}
         </div>
