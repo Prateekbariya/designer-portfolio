@@ -20,7 +20,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
     <div
       role="tablist"
       aria-label="Portfolio category filter"
-      className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-10"
+      className="flex flex-wrap items-center gap-2 pb-2 mb-8"
     >
       {categories.map((category) => {
         const isActive = activeCategory === category;
