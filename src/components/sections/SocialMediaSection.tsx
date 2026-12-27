@@ -120,22 +120,26 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                       <span className="pointer-events-none absolute top-3 right-3 z-20 font-mono-meta text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#07090E]/80 backdrop-blur-md text-white border border-white/15">
                         {currentSlide + 1} / {item.slides!.length}
                       </span>
-                      <button
-                        type="button"
-                        onClick={(e) => stepSlide(e, item.id, item.slides!.length, -1)}
-                        aria-label="Previous slide"
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
-                      >
-                        <ChevronLeft className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={(e) => stepSlide(e, item.id, item.slides!.length, 1)}
-                        aria-label="Next slide"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
-                      >
-                        <ChevronRight className="w-4 h-4" />
-                      </button>
+                      {currentSlide > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => stepSlide(e, item.id, item.slides!.length, -1)}
+                          aria-label="Previous slide"
+                          className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                        </button>
+                      )}
+                      {currentSlide < item.slides!.length - 1 && (
+                        <button
+                          type="button"
+                          onClick={(e) => stepSlide(e, item.id, item.slides!.length, 1)}
+                          aria-label="Next slide"
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#07090E]/75 backdrop-blur-md border border-white/20 text-white hover:bg-[#2563EB] hover:border-[#2563EB] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      )}
                     </>
                   )}
                 </div>
