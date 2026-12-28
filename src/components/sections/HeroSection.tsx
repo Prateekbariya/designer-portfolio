@@ -45,7 +45,7 @@ const AnimatedCounter: React.FC<{ target: number; pad?: number; suffix?: string 
   useEffect(() => {
     let rafId = 0;
     const duration = 1400;
-    const delay = 2050;
+    const delay = 1550;
     const startTimer = window.setTimeout(() => {
       const startTime = performance.now();
       const tick = (now: number) => {
