@@ -159,9 +159,14 @@ export const ContactSection: React.FC = () => {
                     <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block">
                       Location
                     </span>
-                    <span className="font-medium text-[#111318]">
+                    <a
+                      href="https://maps.app.goo.gl/XeDN3XvpmXKJHmsb8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#111318] hover:text-[#2563EB] transition-colors"
+                    >
                       {siteConfig.contact.locationPlaceholder}
-                    </span>
+                    </a>
                   </div>
                 </div>
               </div>
