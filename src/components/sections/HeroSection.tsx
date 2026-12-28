@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { MagneticButton } from '../ui/MagneticButton';
+import { trackEvent } from '../../services/analyticsService';
 
 const highlights = [
   {
@@ -147,6 +148,7 @@ export const HeroSection: React.FC = () => {
                 href="/Pratik-Resume-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('cv_download', 'Hero CTA')}
                 className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/75 text-white hover:bg-white hover:text-[#07090E] text-sm sm:text-base font-medium transition-colors"
               >
                 <Download className="w-4 h-4" />

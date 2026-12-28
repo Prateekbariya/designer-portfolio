@@ -5,6 +5,7 @@ import { navItems } from '../../data/siteConfig';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { BrandLogo } from '../ui/BrandLogo';
+import { trackEvent } from '../../services/analyticsService';
 
 const sectionIds = navItems.map((i) => i.id);
 
@@ -224,6 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               href="/Pratik-Resume-2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('cv_download', 'Navbar Desktop')}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] hover:from-[#1D4ED8] hover:to-[#2563EB] text-white text-xs font-medium transition-all shadow-[0_0_20px_rgba(37,99,235,0.45)]"
             >
               <Download className="w-3.5 h-3.5" />
@@ -323,7 +325,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
               href="/Pratik-Resume-2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
+              onClick={() => {
+                trackEvent('cv_download', 'Navbar Mobile');
+                setMobileOpen(false);
+              }}
               className="w-full py-3.5 rounded-full bg-gradient-to-r from-[#2563EB] to-[#3B82F6] text-white font-medium text-center flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(37,99,235,0.45)]"
             >
               <Download className="w-4 h-4" />

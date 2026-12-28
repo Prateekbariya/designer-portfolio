@@ -108,6 +108,7 @@ export const AdminDashboard: React.FC = () => {
       (acc, s) => acc + (s.sections_viewed?.length || 0),
       0
     );
+    const cvDownloads = events.filter((e) => e.event_type === 'cv_download').length;
 
     const sectionCounts: Record<string, number> = {};
     const deviceCounts: Record<string, number> = {};
@@ -132,6 +133,7 @@ export const AdminDashboard: React.FC = () => {
       todayVisits,
       avgDuration,
       totalSectionViews,
+      cvDownloads,
       topSections,
       topDevices,
       topBrowsers,
@@ -282,11 +284,14 @@ export const AdminDashboard: React.FC = () => {
           <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
             <div className="flex items-center justify-between text-[#38BDF8] mb-3">
               <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
-                Section Views
+                CV Downloads
               </span>
               <Eye className="w-4 h-4" />
             </div>
-            <p className="text-3xl font-bold text-white tabular-nums">{stats.totalSectionViews}</p>
+            <p className="text-3xl font-bold text-white tabular-nums">{stats.cvDownloads}</p>
+            <p className="text-[11px] text-[#94A3B8] mt-1">
+              {stats.totalSectionViews} section views tracked
+            </p>
           </div>
         </div>
 
