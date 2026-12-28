@@ -120,6 +120,14 @@ export function initAnalytics(): () => void {
   if (window.localStorage.getItem('mcd_ignore_analytics') === 'true') return () => {};
 
   const ua = navigator.userAgent || '';
+  // Ignore Vercel screenshot bots, crawlers, and headless browsers
+  if (
+    /bot|crawl|spider|headless|vercel|lighthouse|pagespeed|slurp|mediapartners/i.test(ua) ||
+    navigator.webdriver === true ||
+    (window.screen.width === 800 && window.screen.height === 600 && /linux/i.test(ua))
+  ) {
+    return () => {};
+  }
   activeSessionId = getOrCreateSessionId();
   sessionStartMs = Date.now();
 
