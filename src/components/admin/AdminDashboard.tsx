@@ -18,7 +18,8 @@ import {
 } from '../../services/analyticsService';
 import { BrandLogo } from '../ui/BrandLogo';
 
-const ADMIN_PASSCODE = 'mcd2026';
+const ADMIN_USERNAME = 'Prateek';
+const ADMIN_PASSWORD = 'Harvika@3892';
 
 function formatDuration(seconds: number): string {
   if (seconds < 60) return `${seconds}s`;
@@ -46,6 +47,7 @@ export const AdminDashboard: React.FC = () => {
     if (typeof window === 'undefined') return false;
     return window.sessionStorage.getItem('mcd_admin_unlocked') === 'true';
   });
+  const [username, setUsername] = useState('');
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
 
@@ -76,13 +78,20 @@ export const AdminDashboard: React.FC = () => {
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
-    if (pin.trim() === ADMIN_PASSCODE) {
+    if (username.trim() === ADMIN_USERNAME && pin === ADMIN_PASSWORD) {
       setUnlocked(true);
       setPinError('');
       window.sessionStorage.setItem('mcd_admin_unlocked', 'true');
     } else {
-      setPinError('Incorrect passcode. Please try again.');
+      setPinError('Incorrect username or password. Please try again.');
     }
+  };
+
+  const handleLogout = () => {
+    setUnlocked(false);
+    setUsername('');
+    setPin('');
+    window.sessionStorage.removeItem('mcd_admin_unlocked');
   };
 
   const stats = useMemo(() => {
@@ -140,19 +149,28 @@ export const AdminDashboard: React.FC = () => {
               <Lock className="w-5 h-5" />
             </span>
             <div>
-              <h1 className="font-display text-2xl font-semibold text-white">Admin Analytics</h1>
+              <h1 className="font-display text-2xl font-semibold text-white">Admin Login</h1>
               <p className="text-xs text-[#94A3B8] mt-1">
-                Enter your passcode to view live visitor footprints.
+                Sign in to view live visitor footprints &amp; analytics.
               </p>
             </div>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-3">
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="Username"
+              autoComplete="username"
+              className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
+            />
             <input
               type="password"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
-              placeholder="Enter passcode"
+              placeholder="Password"
+              autoComplete="current-password"
               className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
             />
             {pinError && <p className="text-xs text-rose-400">{pinError}</p>}
@@ -162,7 +180,7 @@ export const AdminDashboard: React.FC = () => {
             type="submit"
             className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer"
           >
-            Unlock Dashboard
+            Login to Dashboard
           </button>
 
           <a
@@ -208,6 +226,13 @@ export const AdminDashboard: React.FC = () => {
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               Refresh
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-xs font-medium text-rose-200 transition-colors cursor-pointer"
+            >
+              Logout
             </button>
           </div>
         </header>
