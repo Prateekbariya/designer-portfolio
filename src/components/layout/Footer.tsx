@@ -1,42 +1,122 @@
 import React from 'react';
-import { ArrowUp } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowUp, Mail, Globe } from 'lucide-react';
 import { navItems, siteConfig } from '../../data/siteConfig';
 import { BrandLogo } from '../ui/BrandLogo';
 
 export const Footer: React.FC = () => {
+  const { socialLinks, emailPlaceholder } = siteConfig.contact;
+
   return (
-    <footer className="bg-[#0F1115] text-[#F7F7F5] border-t border-[#262A34]">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-14">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-10 border-b border-[#262A34]">
-          <div className="max-w-lg space-y-4">
+    <footer className="bg-[#07090E] text-[#F7F7F5] border-t border-white/10 overflow-hidden">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 pt-14 pb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-10 border-b border-white/10">
+          <div className="max-w-lg space-y-5">
             <BrandLogo showTagline />
             <p className="text-sm text-[#A3A8B4] leading-relaxed">
               {siteConfig.designerName} — {siteConfig.professionalTitle}. Specializing in
               Pharmaceutical, Nutraceutical, Cosmetic Packaging, Branding, and Social Media
               Creative Design.
             </p>
+
+            {/* Clean Social Media Icons Row */}
+            <div className="flex items-center gap-3 pt-1">
+              {socialLinks.facebook && (
+                <a
+                  href={socialLinks.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                  </svg>
+                </a>
+              )}
+              {socialLinks.instagram && (
+                <a
+                  href={socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </a>
+              )}
+              {socialLinks.behance && (
+                <a
+                  href={socialLinks.behance}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Behance"
+                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
+                >
+                  <Globe className="w-4 h-4" />
+                </a>
+              )}
+              {emailPlaceholder && (
+                <a
+                  href={`mailto:${emailPlaceholder}`}
+                  aria-label="Email"
+                  className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              )}
+            </div>
           </div>
+
           <a
             href="#home"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#262A34] bg-[#161920] text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 bg-white/5 text-xs font-medium text-white hover:bg-[#2563EB] hover:border-[#2563EB] transition-colors self-start md:self-auto"
           >
             Back to Top
             <ArrowUp className="w-3.5 h-3.5" />
           </a>
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-6 pt-8 text-xs text-[#6B7280]">
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
-            {navItems.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className="hover:text-white transition-colors">
-                {item.label}
-              </a>
-            ))}
-          </div>
-          <p className="font-mono-meta">
-            © {new Date().getFullYear()} {siteConfig.designerName}. All rights reserved.
-          </p>
+      {/* Giant Rotating / Marquee Brand Wordmark */}
+      <div className="relative w-full py-6 border-b border-white/10 overflow-hidden select-none">
+        <motion.div
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
+          className="flex items-center whitespace-nowrap w-max"
+        >
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-8 pr-8">
+              <img
+                src="/mcd-cube.png"
+                alt=""
+                aria-hidden="true"
+                className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 object-contain shrink-0"
+              />
+              <span className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-[-0.03em] text-white uppercase">
+                MASTER CREATIVE DESIGNER
+              </span>
+              <span className="text-[#38BDF8] text-4xl sm:text-5xl lg:text-6xl font-light">•</span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16 py-6 flex flex-wrap items-center justify-between gap-6 text-xs text-[#94A3B8]">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {navItems.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="hover:text-white transition-colors">
+              {item.label}
+            </a>
+          ))}
         </div>
+        <p className="font-mono-meta">
+          © {new Date().getFullYear()} {siteConfig.designerName}. All rights reserved.
+        </p>
       </div>
     </footer>
   );
