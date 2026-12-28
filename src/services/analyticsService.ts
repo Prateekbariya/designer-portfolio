@@ -144,15 +144,18 @@ export function initAnalytics(): () => void {
       ipAddress = null;
     }
 
-    // Ignore any IP saved as the owner's IP
+    // Ignore owner's known IPs (never saved to database footfall count)
+    const defaultIgnoredIps = ['192.168.1.12'];
     const ignoredIpsRaw = window.localStorage.getItem('mcd_ignored_ips') || '[]';
     try {
-      const ignoredIps = JSON.parse(ignoredIpsRaw) as string[];
+      const ignoredIps = [...defaultIgnoredIps, ...(JSON.parse(ignoredIpsRaw) as string[])];
       if (ipAddress && ignoredIps.includes(ipAddress)) {
         return;
       }
     } catch {
-      // ignore parse errors
+      if (ipAddress && defaultIgnoredIps.includes(ipAddress)) {
+        return;
+      }
     }
 
     const payload = {
