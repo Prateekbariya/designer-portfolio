@@ -1,0 +1,418 @@
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  Activity,
+  ArrowLeft,
+  Clock,
+  Eye,
+  Lock,
+  Monitor,
+  RefreshCw,
+  Smartphone,
+  Tablet,
+  Users,
+} from 'lucide-react';
+import {
+  fetchAnalyticsData,
+  type VisitorEvent,
+  type VisitorSession,
+} from '../../services/analyticsService';
+import { BrandLogo } from '../ui/BrandLogo';
+
+const ADMIN_PASSCODE = 'mcd2026';
+
+function formatDuration(seconds: number): string {
+  if (seconds < 60) return `${seconds}s`;
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}m ${s}s`;
+}
+
+function formatDateTime(iso: string): string {
+  try {
+    return new Date(iso).toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true,
+    });
+  } catch {
+    return iso;
+  }
+}
+
+export const AdminDashboard: React.FC = () => {
+  const [unlocked, setUnlocked] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem('mcd_admin_unlocked') === 'true';
+  });
+  const [pin, setPin] = useState('');
+  const [pinError, setPinError] = useState('');
+
+  const [sessions, setSessions] = useState<VisitorSession[]>([]);
+  const [events, setEvents] = useState<VisitorEvent[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  const loadData = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const data = await fetchAnalyticsData();
+      setSessions(data.sessions);
+      setEvents(data.events);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load analytics.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (unlocked) {
+      loadData();
+    }
+  }, [unlocked, loadData]);
+
+  const handleUnlock = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pin.trim() === ADMIN_PASSCODE) {
+      setUnlocked(true);
+      setPinError('');
+      window.sessionStorage.setItem('mcd_admin_unlocked', 'true');
+    } else {
+      setPinError('Incorrect passcode. Please try again.');
+    }
+  };
+
+  const stats = useMemo(() => {
+    const totalVisits = sessions.length;
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const todayVisits = sessions.filter((s) => s.started_at.slice(0, 10) === todayStr).length;
+    const avgDuration =
+      totalVisits > 0
+        ? Math.round(sessions.reduce((acc, s) => acc + (s.duration_seconds || 0), 0) / totalVisits)
+        : 0;
+    const totalSectionViews = sessions.reduce(
+      (acc, s) => acc + (s.sections_viewed?.length || 0),
+      0
+    );
+
+    const sectionCounts: Record<string, number> = {};
+    const deviceCounts: Record<string, number> = {};
+    const browserCounts: Record<string, number> = {};
+
+    for (const s of sessions) {
+      const dev = s.device || 'Unknown';
+      deviceCounts[dev] = (deviceCounts[dev] || 0) + 1;
+      const br = s.browser || 'Unknown';
+      browserCounts[br] = (browserCounts[br] || 0) + 1;
+      for (const sec of s.sections_viewed || []) {
+        sectionCounts[sec] = (sectionCounts[sec] || 0) + 1;
+      }
+    }
+
+    const topSections = Object.entries(sectionCounts).sort((a, b) => b[1] - a[1]);
+    const topDevices = Object.entries(deviceCounts).sort((a, b) => b[1] - a[1]);
+    const topBrowsers = Object.entries(browserCounts).sort((a, b) => b[1] - a[1]);
+
+    return {
+      totalVisits,
+      todayVisits,
+      avgDuration,
+      totalSectionViews,
+      topSections,
+      topDevices,
+      topBrowsers,
+    };
+  }, [sessions]);
+
+  if (!unlocked) {
+    return (
+      <div className="min-h-screen bg-[#07090E] text-white flex items-center justify-center p-6">
+        <form
+          onSubmit={handleUnlock}
+          className="w-full max-w-sm p-8 rounded-3xl border border-white/15 bg-[#0C1220] shadow-2xl space-y-6"
+        >
+          <div className="flex flex-col items-center text-center gap-3">
+            <BrandLogo compact />
+            <span className="w-12 h-12 rounded-2xl bg-[#38BDF8]/10 border border-[#38BDF8]/30 flex items-center justify-center text-[#38BDF8]">
+              <Lock className="w-5 h-5" />
+            </span>
+            <div>
+              <h1 className="font-display text-2xl font-semibold text-white">Admin Analytics</h1>
+              <p className="text-xs text-[#94A3B8] mt-1">
+                Enter your passcode to view live visitor footprints.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <input
+              type="password"
+              value={pin}
+              onChange={(e) => setPin(e.target.value)}
+              placeholder="Enter passcode"
+              className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
+            />
+            {pinError && <p className="text-xs text-rose-400">{pinError}</p>}
+          </div>
+
+          <button
+            type="submit"
+            className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer"
+          >
+            Unlock Dashboard
+          </button>
+
+          <a
+            href="/"
+            className="block text-center text-xs text-[#94A3B8] hover:text-[#38BDF8] transition-colors"
+          >
+            ← Back to Portfolio
+          </a>
+        </form>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#07090E] text-[#F8FAFC] p-5 sm:p-8 lg:p-10">
+      <div className="max-w-[1400px] mx-auto space-y-8">
+        {/* Top Bar */}
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div className="flex items-center gap-4">
+            <a
+              href="/"
+              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#38BDF8] flex items-center justify-center text-white transition-colors"
+              aria-label="Back to Portfolio"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </a>
+            <div>
+              <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
+                Master Creative Designer
+              </p>
+              <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                Visitor Analytics &amp; Footprints
+              </h1>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={loadData}
+              disabled={loading}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#38BDF8] text-xs font-medium text-white transition-colors cursor-pointer disabled:opacity-60"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              Refresh
+            </button>
+          </div>
+        </header>
+
+        {error && (
+          <div className="p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm">
+            {error}
+          </div>
+        )}
+
+        {/* KPI Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+            <div className="flex items-center justify-between text-[#38BDF8] mb-3">
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                Total Visits
+              </span>
+              <Users className="w-4 h-4" />
+            </div>
+            <p className="text-3xl font-bold text-white tabular-nums">{stats.totalVisits}</p>
+          </div>
+
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+            <div className="flex items-center justify-between text-[#38BDF8] mb-3">
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                Today&apos;s Visits
+              </span>
+              <Activity className="w-4 h-4" />
+            </div>
+            <p className="text-3xl font-bold text-white tabular-nums">{stats.todayVisits}</p>
+          </div>
+
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+            <div className="flex items-center justify-between text-[#38BDF8] mb-3">
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                Avg. Time on Site
+              </span>
+              <Clock className="w-4 h-4" />
+            </div>
+            <p className="text-3xl font-bold text-white tabular-nums">
+              {formatDuration(stats.avgDuration)}
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+            <div className="flex items-center justify-between text-[#38BDF8] mb-3">
+              <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                Section Views
+              </span>
+              <Eye className="w-4 h-4" />
+            </div>
+            <p className="text-3xl font-bold text-white tabular-nums">{stats.totalSectionViews}</p>
+          </div>
+        </div>
+
+        {/* Breakdown Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Top Sections */}
+          <div className="lg:col-span-2 p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
+            <h2 className="font-display text-lg font-semibold text-white">Most Viewed Sections</h2>
+            {stats.topSections.length === 0 ? (
+              <p className="text-sm text-[#94A3B8]">
+                No section data yet. Visit your live site to start tracking!
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {stats.topSections.map(([section, count]) => {
+                  const max = stats.topSections[0][1] || 1;
+                  const pct = Math.max(6, Math.round((count / max) * 100));
+                  return (
+                    <div key={section} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="uppercase tracking-wider text-[#E2E8F0] font-medium">
+                          {section}
+                        </span>
+                        <span className="font-mono-meta text-[#38BDF8]">{count}</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-white/8 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Device & Browser */}
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-6">
+            <div className="space-y-3">
+              <h2 className="font-display text-lg font-semibold text-white">Devices</h2>
+              {stats.topDevices.length === 0 ? (
+                <p className="text-xs text-[#94A3B8]">No data yet.</p>
+              ) : (
+                stats.topDevices.map(([dev, count]) => (
+                  <div key={dev} className="flex items-center justify-between text-sm">
+                    <span className="inline-flex items-center gap-2 text-[#CBD5E1]">
+                      {dev === 'Mobile' ? (
+                        <Smartphone className="w-4 h-4 text-[#38BDF8]" />
+                      ) : dev === 'Tablet' ? (
+                        <Tablet className="w-4 h-4 text-[#38BDF8]" />
+                      ) : (
+                        <Monitor className="w-4 h-4 text-[#38BDF8]" />
+                      )}
+                      {dev}
+                    </span>
+                    <span className="font-mono-meta text-xs text-white">{count}</span>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-white/10">
+              <h2 className="font-display text-lg font-semibold text-white">Browsers</h2>
+              {stats.topBrowsers.length === 0 ? (
+                <p className="text-xs text-[#94A3B8]">No data yet.</p>
+              ) : (
+                stats.topBrowsers.map(([br, count]) => (
+                  <div key={br} className="flex items-center justify-between text-sm">
+                    <span className="text-[#CBD5E1]">{br}</span>
+                    <span className="font-mono-meta text-xs text-white">{count}</span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Visitor Footprints Table */}
+        <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-semibold text-white">
+              Recent Visitor Footprints
+            </h2>
+            <span className="font-mono-meta text-xs text-[#94A3B8]">
+              {events.length} tracked events
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[720px]">
+              <thead>
+                <tr className="border-b border-white/10 text-[#94A3B8] uppercase tracking-wider font-mono-meta">
+                  <th className="py-3 pr-4">Date &amp; Time</th>
+                  <th className="py-3 pr-4">Time Spent</th>
+                  <th className="py-3 pr-4">Device / OS</th>
+                  <th className="py-3 pr-4">Browser</th>
+                  <th className="py-3 pr-4">Screen</th>
+                  <th className="py-3 pr-4">Referrer</th>
+                  <th className="py-3">Sections Viewed</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/8 text-[#E2E8F0]">
+                {sessions.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-[#94A3B8]">
+                      No visitor footprints recorded yet. Open your homepage in a tab and scroll!
+                    </td>
+                  </tr>
+                ) : (
+                  sessions.map((s) => (
+                    <tr key={s.id} className="hover:bg-white/5 transition-colors">
+                      <td className="py-3 pr-4 whitespace-nowrap">
+                        {formatDateTime(s.started_at)}
+                      </td>
+                      <td className="py-3 pr-4 font-mono-meta text-[#38BDF8] whitespace-nowrap">
+                        {formatDuration(s.duration_seconds || 0)}
+                      </td>
+                      <td className="py-3 pr-4 whitespace-nowrap">
+                        {s.device || '—'} · {s.os || '—'}
+                      </td>
+                      <td className="py-3 pr-4 whitespace-nowrap">{s.browser || '—'}</td>
+                      <td className="py-3 pr-4 font-mono-meta whitespace-nowrap">
+                        {s.screen_size || '—'}
+                      </td>
+                      <td className="py-3 pr-4 max-w-[160px] truncate">
+                        {s.referrer || 'Direct'}
+                      </td>
+                      <td className="py-3">
+                        <div className="flex flex-wrap gap-1">
+                          {(s.sections_viewed || []).length === 0 ? (
+                            <span className="text-[#64748B]">—</span>
+                          ) : (
+                            s.sections_viewed.map((sec) => (
+                              <span
+                                key={sec}
+                                className="px-2 py-0.5 rounded-full bg-white/8 border border-white/12 text-[10px] uppercase text-[#CBD5E1]"
+                              >
+                                {sec}
+                              </span>
+                            ))
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

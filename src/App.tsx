@@ -25,6 +25,8 @@ import { Preloader } from './components/ui/Preloader';
 import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
 import { ScrollStage3D } from './components/ui/ScrollStage3D';
 import { MobileGlassDock } from './components/ui/MobileGlassDock';
+import { AdminDashboard } from './components/admin/AdminDashboard';
+import { initAnalytics } from './services/analyticsService';
 
 const marqueeCapabilities = [
   'Pharmaceutical Packaging',
@@ -56,6 +58,14 @@ export const App: React.FC = () => {
   const [creativeList, setCreativeList] = useState<SocialCreativeItem[]>([]);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const isAdminRoute =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
+
+  useEffect(() => {
+    if (isAdminRoute) return;
+    return initAnalytics();
+  }, [isAdminRoute]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -93,6 +103,10 @@ export const App: React.FC = () => {
     setSelectedCreative(creative);
     setCreativeList(list);
   };
+
+  if (isAdminRoute) {
+    return <AdminDashboard />;
+  }
 
   return (
     <MotionConfig reducedMotion="user">
