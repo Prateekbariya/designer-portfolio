@@ -94,24 +94,24 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Giant Rotating / Marquee Brand Wordmark */}
-      <div className="relative w-full py-6 border-b border-white/10 overflow-hidden select-none">
+      <div className="relative w-full py-8 border-b border-white/10 overflow-hidden select-none">
         <motion.div
           animate={{ x: ['0%', '-50%'] }}
-          transition={{ duration: 24, ease: 'linear', repeat: Infinity }}
+          transition={{ duration: 28, ease: 'linear', repeat: Infinity }}
           className="flex items-center whitespace-nowrap w-max"
         >
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-8 pr-8">
+          {[0, 1, 2, 3].map((dup) => (
+            <div key={dup} className="flex items-center gap-10 pr-10">
               <img
                 src="/mcd-cube.png"
                 alt=""
                 aria-hidden="true"
-                className="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 object-contain shrink-0"
+                className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-contain shrink-0"
               />
-              <span className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-[-0.03em] text-white uppercase">
+              <span className="font-display text-6xl sm:text-8xl lg:text-[120px] font-extrabold tracking-[-0.03em] leading-none text-white uppercase">
                 MASTER CREATIVE DESIGNER
               </span>
-              <span className="text-[#38BDF8] text-4xl sm:text-5xl lg:text-6xl font-light">•</span>
+              <span className="text-[#38BDF8] text-5xl sm:text-6xl lg:text-7xl font-light">•</span>
             </div>
           ))}
         </motion.div>
