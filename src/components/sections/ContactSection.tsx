@@ -8,7 +8,6 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
-  ExternalLink,
 } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
 import { submitInquiry } from '../../services/contactService';
@@ -84,12 +83,6 @@ export const ContactSection: React.FC = () => {
       setFeedback('Something went wrong. Please try again later.');
     }
   };
-
-  const socialProfiles = [
-    { label: 'Facebook', url: siteConfig.contact.socialLinks.facebook, handle: 'pratik.baria.71' },
-    { label: 'Instagram', url: siteConfig.contact.socialLinks.instagram, handle: 'prateek_baria' },
-    { label: 'Behance', url: siteConfig.contact.socialLinks.behance, handle: 'Pratik Bariya' },
-  ];
 
   return (
     <section
@@ -196,40 +189,6 @@ export const ContactSection: React.FC = () => {
                   </p>
                 </div>
               )}
-            </div>
-
-            {/* Social Links */}
-            <div className="p-6 rounded-3xl glass-light">
-              <span className="font-mono-meta text-[10px] uppercase tracking-[0.14em] text-[#525866] block mb-4">
-                Portfolio &amp; Social Profiles
-              </span>
-              <div className="space-y-2.5">
-                {socialProfiles.map((profile) =>
-                  profile.url ? (
-                    <a
-                      key={profile.label}
-                      href={profile.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl border border-[#E2E4E9] hover:border-[#2563EB] text-sm font-medium text-[#111318] transition-colors"
-                    >
-                      <span>{profile.label}</span>
-                      <span className="inline-flex items-center gap-2 font-mono-meta text-[11px] text-[#525866]">
-                        {profile.handle}
-                        <ExternalLink className="w-3.5 h-3.5 text-[#2563EB]" />
-                      </span>
-                    </a>
-                  ) : (
-                    <div
-                      key={profile.label}
-                      className="flex items-center justify-between p-3 rounded-xl border border-dashed border-[#D1D5DB] text-sm text-[#525866]"
-                    >
-                      <span className="font-medium text-[#111318]">{profile.label}</span>
-                      <span className="font-mono-meta text-[11px]">{profile.handle}</span>
-                    </div>
-                  )
-                )}
-              </div>
             </div>
           </div>
 
