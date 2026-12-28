@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight, Download } from 'lucide-react';
 import { siteConfig } from '../../data/siteConfig';
@@ -6,26 +6,72 @@ import { MagneticButton } from '../ui/MagneticButton';
 
 const highlights = [
   {
-    value: '05+',
+    target: 5,
+    pad: 2,
+    suffix: '+',
     label: 'Industries',
     note: 'Pharma, Nutraceuticals, Homecare, FMCG & Personal Care.',
   },
   {
-    value: '70+',
+    target: 70,
+    pad: 2,
+    suffix: '+',
     label: 'Projects Completed',
     note: 'Creative designs and visual communication projects.',
   },
   {
-    value: '10+',
+    target: 10,
+    pad: 2,
+    suffix: '+',
     label: 'Years of Experience',
     note: '6 yrs · Ronak Group (Packaging & Branding)\n4 yrs · Office Beacon (Print, Logo & Tracing)',
   },
   {
-    value: '12+',
+    target: 12,
+    pad: 2,
+    suffix: '+',
     label: 'Design Expertise',
     note: 'Branding, Packaging, Print, Digital, Social Media, AI Image & Video Generation, Reels, Instagram, YouTube, Facebook & Pinterest Handling.',
   },
 ];
+
+const AnimatedCounter: React.FC<{ target: number; pad?: number; suffix?: string }> = ({
+  target,
+  pad = 2,
+  suffix = '',
+}) => {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+    const duration = 1400;
+    const delay = 550;
+    const startTimer = window.setTimeout(() => {
+      const startTime = performance.now();
+      const tick = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.round(eased * target));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }, delay);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      cancelAnimationFrame(rafId);
+    };
+  }, [target]);
+
+  return (
+    <>
+      {String(count).padStart(pad, '0')}
+      {suffix}
+    </>
+  );
+};
 
 export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -117,7 +163,9 @@ export const HeroSection: React.FC = () => {
               key={item.label}
               className="p-5 rounded-2xl glass-dark hover:border-[#38BDF8]/60 transition-colors"
             >
-              <p className="text-3xl font-bold text-[#38BDF8] tabular-nums">{item.value}</p>
+              <p className="text-3xl font-bold text-[#38BDF8] tabular-nums">
+                <AnimatedCounter target={item.target} pad={item.pad} suffix={item.suffix} />
+              </p>
               <p className="text-sm font-semibold text-white mt-1">{item.label}</p>
               <p className="text-xs text-[#CBD5E1] mt-1 leading-relaxed whitespace-pre-line">{item.note}</p>
             </div>
