@@ -116,6 +116,8 @@ export function initAnalytics(): () => void {
   if (typeof window === 'undefined') return () => {};
   // Do not track visits to the /admin page itself
   if (window.location.pathname.startsWith('/admin')) return () => {};
+  // Do not track the site owner's own visits after logging into /admin
+  if (window.localStorage.getItem('mcd_ignore_analytics') === 'true') return () => {};
 
   const ua = navigator.userAgent || '';
   activeSessionId = getOrCreateSessionId();

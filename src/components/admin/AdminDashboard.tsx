@@ -82,6 +82,8 @@ export const AdminDashboard: React.FC = () => {
       setUnlocked(true);
       setPinError('');
       window.sessionStorage.setItem('mcd_admin_unlocked', 'true');
+      // Permanently exclude this owner browser/device from visitor footfall count
+      window.localStorage.setItem('mcd_ignore_analytics', 'true');
     } else {
       setPinError('Incorrect username or password. Please try again.');
     }
