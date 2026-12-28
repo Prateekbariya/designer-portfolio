@@ -379,6 +379,7 @@ export const AdminDashboard: React.FC = () => {
               <thead>
                 <tr className="border-b border-white/10 text-[#94A3B8] uppercase tracking-wider font-mono-meta">
                   <th className="py-3 pr-4">Date &amp; Time</th>
+                  <th className="py-3 pr-4">IP Address</th>
                   <th className="py-3 pr-4">Time Spent</th>
                   <th className="py-3 pr-4">Device / OS</th>
                   <th className="py-3 pr-4">Browser</th>
@@ -390,7 +391,7 @@ export const AdminDashboard: React.FC = () => {
               <tbody className="divide-y divide-white/8 text-[#E2E8F0]">
                 {sessions.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-[#94A3B8]">
+                    <td colSpan={8} className="py-8 text-center text-[#94A3B8]">
                       No visitor footprints recorded yet. Open your homepage in a tab and scroll!
                     </td>
                   </tr>
@@ -399,6 +400,9 @@ export const AdminDashboard: React.FC = () => {
                     <tr key={s.id} className="hover:bg-white/5 transition-colors">
                       <td className="py-3 pr-4 whitespace-nowrap">
                         {formatDateTime(s.started_at)}
+                      </td>
+                      <td className="py-3 pr-4 font-mono-meta text-[#94A3B8] whitespace-nowrap">
+                        {s.ip_address || '—'}
                       </td>
                       <td className="py-3 pr-4 font-mono-meta text-[#38BDF8] whitespace-nowrap">
                         {formatDuration(s.duration_seconds || 0)}

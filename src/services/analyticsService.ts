@@ -21,6 +21,7 @@ export interface VisitorSession {
   landing_path: string | null;
   sections_viewed: string[];
   user_agent: string | null;
+  ip_address?: string | null;
 }
 
 export interface VisitorEvent {
@@ -131,27 +132,54 @@ export function initAnalytics(): () => void {
   activeSessionId = getOrCreateSessionId();
   sessionStartMs = Date.now();
 
-  const payload = {
-    id: activeSessionId,
-    started_at: new Date().toISOString(),
-    last_seen_at: new Date().toISOString(),
-    duration_seconds: 0,
-    device: detectDevice(ua),
-    browser: detectBrowser(ua),
-    os: detectOS(ua),
-    screen_size: `${window.screen.width}×${window.screen.height}`,
-    referrer: document.referrer || 'Direct',
-    landing_path: window.location.pathname + window.location.hash,
-    sections_viewed: [],
-    user_agent: ua.slice(0, 240),
+  const startTracking = async () => {
+    let ipAddress: string | null = null;
+    try {
+      const ipRes = await fetch('https://api.ipify.org?format=json');
+      if (ipRes.ok) {
+        const ipData = (await ipRes.json()) as { ip?: string };
+        ipAddress = ipData.ip || null;
+      }
+    } catch {
+      ipAddress = null;
+    }
+
+    // Ignore any IP saved as the owner's IP
+    const ignoredIpsRaw = window.localStorage.getItem('mcd_ignored_ips') || '[]';
+    try {
+      const ignoredIps = JSON.parse(ignoredIpsRaw) as string[];
+      if (ipAddress && ignoredIps.includes(ipAddress)) {
+        return;
+      }
+    } catch {
+      // ignore parse errors
+    }
+
+    const payload = {
+      id: activeSessionId,
+      started_at: new Date().toISOString(),
+      last_seen_at: new Date().toISOString(),
+      duration_seconds: 0,
+      device: detectDevice(ua),
+      browser: detectBrowser(ua),
+      os: detectOS(ua),
+      screen_size: `${window.screen.width}×${window.screen.height}`,
+      referrer: document.referrer || 'Direct',
+      landing_path: window.location.pathname + window.location.hash,
+      sections_viewed: [],
+      user_agent: ua.slice(0, 240),
+      ip_address: ipAddress,
+    };
+
+    fetch(`${SUPABASE_URL}/rest/v1/visitor_sessions`, {
+      method: 'POST',
+      headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).catch(() => {});
   };
 
-  fetch(`${SUPABASE_URL}/rest/v1/visitor_sessions`, {
-    method: 'POST',
-    headers: { ...headers, Prefer: 'resolution=ignore-duplicates,return=minimal' },
-    body: JSON.stringify(payload),
-    keepalive: true,
-  }).catch(() => {});
+  startTracking();
 
   // Track sections as visitor scrolls through them
   const sectionIds = [
