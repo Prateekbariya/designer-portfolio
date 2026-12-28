@@ -36,7 +36,7 @@ export const ProcessSection: React.FC = () => {
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="07"
+          index="08"
           eyebrow="My Design Process"
           title="From brief to"
           italicAccent="print-ready delivery."

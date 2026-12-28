@@ -70,6 +70,7 @@ export const navItems: NavItem[] = [
       { id: 'fmcg', label: 'FMCG Packaging', note: 'Spices, juices, water & homecare' },
       { id: 'branding', label: 'Branding & Other Creative Work', note: 'Brochures, posters & invitations' },
       { id: 'social-media', label: 'Social Media Creative Portfolio', note: 'Instagram posts, carousels & promos' },
+      { id: 'outdoor', label: 'Outdoor, Billboard & Exhibition', note: 'Hoardings, wall posters & stall branding' },
       { id: 'process', label: 'My Design Process', note: '6-step workflow from brief to print' },
     ],
   },

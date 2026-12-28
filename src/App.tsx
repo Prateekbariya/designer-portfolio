@@ -12,6 +12,7 @@ import { CosmeticsSection } from './components/sections/CosmeticsSection';
 import { SocialMediaSection } from './components/sections/SocialMediaSection';
 import { FmcgSection } from './components/sections/FmcgSection';
 import { BrandingSection } from './components/sections/BrandingSection';
+import { OutdoorSection } from './components/sections/OutdoorSection';
 import { ProcessSection } from './components/sections/ProcessSection';
 import { ExperienceSection } from './components/sections/ExperienceSection';
 import { TestimonialsSection } from './components/sections/TestimonialsSection';
@@ -139,6 +140,9 @@ export const App: React.FC = () => {
             </ScrollStage3D>
             <ScrollStage3D>
               <SocialMediaSection onSelectCreative={handleOpenCreative} />
+            </ScrollStage3D>
+            <ScrollStage3D>
+              <OutdoorSection onSelectProject={handleOpenProject} />
             </ScrollStage3D>
             <MarqueeStrip items={marqueeSoftware} dark reverse />
             <ScrollStage3D>

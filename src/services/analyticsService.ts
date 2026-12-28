@@ -195,6 +195,7 @@ export function initAnalytics(): () => void {
     'fmcg',
     'branding',
     'social-media',
+    'outdoor',
     'process',
     'experience',
     'testimonials',
