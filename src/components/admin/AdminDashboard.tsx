@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
-  ArrowLeft,
   Clock,
   Eye,
   Lock,
@@ -204,13 +203,6 @@ export const AdminDashboard: React.FC = () => {
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
           <div className="flex items-center gap-4">
-            <a
-              href="/"
-              className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:border-[#38BDF8] flex items-center justify-center text-white transition-colors"
-              aria-label="Back to Portfolio"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </a>
             <div>
               <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
                 Master Creative Designer
