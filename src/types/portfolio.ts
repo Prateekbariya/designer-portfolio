@@ -123,6 +123,7 @@ export interface SiteConfig {
       facebook: string;
       instagram: string;
       behance: string;
+      youtube?: string;
       linkedin: string;
     };
   };

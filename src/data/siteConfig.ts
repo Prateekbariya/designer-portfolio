@@ -39,6 +39,7 @@ export const siteConfig: SiteConfig = {
       facebook: 'https://www.facebook.com/pratik.baria.71',
       instagram: 'https://www.instagram.com/prateek_baria',
       behance: 'https://www.behance.net/pratikbaria',
+      youtube: 'https://www.youtube.com/@mastercreativedesigner',
       linkedin: '',
     },
   },
