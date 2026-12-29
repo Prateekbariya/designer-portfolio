@@ -54,6 +54,14 @@ const categories: CategoryCard[] = [
     note: 'Instagram posts, carousels, ads, stories & banners',
     sliceIndex: 6,
   },
+  {
+    code: '07',
+    label: 'Outdoor, Billboard & Exhibition',
+    href: '#outdoor',
+    note: 'Hoardings, wall posters, shop banners & stall branding',
+    imageSrc: '/portfolio/nutra/melatonin-billboard.jpg',
+    sliceIndex: 6,
+  },
 ];
 
 export const PortfolioOverview: React.FC = () => {
@@ -65,11 +73,11 @@ export const PortfolioOverview: React.FC = () => {
             Portfolio Categories
           </span>
           <span className="font-mono-meta text-xs text-[#94A3B8]">
-            All 6 Core Disciplines
+            All 7 Core Disciplines
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3.5">
           {categories.map((cat) => {
             const bgPosX = `${(cat.sliceIndex / 6) * 100}%`;
             return (
