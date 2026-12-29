@@ -17,6 +17,7 @@ const categories: CategoryCard[] = [
     label: 'Pharmaceutical Design',
     href: '#pharmaceutical',
     note: 'Medicine cartons, blister packs, syrup labels & detailing aids',
+    imageSrc: '/portfolio/pharma/couflex-shelf.jpg',
     sliceIndex: 0,
   },
   {
@@ -24,6 +25,7 @@ const categories: CategoryCard[] = [
     label: 'Nutraceutical Product Design',
     href: '#nutraceutical',
     note: 'Protein tubs, vitamins, herbal pouches & wellness lines',
+    imageSrc: '/portfolio/nutra/melatonin-pack.jpg',
     sliceIndex: 1,
   },
   {
@@ -31,6 +33,7 @@ const categories: CategoryCard[] = [
     label: 'Cosmetics & Beauty Design',
     href: '#cosmetics',
     note: 'Skincare, serums, creams, haircare & perfume packaging',
+    imageSrc: '/portfolio/cosmetics/mask-lifestyle.jpg',
     sliceIndex: 4,
   },
   {
@@ -38,6 +41,7 @@ const categories: CategoryCard[] = [
     label: 'FMCG Packaging',
     href: '#fmcg',
     note: 'Spices, beverages, homecare & fast-moving retail packaging',
+    imageSrc: '/portfolio/pure-nature/group-apple-orange-kiwi.jpg',
     sliceIndex: 3,
   },
   {
@@ -45,6 +49,7 @@ const categories: CategoryCard[] = [
     label: 'Branding & Other Creative Work',
     href: '#branding',
     note: 'Logos, brand identity, brochures, flyers & catalogues',
+    imageSrc: '/portfolio/branding/adeshwara-cover.jpg',
     sliceIndex: 5,
   },
   {
@@ -52,6 +57,7 @@ const categories: CategoryCard[] = [
     label: 'Social Media Creative Portfolio',
     href: '#social-media',
     note: 'Instagram posts, carousels, ads, stories & banners',
+    imageSrc: '/portfolio/social/divineglam-sunscreen-post.jpg',
     sliceIndex: 6,
   },
   {
