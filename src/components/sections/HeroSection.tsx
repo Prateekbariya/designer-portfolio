@@ -98,7 +98,7 @@ export const HeroSection: React.FC = () => {
       >
         <img
           src="/hero-bg.jpg"
-          alt="Creative Designer Dark Desk Setup"
+          alt="Master Creative Designer — Packaging Designer in Vadodara workspace"
           className="w-full h-full object-cover object-center select-none"
         />
       </motion.div>
@@ -129,8 +129,8 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-lg text-white/80 font-light max-w-2xl leading-relaxed">
-            Creative Minds. Strategic Designs. Powerful Brands. Specialized in Pharma,
-            Nutraceuticals, Homecare, FMCG, and Personal Care industries.
+            Packaging Designer in Vadodara, Gujarat. Creative Minds. Strategic Designs. Powerful
+            Brands — specialized in Pharma, Nutraceuticals, Homecare, FMCG, and Personal Care.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
