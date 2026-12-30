@@ -93,7 +93,7 @@ export const ContactSection: React.FC = () => {
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
         <img
           src="/hero-bg.jpg"
-          alt=""
+          alt="Master Creative Designer Studio Desk Background"
           loading="lazy"
           className="w-full h-full object-cover object-center"
         />

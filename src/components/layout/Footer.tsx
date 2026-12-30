@@ -104,8 +104,7 @@ export const Footer: React.FC = () => {
             <div key={dup} className="flex items-center gap-10 pr-10">
               <img
                 src="/mcd-cube.png"
-                alt=""
-                aria-hidden="true"
+                alt="Master Creative Designer Logo"
                 className="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 object-contain shrink-0"
               />
               <span className="font-display text-6xl sm:text-8xl lg:text-[120px] font-extrabold tracking-[-0.03em] leading-none text-white uppercase">
