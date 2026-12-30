@@ -1,13 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
+  Check,
   Clock,
   Eye,
   Lock,
+  Mail,
   Monitor,
   RefreshCw,
   Smartphone,
   Tablet,
+  Trash2,
   Users,
 } from 'lucide-react';
 import {
@@ -15,6 +18,12 @@ import {
   type VisitorEvent,
   type VisitorSession,
 } from '../../services/analyticsService';
+import {
+  deleteInquiry,
+  fetchInquiries,
+  markInquiryRead,
+  type InquiryRecord,
+} from '../../services/contactService';
 import { BrandLogo } from '../ui/BrandLogo';
 
 const ADMIN_USERNAME = 'Prateek';
@@ -52,6 +61,7 @@ export const AdminDashboard: React.FC = () => {
 
   const [sessions, setSessions] = useState<VisitorSession[]>([]);
   const [events, setEvents] = useState<VisitorEvent[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -59,15 +69,32 @@ export const AdminDashboard: React.FC = () => {
     setLoading(true);
     setError('');
     try {
-      const data = await fetchAnalyticsData();
+      const [data, inquiryRows] = await Promise.all([
+        fetchAnalyticsData(),
+        fetchInquiries().catch(() => [] as InquiryRecord[]),
+      ]);
       setSessions(data.sessions);
       setEvents(data.events);
+      setInquiries(inquiryRows);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load analytics.');
     } finally {
       setLoading(false);
     }
   }, []);
+
+  const handleToggleInquiryStatus = async (item: InquiryRecord) => {
+    const nextStatus = item.status === 'new' ? 'read' : 'new';
+    await markInquiryRead(item.id, nextStatus);
+    setInquiries((prev) =>
+      prev.map((row) => (row.id === item.id ? { ...row, status: nextStatus } : row))
+    );
+  };
+
+  const handleDeleteInquiry = async (id: string) => {
+    await deleteInquiry(id);
+    setInquiries((prev) => prev.filter((row) => row.id !== id));
+  };
 
   useEffect(() => {
     if (unlocked) {
@@ -361,6 +388,96 @@ export const AdminDashboard: React.FC = () => {
               )}
             </div>
           </div>
+        </div>
+
+        {/* Project Inquiries Inbox */}
+        <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <Mail className="w-4 h-4 text-[#38BDF8]" />
+              <h2 className="font-display text-lg font-semibold text-white">
+                Project Inquiries Inbox
+              </h2>
+              {inquiries.filter((i) => i.status === 'new').length > 0 && (
+                <span className="font-mono-meta text-[10px] px-2 py-0.5 rounded-full bg-[#2563EB] text-white">
+                  {inquiries.filter((i) => i.status === 'new').length} New
+                </span>
+              )}
+            </div>
+            <span className="font-mono-meta text-xs text-[#94A3B8]">
+              {inquiries.length} total inquiries
+            </span>
+          </div>
+
+          {inquiries.length === 0 ? (
+            <p className="text-sm text-[#94A3B8] py-4">
+              No inquiries received yet. Submissions from your Contact form will appear here automatically.
+            </p>
+          ) : (
+            <div className="space-y-3">
+              {inquiries.map((item) => (
+                <div
+                  key={item.id}
+                  className={`p-4 rounded-xl border transition-colors ${
+                    item.status === 'new'
+                      ? 'border-[#38BDF8]/50 bg-[#38BDF8]/5'
+                      : 'border-white/10 bg-white/[0.02]'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold text-sm text-white">{item.name}</span>
+                        {item.company && (
+                          <span className="text-xs text-[#94A3B8]">· {item.company}</span>
+                        )}
+                        {item.status === 'new' && (
+                          <span className="font-mono-meta text-[10px] uppercase px-2 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#38BDF8]">
+                            New
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#94A3B8]">
+                        <a
+                          href={`mailto:${item.email}`}
+                          className="text-[#38BDF8] hover:underline"
+                        >
+                          {item.email}
+                        </a>
+                        <span>·</span>
+                        <span className="text-[#CBD5E1]">{item.project_type || 'General'}</span>
+                        <span>·</span>
+                        <span className="font-mono-meta">{formatDateTime(item.created_at)}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => handleToggleInquiryStatus(item)}
+                        title={item.status === 'new' ? 'Mark as Read' : 'Mark as New'}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:border-[#38BDF8] text-[11px] text-[#E2E8F0] transition-colors cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {item.status === 'new' ? 'Mark Read' : 'Read'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteInquiry(item.id)}
+                        aria-label="Delete inquiry"
+                        className="p-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-[#E2E8F0] mt-3 leading-relaxed whitespace-pre-line">
+                    {item.details}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Recent Visitor Footprints Table */}
