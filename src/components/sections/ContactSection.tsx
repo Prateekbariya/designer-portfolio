@@ -110,9 +110,9 @@ export const ContactSection: React.FC = () => {
           dark
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Contact Details Panel */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="p-6 sm:p-7 rounded-3xl glass-light space-y-5">
               <h3 className="font-display text-xl font-semibold">Direct Details</h3>
 
@@ -194,6 +194,18 @@ export const ContactSection: React.FC = () => {
                   </p>
                 </div>
               )}
+            </div>
+
+            {/* Google Map Embed */}
+            <div className="rounded-3xl glass-light p-1.5 overflow-hidden flex-1 min-h-[230px] flex">
+              <iframe
+                title="Master Creative Designer Location — Vadodara, Gujarat"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d548.8982945287681!2d73.20934582365105!3d22.2577988639203!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6f3bfa9b35220661%3A0xd28a5029bf715add!2sMaster%20Creative%20Designer!5e0!3m2!1sen!2sin!4v1798657725502!5m2!1sen!2sin"
+                className="w-full h-full min-h-[218px] rounded-[20px] border-0 block"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
           </div>
 
