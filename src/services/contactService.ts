@@ -57,24 +57,28 @@ export async function submitInquiry(payload: InquiryPayload): Promise<InquiryRes
     savedToDb = false;
   }
 
-  // 2. Send instant email notification via FormSubmit AJAX
+  // 2. Send instant email notification via FormSubmit AJAX (FormData for maximum reliability)
   try {
+    const formData = new FormData();
+    formData.append(
+      '_subject',
+      `New Project Inquiry from ${payload.name} — ${payload.projectType}`
+    );
+    formData.append('_template', 'table');
+    formData.append('_captcha', 'false');
+    formData.append('_replyto', payload.email);
+    formData.append('Name', payload.name);
+    formData.append('Email', payload.email);
+    formData.append('Company', payload.company || '—');
+    formData.append('Project Type', payload.projectType);
+    formData.append('Project Details', payload.details);
+
     const mailRes = await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        _subject: `New Project Inquiry from ${payload.name} — ${payload.projectType}`,
-        _template: 'table',
-        _captcha: 'false',
-        Name: payload.name,
-        Email: payload.email,
-        Company: payload.company || '—',
-        'Project Type': payload.projectType,
-        'Project Details': payload.details,
-      }),
+      body: formData,
     });
     emailSent = mailRes.ok;
   } catch {
