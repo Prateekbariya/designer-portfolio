@@ -26,6 +26,7 @@ import { Preloader } from './components/ui/Preloader';
 import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
 import { ScrollStage3D } from './components/ui/ScrollStage3D';
 import { MobileGlassDock } from './components/ui/MobileGlassDock';
+import { CookieBanner } from './components/ui/CookieBanner';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { initAnalytics } from './services/analyticsService';
 
@@ -159,6 +160,7 @@ export const App: React.FC = () => {
           <Footer />
 
           <MobileGlassDock onOpenCommandPalette={() => setPaletteOpen(true)} />
+          <CookieBanner />
 
           <ProjectModal
             project={selectedProject}
