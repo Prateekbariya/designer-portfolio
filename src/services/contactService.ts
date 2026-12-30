@@ -2,7 +2,7 @@ const SUPABASE_URL = 'https://uiwnrkqmezgevqshkmej.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpd25ya3FtZXpnZXZxc2hrbWVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NzEwMTQsImV4cCI6MjExNDA0NzAxNH0.TzSpzpX1FfrvgIAK0AU911rVQpUZ8-KSqsqZOF5QN2c';
 
-const NOTIFY_EMAIL = 'creativemstdesigner@gmail.com';
+const WEB3FORMS_ACCESS_KEY = '78fd20b6-315a-4b19-b2cc-6ef2b0c55b8a';
 
 const supabaseHeaders: Record<string, string> = {
   apikey: SUPABASE_ANON_KEY,
@@ -57,30 +57,27 @@ export async function submitInquiry(payload: InquiryPayload): Promise<InquiryRes
     savedToDb = false;
   }
 
-  // 2. Send instant email notification via FormSubmit AJAX (FormData for maximum reliability)
+  // 2. Send instant email notification via Web3Forms
   try {
-    const formData = new FormData();
-    formData.append(
-      '_subject',
-      `New Project Inquiry from ${payload.name} — ${payload.projectType}`
-    );
-    formData.append('_template', 'table');
-    formData.append('_captcha', 'false');
-    formData.append('_replyto', payload.email);
-    formData.append('Name', payload.name);
-    formData.append('Email', payload.email);
-    formData.append('Company', payload.company || '—');
-    formData.append('Project Type', payload.projectType);
-    formData.append('Project Details', payload.details);
-
-    const mailRes = await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+    const mailRes = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
+        'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: formData,
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `New Project Inquiry from ${payload.name} — ${payload.projectType}`,
+        from_name: 'Master Creative Designer Website',
+        name: payload.name,
+        email: payload.email,
+        company: payload.company || '—',
+        project_type: payload.projectType,
+        message: payload.details,
+      }),
     });
-    emailSent = mailRes.ok;
+    const mailData = (await mailRes.json().catch(() => null)) as { success?: boolean } | null;
+    emailSent = Boolean(mailRes.ok && mailData?.success);
   } catch {
     emailSent = false;
   }
