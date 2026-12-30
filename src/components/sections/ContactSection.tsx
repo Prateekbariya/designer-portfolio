@@ -23,7 +23,11 @@ const projectTypes = [
   'Other Creative Project',
 ];
 
-export const ContactSection: React.FC = () => {
+interface ContactSectionProps {
+  onOpenPrivacy: (tab: 'notice' | 'preferences') => void;
+}
+
+export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy }) => {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -31,6 +35,7 @@ export const ContactSection: React.FC = () => {
     projectType: projectTypes[0],
     details: '',
   });
+  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
@@ -51,6 +56,9 @@ export const ContactSection: React.FC = () => {
     }
     if (!form.details.trim() || form.details.trim().length < 10) {
       next.details = 'Please share a brief overview of your project (at least 10 characters).';
+    }
+    if (!consent) {
+      next.consent = 'Please confirm your consent so we can process your inquiry.';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -74,6 +82,7 @@ export const ContactSection: React.FC = () => {
           projectType: projectTypes[0],
           details: '',
         });
+        setConsent(false);
       } else {
         setStatus('error');
         setFeedback(res.message);
@@ -301,6 +310,39 @@ export const ContactSection: React.FC = () => {
                   }`}
               />
               {errors.details && <p className="text-xs text-red-600 mt-1">{errors.details}</p>}
+            </div>
+
+            <div>
+              <label className="flex items-start gap-2.5 text-xs text-[#334155] leading-relaxed cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => {
+                    setConsent(e.target.checked);
+                    if (errors.consent) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.consent;
+                        return next;
+                      });
+                    }
+                  }}
+                  className="mt-0.5 w-4 h-4 rounded border-[#CBD5E1] text-[#2563EB] accent-[#2563EB] shrink-0 cursor-pointer"
+                />
+                <span>
+                  I consent to Master Creative Designer collecting and processing my details solely
+                  to respond to this inquiry, as described in the{' '}
+                  <button
+                    type="button"
+                    onClick={() => onOpenPrivacy('notice')}
+                    className="text-[#2563EB] hover:underline font-medium cursor-pointer"
+                  >
+                    Privacy Notice
+                  </button>{' '}
+                  (DPDP Act, 2023). I may request correction or erasure anytime. *
+                </span>
+              </label>
+              {errors.consent && <p className="text-xs text-red-600 mt-1.5">{errors.consent}</p>}
             </div>
 
             {status === 'success' && (

@@ -27,8 +27,10 @@ import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
 import { ScrollStage3D } from './components/ui/ScrollStage3D';
 import { MobileGlassDock } from './components/ui/MobileGlassDock';
 import { CookieBanner } from './components/ui/CookieBanner';
+import { PrivacyModal } from './components/ui/PrivacyModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { initAnalytics } from './services/analyticsService';
+import { CONSENT_EVENT_NAME, hasAnalyticsConsent } from './services/consentService';
 
 const marqueeCapabilities = [
   'Pharmaceutical Packaging',
@@ -60,13 +62,40 @@ export const App: React.FC = () => {
   const [creativeList, setCreativeList] = useState<SocialCreativeItem[]>([]);
 
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [privacyModal, setPrivacyModal] = useState<{
+    open: boolean;
+    tab: 'notice' | 'preferences';
+  }>({ open: false, tab: 'notice' });
+
+  const openPrivacy = (tab: 'notice' | 'preferences' = 'notice') => {
+    setPrivacyModal({ open: true, tab });
+  };
 
   const isAdminRoute =
     typeof window !== 'undefined' && window.location.pathname.startsWith('/admin');
 
   useEffect(() => {
     if (isAdminRoute) return;
-    return initAnalytics();
+    let cleanup: (() => void) | null = null;
+
+    const syncAnalytics = () => {
+      if (hasAnalyticsConsent()) {
+        if (!cleanup) {
+          cleanup = initAnalytics();
+        }
+      } else if (cleanup) {
+        cleanup();
+        cleanup = null;
+      }
+    };
+
+    syncAnalytics();
+    window.addEventListener(CONSENT_EVENT_NAME, syncAnalytics);
+
+    return () => {
+      window.removeEventListener(CONSENT_EVENT_NAME, syncAnalytics);
+      if (cleanup) cleanup();
+    };
   }, [isAdminRoute]);
 
   useEffect(() => {
@@ -155,12 +184,17 @@ export const App: React.FC = () => {
             <ScrollStage3D>
               <TestimonialsSection />
             </ScrollStage3D>
-            <ContactSection />
+            <ContactSection onOpenPrivacy={openPrivacy} />
           </main>
-          <Footer />
+          <Footer onOpenPrivacy={openPrivacy} />
 
           <MobileGlassDock onOpenCommandPalette={() => setPaletteOpen(true)} />
-          <CookieBanner />
+          <CookieBanner onOpenPrivacy={openPrivacy} />
+          <PrivacyModal
+            open={privacyModal.open}
+            initialTab={privacyModal.tab}
+            onClose={() => setPrivacyModal((prev) => ({ ...prev, open: false }))}
+          />
 
           <ProjectModal
             project={selectedProject}

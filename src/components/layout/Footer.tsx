@@ -4,7 +4,11 @@ import { ArrowUp, Mail, Globe } from 'lucide-react';
 import { navItems, siteConfig } from '../../data/siteConfig';
 import { BrandLogo } from '../ui/BrandLogo';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenPrivacy: (tab: 'notice' | 'preferences') => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
   const { socialLinks, emailPlaceholder } = siteConfig.contact;
 
   return (
@@ -123,6 +127,20 @@ export const Footer: React.FC = () => {
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => onOpenPrivacy('notice')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Privacy Notice
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenPrivacy('preferences')}
+            className="hover:text-white transition-colors cursor-pointer"
+          >
+            Cookie Settings
+          </button>
         </div>
         <p className="font-mono-meta">
           © {new Date().getFullYear()} {siteConfig.designerName}. All rights reserved.

@@ -1,3 +1,5 @@
+import { hasAnalyticsConsent } from './consentService';
+
 const SUPABASE_URL = 'https://uiwnrkqmezgevqshkmej.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpd25ya3FtZXpnZXZxc2hrbWVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NzEwMTQsImV4cCI6MjExNDA0NzAxNH0.TzSpzpX1FfrvgIAK0AU911rVQpUZ8-KSqsqZOF5QN2c';
@@ -96,7 +98,7 @@ async function patchSession() {
 }
 
 export async function trackEvent(eventType: string, label: string) {
-  if (!activeSessionId) return;
+  if (!activeSessionId || !hasAnalyticsConsent()) return;
   try {
     await fetch(`${SUPABASE_URL}/rest/v1/visitor_events`, {
       method: 'POST',
@@ -115,6 +117,8 @@ export async function trackEvent(eventType: string, label: string) {
 
 export function initAnalytics(): () => void {
   if (typeof window === 'undefined') return () => {};
+  // DPDP Act 2023 Section 6: Never collect personal data without affirmative opt-in consent
+  if (!hasAnalyticsConsent()) return () => {};
   // Do not track visits to the /admin page itself
   if (window.location.pathname.startsWith('/admin')) return () => {};
   // Do not track the site owner's own visits after logging into /admin
@@ -241,9 +245,14 @@ export function initAnalytics(): () => void {
 
   return () => {
     observer.disconnect();
-    if (heartbeatTimer !== null) window.clearInterval(heartbeatTimer);
+    if (heartbeatTimer !== null) {
+      window.clearInterval(heartbeatTimer);
+      heartbeatTimer = null;
+    }
     document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('beforeunload', onBeforeUnload);
+    activeSessionId = null;
+    viewedSections.clear();
   };
 }
 
