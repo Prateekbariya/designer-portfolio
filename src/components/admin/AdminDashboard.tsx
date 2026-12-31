@@ -2,12 +2,16 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Activity,
   Check,
+  CheckCircle2,
   Clock,
+  Clock3,
   Eye,
+  Inbox,
   Lock,
   Mail,
   Monitor,
   RefreshCw,
+  Reply,
   Smartphone,
   Tablet,
   Trash2,
@@ -21,8 +25,9 @@ import {
 import {
   deleteInquiry,
   fetchInquiries,
-  markInquiryRead,
+  markInquiryStatus,
   type InquiryRecord,
+  type InquiryStatus,
 } from '../../services/contactService';
 import { BrandLogo } from '../ui/BrandLogo';
 
@@ -62,6 +67,7 @@ export const AdminDashboard: React.FC = () => {
   const [sessions, setSessions] = useState<VisitorSession[]>([]);
   const [events, setEvents] = useState<VisitorEvent[]>([]);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [inquiryFilter, setInquiryFilter] = useState<'all' | 'remaining' | 'replied'>('all');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -83,13 +89,40 @@ export const AdminDashboard: React.FC = () => {
     }
   }, []);
 
-  const handleToggleInquiryStatus = async (item: InquiryRecord) => {
-    const nextStatus = item.status === 'new' ? 'read' : 'new';
-    await markInquiryRead(item.id, nextStatus);
+  const handleSetInquiryStatus = async (item: InquiryRecord, nextStatus: InquiryStatus) => {
+    await markInquiryStatus(item.id, nextStatus);
     setInquiries((prev) =>
       prev.map((row) => (row.id === item.id ? { ...row, status: nextStatus } : row))
     );
   };
+
+  const handleToggleInquiryStatus = async (item: InquiryRecord) => {
+    const nextStatus: InquiryStatus = item.status === 'new' ? 'read' : 'new';
+    await handleSetInquiryStatus(item, nextStatus);
+  };
+
+  const handleToggleReplied = async (item: InquiryRecord) => {
+    const nextStatus: InquiryStatus = item.status === 'replied' ? 'read' : 'replied';
+    await handleSetInquiryStatus(item, nextStatus);
+  };
+
+  const inquiryStats = useMemo(() => {
+    const total = inquiries.length;
+    const replied = inquiries.filter((i) => i.status === 'replied').length;
+    const remaining = total - replied;
+    const unread = inquiries.filter((i) => i.status === 'new').length;
+    return { total, replied, remaining, unread };
+  }, [inquiries]);
+
+  const filteredInquiries = useMemo(() => {
+    if (inquiryFilter === 'replied') {
+      return inquiries.filter((i) => i.status === 'replied');
+    }
+    if (inquiryFilter === 'remaining') {
+      return inquiries.filter((i) => i.status !== 'replied');
+    }
+    return inquiries;
+  }, [inquiries, inquiryFilter]);
 
   const handleDeleteInquiry = async (id: string) => {
     await deleteInquiry(id);
@@ -390,95 +423,198 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Project Inquiries Inbox */}
-        <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <Mail className="w-4 h-4 text-[#38BDF8]" />
-              <h2 className="font-display text-lg font-semibold text-white">
-                Project Inquiries Inbox
+        {/* Project Inquiries Section */}
+        <section id="admin-inquiries" className="space-y-4 pt-2">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
+                Lead Management
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                Project Inquiries Overview
               </h2>
-              {inquiries.filter((i) => i.status === 'new').length > 0 && (
-                <span className="font-mono-meta text-[10px] px-2 py-0.5 rounded-full bg-[#2563EB] text-white">
-                  {inquiries.filter((i) => i.status === 'new').length} New
-                </span>
-              )}
             </div>
-            <span className="font-mono-meta text-xs text-[#94A3B8]">
-              {inquiries.length} total inquiries
-            </span>
-          </div>
-
-          {inquiries.length === 0 ? (
-            <p className="text-sm text-[#94A3B8] py-4">
-              No inquiries received yet. Submissions from your Contact form will appear here automatically.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {inquiries.map((item) => (
-                <div
-                  key={item.id}
-                  className={`p-4 rounded-xl border transition-colors ${
-                    item.status === 'new'
-                      ? 'border-[#38BDF8]/50 bg-[#38BDF8]/5'
-                      : 'border-white/10 bg-white/[0.02]'
+            <div className="flex items-center gap-1.5">
+              {(['all', 'remaining', 'replied'] as const).map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setInquiryFilter(filter)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${
+                    inquiryFilter === filter
+                      ? 'bg-[#2563EB] text-white'
+                      : 'bg-white/5 border border-white/10 text-[#94A3B8] hover:text-white'
                   }`}
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-sm text-white">{item.name}</span>
-                        {item.company && (
-                          <span className="text-xs text-[#94A3B8]">· {item.company}</span>
-                        )}
-                        {item.status === 'new' && (
-                          <span className="font-mono-meta text-[10px] uppercase px-2 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#38BDF8]">
-                            New
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#94A3B8]">
-                        <a
-                          href={`mailto:${item.email}`}
-                          className="text-[#38BDF8] hover:underline"
-                        >
-                          {item.email}
-                        </a>
-                        <span>·</span>
-                        <span className="text-[#CBD5E1]">{item.project_type || 'General'}</span>
-                        <span>·</span>
-                        <span className="font-mono-meta">{formatDateTime(item.created_at)}</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleInquiryStatus(item)}
-                        title={item.status === 'new' ? 'Mark as Read' : 'Mark as New'}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:border-[#38BDF8] text-[11px] text-[#E2E8F0] transition-colors cursor-pointer"
-                      >
-                        <Check className="w-3.5 h-3.5" />
-                        {item.status === 'new' ? 'Mark Read' : 'Read'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteInquiry(item.id)}
-                        aria-label="Delete inquiry"
-                        className="p-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-[#E2E8F0] mt-3 leading-relaxed whitespace-pre-line">
-                    {item.details}
-                  </p>
-                </div>
+                  {filter}
+                </button>
               ))}
             </div>
-          )}
-        </div>
+          </div>
+
+          {/* 3 Inquiry KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+              <div className="flex items-center justify-between text-[#38BDF8] mb-3">
+                <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                  Total Inquiries
+                </span>
+                <Inbox className="w-4 h-4" />
+              </div>
+              <p className="text-3xl font-bold text-white tabular-nums">{inquiryStats.total}</p>
+              <p className="text-[11px] text-[#94A3B8] mt-1">
+                {inquiryStats.unread} unread messages
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+              <div className="flex items-center justify-between text-emerald-400 mb-3">
+                <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                  Inquiries Replied Count
+                </span>
+                <CheckCircle2 className="w-4 h-4" />
+              </div>
+              <p className="text-3xl font-bold text-white tabular-nums">{inquiryStats.replied}</p>
+              <p className="text-[11px] text-[#94A3B8] mt-1">
+                {inquiryStats.total > 0
+                  ? `${Math.round((inquiryStats.replied / inquiryStats.total) * 100)}% response rate`
+                  : 'No replies marked yet'}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
+              <div className="flex items-center justify-between text-amber-400 mb-3">
+                <span className="font-mono-meta text-[11px] uppercase tracking-[0.14em] text-[#94A3B8]">
+                  Remaining Inquiries
+                </span>
+                <Clock3 className="w-4 h-4" />
+              </div>
+              <p className="text-3xl font-bold text-white tabular-nums">
+                {inquiryStats.remaining}
+              </p>
+              <p className="text-[11px] text-[#94A3B8] mt-1">
+                {inquiryStats.remaining === 0
+                  ? 'All caught up!'
+                  : `${inquiryStats.remaining} awaiting reply`}
+              </p>
+            </div>
+          </div>
+
+          {/* Project Inquiries Inbox */}
+          <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#38BDF8]" />
+                <h3 className="font-display text-lg font-semibold text-white">
+                  Project Inquiries Inbox
+                </h3>
+                {inquiryStats.unread > 0 && (
+                  <span className="font-mono-meta text-[10px] px-2 py-0.5 rounded-full bg-[#2563EB] text-white">
+                    {inquiryStats.unread} New
+                  </span>
+                )}
+              </div>
+              <span className="font-mono-meta text-xs text-[#94A3B8]">
+                {filteredInquiries.length} of {inquiryStats.total} shown
+              </span>
+            </div>
+
+            {filteredInquiries.length === 0 ? (
+              <p className="text-sm text-[#94A3B8] py-4">
+                {inquiries.length === 0
+                  ? 'No inquiries received yet. Submissions from your Contact form will appear here automatically.'
+                  : `No ${inquiryFilter} inquiries found.`}
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {filteredInquiries.map((item) => (
+                  <div
+                    key={item.id}
+                    className={`p-4 rounded-xl border transition-colors ${
+                      item.status === 'replied'
+                        ? 'border-emerald-500/30 bg-emerald-500/[0.04]'
+                        : item.status === 'new'
+                          ? 'border-[#38BDF8]/50 bg-[#38BDF8]/5'
+                          : 'border-white/10 bg-white/[0.02]'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-semibold text-sm text-white">{item.name}</span>
+                          {item.company && (
+                            <span className="text-xs text-[#94A3B8]">· {item.company}</span>
+                          )}
+                          {item.status === 'new' && (
+                            <span className="font-mono-meta text-[10px] uppercase px-2 py-0.5 rounded-full bg-[#38BDF8]/20 text-[#38BDF8]">
+                              New
+                            </span>
+                          )}
+                          {item.status === 'replied' && (
+                            <span className="font-mono-meta text-[10px] uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                              Replied
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#94A3B8]">
+                          <a
+                            href={`mailto:${item.email}?subject=${encodeURIComponent(
+                              `Re: ${item.project_type || 'Your Project Inquiry'}`
+                            )}`}
+                            className="text-[#38BDF8] hover:underline"
+                          >
+                            {item.email}
+                          </a>
+                          <span>·</span>
+                          <span className="text-[#CBD5E1]">{item.project_type || 'General'}</span>
+                          <span>·</span>
+                          <span className="font-mono-meta">{formatDateTime(item.created_at)}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleReplied(item)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-[11px] transition-colors cursor-pointer ${
+                            item.status === 'replied'
+                              ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
+                              : 'border-white/15 bg-white/5 text-[#E2E8F0] hover:border-emerald-400 hover:text-emerald-200'
+                          }`}
+                        >
+                          <Reply className="w-3.5 h-3.5" />
+                          {item.status === 'replied' ? 'Replied' : 'Mark Replied'}
+                        </button>
+                        {item.status !== 'replied' && (
+                          <button
+                            type="button"
+                            onClick={() => handleToggleInquiryStatus(item)}
+                            title={item.status === 'new' ? 'Mark as Read' : 'Mark as New'}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 bg-white/5 hover:border-[#38BDF8] text-[11px] text-[#E2E8F0] transition-colors cursor-pointer"
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            {item.status === 'new' ? 'Mark Read' : 'Read'}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteInquiry(item.id)}
+                          aria-label="Delete inquiry"
+                          className="p-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                    <p className="text-sm text-[#E2E8F0] mt-3 leading-relaxed whitespace-pre-line">
+                      {item.details}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* Recent Visitor Footprints Table */}
         <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">

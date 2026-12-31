@@ -114,10 +114,16 @@ export async function deleteInquiry(id: string): Promise<void> {
   });
 }
 
-export async function markInquiryRead(id: string, status: 'new' | 'read'): Promise<void> {
+export type InquiryStatus = 'new' | 'read' | 'replied';
+
+export async function markInquiryStatus(id: string, status: InquiryStatus): Promise<void> {
   await fetch(`${SUPABASE_URL}/rest/v1/inquiries?id=eq.${encodeURIComponent(id)}`, {
     method: 'PATCH',
     headers: { ...supabaseHeaders, Prefer: 'return=minimal' },
     body: JSON.stringify({ status }),
   });
+}
+
+export async function markInquiryRead(id: string, status: InquiryStatus): Promise<void> {
+  await markInquiryStatus(id, status);
 }
