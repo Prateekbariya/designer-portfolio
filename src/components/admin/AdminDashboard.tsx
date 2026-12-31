@@ -31,10 +31,13 @@ import {
   type InquiryRecord,
   type InquiryStatus,
 } from '../../services/contactService';
+import {
+  getStoredAuthSession,
+  sendPasswordReset,
+  signInWithPassword,
+  signOut,
+} from '../../services/authService';
 import { BrandLogo } from '../ui/BrandLogo';
-
-const ADMIN_USERNAME = 'Prateek';
-const ADMIN_PASSWORD = 'Harvika@3892';
 
 function formatDuration(seconds: number): string {
   if (seconds < 60) return `${seconds}s`;
@@ -68,16 +71,20 @@ function formatDateTime(iso: string): string {
 
 export const AdminDashboard: React.FC = () => {
   const [unlocked, setUnlocked] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return window.sessionStorage.getItem('mcd_admin_unlocked') === 'true';
+    return getStoredAuthSession() !== null;
+  });
+  const [adminEmail, setAdminEmail] = useState<string>(() => {
+    return getStoredAuthSession()?.user.email || '';
   });
   const [activeTab, setActiveTab] = useState<'analytics' | 'inquiries'>(() => {
     if (typeof window === 'undefined') return 'analytics';
     return window.location.pathname.startsWith('/admin/inquiries') ? 'inquiries' : 'analytics';
   });
-  const [username, setUsername] = useState('');
-  const [pin, setPin] = useState('');
+  const [emailInput, setEmailInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const [pinError, setPinError] = useState('');
+  const [resetNotice, setResetNotice] = useState('');
 
   const [sessions, setSessions] = useState<VisitorSession[]>([]);
   const [events, setEvents] = useState<VisitorEvent[]>([]);
@@ -179,24 +186,46 @@ export const AdminDashboard: React.FC = () => {
     }
   }, [unlocked, loadData]);
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (username.trim() === ADMIN_USERNAME && pin === ADMIN_PASSWORD) {
+    setPinError('');
+    setResetNotice('');
+    if (!emailInput.trim() || !passwordInput) {
+      setPinError('Please enter your email address and password.');
+      return;
+    }
+    setAuthLoading(true);
+    const res = await signInWithPassword(emailInput, passwordInput);
+    setAuthLoading(false);
+    if (res.ok && res.session) {
       setUnlocked(true);
-      setPinError('');
-      window.sessionStorage.setItem('mcd_admin_unlocked', 'true');
+      setAdminEmail(res.session.user.email || emailInput.trim());
+      setPasswordInput('');
       // Permanently exclude this owner browser/device from visitor footfall count
       window.localStorage.setItem('mcd_ignore_analytics', 'true');
     } else {
-      setPinError('Incorrect username or password. Please try again.');
+      setPinError(res.error || 'Incorrect email or password. Please try again.');
     }
   };
 
-  const handleLogout = () => {
+  const handleForgotPassword = async () => {
+    setPinError('');
+    const res = await sendPasswordReset(emailInput);
+    if (res.ok) {
+      setResetNotice(res.message);
+    } else {
+      setPinError(res.message);
+    }
+  };
+
+  const handleLogout = async () => {
+    await signOut();
     setUnlocked(false);
-    setUsername('');
-    setPin('');
-    window.sessionStorage.removeItem('mcd_admin_unlocked');
+    setAdminEmail('');
+    setPasswordInput('');
+    setSessions([]);
+    setEvents([]);
+    setInquiries([]);
   };
 
   const stats = useMemo(() => {
@@ -241,7 +270,7 @@ export const AdminDashboard: React.FC = () => {
       topDevices,
       topBrowsers,
     };
-  }, [sessions]);
+  }, [sessions, events]);
 
   if (!unlocked) {
     return (
@@ -258,44 +287,52 @@ export const AdminDashboard: React.FC = () => {
             <div>
               <h1 className="font-display text-2xl font-semibold text-white">Admin Login</h1>
               <p className="text-xs text-[#94A3B8] mt-1">
-                Sign in to view live visitor footprints &amp; analytics.
+                Secured by Supabase Auth · Sign in with your admin email.
               </p>
             </div>
           </div>
 
           <div className="space-y-3">
             <input
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              placeholder="Username"
-              autoComplete="username"
+              type="email"
+              value={emailInput}
+              onChange={(e) => setEmailInput(e.target.value)}
+              placeholder="Admin Email"
+              autoComplete="email"
               className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
             />
             <input
               type="password"
-              value={pin}
-              onChange={(e) => setPin(e.target.value)}
+              value={passwordInput}
+              onChange={(e) => setPasswordInput(e.target.value)}
               placeholder="Password"
               autoComplete="current-password"
               className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
             />
-            {pinError && <p className="text-xs text-rose-400">{pinError}</p>}
+            {pinError && <p className="text-xs text-rose-400 leading-relaxed">{pinError}</p>}
+            {resetNotice && <p className="text-xs text-emerald-300 leading-relaxed">{resetNotice}</p>}
           </div>
 
           <button
             type="submit"
-            className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer"
+            disabled={authLoading}
+            className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
           >
-            Login to Dashboard
+            {authLoading ? 'Signing in...' : 'Login to Dashboard'}
           </button>
 
-          <a
-            href="/"
-            className="block text-center text-xs text-[#94A3B8] hover:text-[#38BDF8] transition-colors"
-          >
-            ← Back to Portfolio
-          </a>
+          <div className="flex items-center justify-between text-xs text-[#94A3B8]">
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              className="hover:text-[#38BDF8] transition-colors cursor-pointer"
+            >
+              Forgot password?
+            </button>
+            <a href="/" className="hover:text-[#38BDF8] transition-colors">
+              ← Back to Portfolio
+            </a>
+          </div>
         </form>
       </div>
     );
@@ -320,7 +357,12 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              {adminEmail && (
+                <span className="hidden sm:inline-block font-mono-meta text-[11px] text-[#94A3B8] px-3 py-1.5 rounded-full bg-white/5 border border-white/10">
+                  {adminEmail}
+                </span>
+              )}
               <button
                 type="button"
                 onClick={loadData}

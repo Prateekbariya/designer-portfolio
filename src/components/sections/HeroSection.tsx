@@ -133,7 +133,7 @@ export const HeroSection: React.FC = () => {
             Brands — specialized in Pharma, Nutraceuticals, Homecare, FMCG, and Personal Care.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <MagneticButton>
               <a
                 href="#portfolio"
@@ -145,16 +145,33 @@ export const HeroSection: React.FC = () => {
             </MagneticButton>
             <MagneticButton>
               <a
+                href="#contact"
+                className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white text-[#07090E] hover:bg-[#38BDF8] hover:text-[#07090E] text-sm sm:text-base font-semibold transition-colors"
+              >
+                Get Free Quote
+              </a>
+            </MagneticButton>
+            <MagneticButton>
+              <a
                 href="/Pratik-Resume-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('cv_download', 'Hero CTA')}
-                className="inline-flex items-center gap-2 px-7 py-3 rounded-full border border-white/75 text-white hover:bg-white hover:text-[#07090E] text-sm sm:text-base font-medium transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/60 text-white hover:bg-white/10 text-sm sm:text-base font-medium transition-colors"
               >
                 <Download className="w-4 h-4" />
                 Download CV
               </a>
             </MagneticButton>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-white/75 pt-1">
+            <span className="inline-flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
+              Available for New Projects
+            </span>
+            <span>Print-Ready CMYK &amp; Dielines</span>
+            <span>24h Response · Vadodara &amp; Worldwide</span>
           </div>
         </div>
 

@@ -1,3 +1,5 @@
+import { getAuthHeaders } from './authService';
+
 const SUPABASE_URL = 'https://uiwnrkqmezgevqshkmej.supabase.co';
 const SUPABASE_ANON_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVpd25ya3FtZXpnZXZxc2hrbWVqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NzEwMTQsImV4cCI6MjExNDA0NzAxNH0.TzSpzpX1FfrvgIAK0AU911rVQpUZ8-KSqsqZOF5QN2c';
@@ -102,8 +104,9 @@ export async function submitInquiry(payload: InquiryPayload): Promise<InquiryRes
 }
 
 export async function fetchInquiries(): Promise<InquiryRecord[]> {
+  const authHeaders = await getAuthHeaders();
   const res = await fetch(`${SUPABASE_URL}/rest/v1/inquiries?select=*&order=created_at.desc&limit=100`, {
-    headers: supabaseHeaders,
+    headers: authHeaders,
   });
   if (!res.ok) {
     throw new Error('Could not load project inquiries.');
@@ -112,18 +115,20 @@ export async function fetchInquiries(): Promise<InquiryRecord[]> {
 }
 
 export async function deleteInquiry(id: string): Promise<void> {
+  const authHeaders = await getAuthHeaders();
   await fetch(`${SUPABASE_URL}/rest/v1/inquiries?id=eq.${encodeURIComponent(id)}`, {
     method: 'DELETE',
-    headers: supabaseHeaders,
+    headers: authHeaders,
   });
 }
 
 export type InquiryStatus = 'new' | 'read' | 'replied';
 
 export async function markInquiryStatus(id: string, status: InquiryStatus): Promise<void> {
+  const authHeaders = await getAuthHeaders();
   await fetch(`${SUPABASE_URL}/rest/v1/inquiries?id=eq.${encodeURIComponent(id)}`, {
     method: 'PATCH',
-    headers: { ...supabaseHeaders, Prefer: 'return=minimal' },
+    headers: { ...authHeaders, Prefer: 'return=minimal' },
     body: JSON.stringify({ status }),
   });
 }

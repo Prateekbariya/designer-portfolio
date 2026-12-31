@@ -27,6 +27,7 @@ import { SmoothScrollProvider } from './components/ui/SmoothScrollProvider';
 import { ScrollStage3D } from './components/ui/ScrollStage3D';
 import { MobileGlassDock } from './components/ui/MobileGlassDock';
 import { CookieBanner } from './components/ui/CookieBanner';
+import { FloatingQuickActions } from './components/ui/FloatingQuickActions';
 import { PrivacyModal } from './components/ui/PrivacyModal';
 import {
   SocialGateModal,
@@ -206,6 +207,7 @@ export const App: React.FC = () => {
 
           <MobileGlassDock onOpenCommandPalette={() => setPaletteOpen(true)} />
           <CookieBanner onOpenPrivacy={openPrivacy} />
+          <FloatingQuickActions />
           <PrivacyModal
             open={privacyModal.open}
             initialTab={privacyModal.tab}

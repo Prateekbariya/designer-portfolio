@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Quote, Star } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Quote, Star } from 'lucide-react';
 import { GOOGLE_REVIEW_URL, testimonials } from '../../data/testimonials';
+import { siteConfig } from '../../data/siteConfig';
 import { SectionHeader } from '../ui/SectionHeader';
 
 const GoogleMark: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
@@ -120,6 +121,48 @@ export const TestimonialsSection: React.FC = () => {
             </div>
           </motion.a>
         </div>
+
+        {/* High-Conversion CTA Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-10 p-6 sm:p-8 rounded-3xl border border-[#38BDF8]/30 bg-gradient-to-r from-[#2563EB]/20 via-[#0C1220] to-[#38BDF8]/12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+        >
+          <div className="max-w-2xl space-y-1.5">
+            <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
+              Ready to Launch Your Product?
+            </p>
+            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-[-0.02em]">
+              Let&rsquo;s design packaging &amp; branding that sells.
+            </h3>
+            <p className="text-xs sm:text-sm text-[#CBD5E1]">
+              Share your product details for a free consultation &amp; quote — Pharma,
+              Nutraceutical, Cosmetic, FMCG, Branding &amp; Social Media.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={`https://wa.me/${siteConfig.contact.whatsappDigits}?text=${encodeURIComponent(
+                'Hi Pratik, I would like to get a quote for a packaging / branding project.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp Quote
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#07090E] hover:bg-[#38BDF8] text-sm font-semibold transition-colors"
+            >
+              Send Project Brief
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

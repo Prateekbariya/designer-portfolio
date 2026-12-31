@@ -1,4 +1,5 @@
 import { hasAnalyticsConsent } from './consentService';
+import { getAuthHeaders } from './authService';
 
 const SUPABASE_URL = 'https://uiwnrkqmezgevqshkmej.supabase.co';
 const SUPABASE_ANON_KEY =
@@ -260,15 +261,19 @@ export async function fetchAnalyticsData(): Promise<{
   sessions: VisitorSession[];
   events: VisitorEvent[];
 }> {
+  const authHeaders = await getAuthHeaders();
   const [sessionsRes, eventsRes] = await Promise.all([
     fetch(`${SUPABASE_URL}/rest/v1/visitor_sessions?select=*&order=started_at.desc&limit=200`, {
-      headers,
+      headers: authHeaders,
     }),
     fetch(`${SUPABASE_URL}/rest/v1/visitor_events?select=*&order=created_at.desc&limit=300`, {
-      headers,
+      headers: authHeaders,
     }),
   ]);
 
+  if (sessionsRes.status === 401 || sessionsRes.status === 403) {
+    throw new Error('Unauthorized. Please sign in again as Admin.');
+  }
   if (!sessionsRes.ok) {
     throw new Error('Could not load visitor sessions.');
   }
