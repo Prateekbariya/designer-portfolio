@@ -16,7 +16,7 @@ interface MockupPlateProps {
 }
 
 const disciplineBg: Record<Discipline, string> = {
-  pharmaceutical: 'bg-[#EEF2F7]',
+  pharmaceutical: 'bg-white',
   nutraceutical: 'bg-white',
   cosmetics: 'bg-white',
   'social-media': 'bg-[#F0F1F4]',
