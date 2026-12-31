@@ -12,6 +12,7 @@ import {
   Monitor,
   RefreshCw,
   Reply,
+  Search,
   Smartphone,
   Tablet,
   Trash2,
@@ -60,6 +61,10 @@ export const AdminDashboard: React.FC = () => {
     if (typeof window === 'undefined') return false;
     return window.sessionStorage.getItem('mcd_admin_unlocked') === 'true';
   });
+  const [activeTab, setActiveTab] = useState<'analytics' | 'inquiries'>(() => {
+    if (typeof window === 'undefined') return 'analytics';
+    return window.location.pathname.startsWith('/admin/inquiries') ? 'inquiries' : 'analytics';
+  });
   const [username, setUsername] = useState('');
   const [pin, setPin] = useState('');
   const [pinError, setPinError] = useState('');
@@ -68,8 +73,30 @@ export const AdminDashboard: React.FC = () => {
   const [events, setEvents] = useState<VisitorEvent[]>([]);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
   const [inquiryFilter, setInquiryFilter] = useState<'all' | 'remaining' | 'replied'>('all');
+  const [inquirySearch, setInquirySearch] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const switchTab = useCallback((tab: 'analytics' | 'inquiries') => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined') {
+      const nextPath = tab === 'inquiries' ? '/admin/inquiries' : '/admin';
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({}, '', nextPath);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      setActiveTab(
+        window.location.pathname.startsWith('/admin/inquiries') ? 'inquiries' : 'analytics'
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -115,14 +142,20 @@ export const AdminDashboard: React.FC = () => {
   }, [inquiries]);
 
   const filteredInquiries = useMemo(() => {
-    if (inquiryFilter === 'replied') {
-      return inquiries.filter((i) => i.status === 'replied');
-    }
-    if (inquiryFilter === 'remaining') {
-      return inquiries.filter((i) => i.status !== 'replied');
-    }
-    return inquiries;
-  }, [inquiries, inquiryFilter]);
+    const q = inquirySearch.trim().toLowerCase();
+    return inquiries.filter((i) => {
+      if (inquiryFilter === 'replied' && i.status !== 'replied') return false;
+      if (inquiryFilter === 'remaining' && i.status === 'replied') return false;
+      if (!q) return true;
+      return (
+        i.name.toLowerCase().includes(q) ||
+        i.email.toLowerCase().includes(q) ||
+        (i.company || '').toLowerCase().includes(q) ||
+        (i.project_type || '').toLowerCase().includes(q) ||
+        i.details.toLowerCase().includes(q)
+      );
+    });
+  }, [inquiries, inquiryFilter, inquirySearch]);
 
   const handleDeleteInquiry = async (id: string) => {
     await deleteInquiry(id);
@@ -261,36 +294,82 @@ export const AdminDashboard: React.FC = () => {
     <div className="min-h-screen bg-[#07090E] text-[#F8FAFC] p-5 sm:p-8 lg:p-10">
       <div className="max-w-[1400px] mx-auto space-y-8">
         {/* Top Bar */}
-        <header className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
-          <div className="flex items-center gap-4">
-            <div>
-              <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
-                Master Creative Designer
-              </p>
-              <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                Visitor Analytics &amp; Footprints
-              </h1>
+        <header className="space-y-5 pb-6 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div>
+                <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
+                  Master Creative Designer
+                </p>
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  {activeTab === 'analytics'
+                    ? 'Visitor Analytics & Footprints'
+                    : 'Project Inquiries Overview'}
+                </h1>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={loadData}
+                disabled={loading}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#38BDF8] text-xs font-medium text-white transition-colors cursor-pointer disabled:opacity-60"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+                Refresh
+              </button>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-xs font-medium text-rose-200 transition-colors cursor-pointer"
+              >
+                Logout
+              </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Dedicated Page Tabs */}
+          <nav
+            aria-label="Admin dashboard sections"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-2xl border border-white/10 bg-[#0C1220]"
+          >
             <button
               type="button"
-              onClick={loadData}
-              disabled={loading}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:border-[#38BDF8] text-xs font-medium text-white transition-colors cursor-pointer disabled:opacity-60"
+              onClick={() => switchTab('analytics')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                activeTab === 'analytics'
+                  ? 'bg-[#2563EB] text-white shadow-sm'
+                  : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+              }`}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              Refresh
+              <Activity className="w-3.5 h-3.5" />
+              Visitor Analytics &amp; Footprints
             </button>
             <button
               type="button"
-              onClick={handleLogout}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 text-xs font-medium text-rose-200 transition-colors cursor-pointer"
+              onClick={() => switchTab('inquiries')}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                activeTab === 'inquiries'
+                  ? 'bg-[#2563EB] text-white shadow-sm'
+                  : 'text-[#94A3B8] hover:text-white hover:bg-white/5'
+              }`}
             >
-              Logout
+              <Inbox className="w-3.5 h-3.5" />
+              Project Inquiries Overview
+              {inquiryStats.remaining > 0 && (
+                <span
+                  className={`font-mono-meta text-[10px] px-1.5 py-0.5 rounded-full ${
+                    activeTab === 'inquiries'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-amber-500/20 text-amber-300'
+                  }`}
+                >
+                  {inquiryStats.remaining}
+                </span>
+              )}
             </button>
-          </div>
+          </nav>
         </header>
 
         {error && (
@@ -299,6 +378,8 @@ export const AdminDashboard: React.FC = () => {
           </div>
         )}
 
+        {activeTab === 'analytics' ? (
+          <div className="space-y-8">
         {/* KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220]">
@@ -423,16 +504,97 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* Project Inquiries Section */}
-        <section id="admin-inquiries" className="space-y-4 pt-2">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p className="font-mono-meta text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
-                Lead Management
-              </p>
-              <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
-                Project Inquiries Overview
-              </h2>
+        {/* Recent Visitor Footprints Table */}
+        <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-lg font-semibold text-white">
+              Recent Visitor Footprints
+            </h2>
+            <span className="font-mono-meta text-xs text-[#94A3B8]">
+              {events.length} tracked events
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs min-w-[720px]">
+              <thead>
+                <tr className="border-b border-white/10 text-[#94A3B8] uppercase tracking-wider font-mono-meta">
+                  <th className="py-3 pr-4">Date &amp; Time</th>
+                  <th className="py-3 pr-4">IP Address</th>
+                  <th className="py-3 pr-4">Time Spent</th>
+                  <th className="py-3 pr-4">Device / OS</th>
+                  <th className="py-3 pr-4">Browser</th>
+                  <th className="py-3 pr-4">Screen</th>
+                  <th className="py-3 pr-4">Referrer</th>
+                  <th className="py-3">Sections Viewed</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/8 text-[#E2E8F0]">
+                {sessions.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} className="py-8 text-center text-[#94A3B8]">
+                      No visitor footprints recorded yet. Open your homepage in a tab and scroll!
+                    </td>
+                  </tr>
+                ) : (
+                  sessions.map((s) => (
+                    <tr key={s.id} className="hover:bg-white/5 transition-colors">
+                      <td className="py-3 pr-4 whitespace-nowrap">
+                        {formatDateTime(s.started_at)}
+                      </td>
+                      <td className="py-3 pr-4 font-mono-meta text-[#94A3B8] whitespace-nowrap">
+                        {s.ip_address || '—'}
+                      </td>
+                      <td className="py-3 pr-4 font-mono-meta text-[#38BDF8] whitespace-nowrap">
+                        {formatDuration(s.duration_seconds || 0)}
+                      </td>
+                      <td className="py-3 pr-4 whitespace-nowrap">
+                        {s.device || '—'} · {s.os || '—'}
+                      </td>
+                      <td className="py-3 pr-4 whitespace-nowrap">{s.browser || '—'}</td>
+                      <td className="py-3 pr-4 font-mono-meta whitespace-nowrap">
+                        {s.screen_size || '—'}
+                      </td>
+                      <td className="py-3 pr-4 max-w-[160px] truncate">
+                        {s.referrer || 'Direct'}
+                      </td>
+                      <td className="py-3">
+                        <div className="flex flex-wrap gap-1">
+                          {(s.sections_viewed || []).length === 0 ? (
+                            <span className="text-[#64748B]">—</span>
+                          ) : (
+                            s.sections_viewed.map((sec) => (
+                              <span
+                                key={sec}
+                                className="px-2 py-0.5 rounded-full bg-white/8 border border-white/12 text-[10px] uppercase text-[#CBD5E1]"
+                              >
+                                {sec}
+                              </span>
+                            ))
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+          </div>
+        ) : (
+        /* Project Inquiries Section */
+        <section id="admin-inquiries" className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px] max-w-md">
+              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={inquirySearch}
+                onChange={(e) => setInquirySearch(e.target.value)}
+                placeholder="Search by name, email, company, or project..."
+                className="w-full pl-10 pr-4 py-2 rounded-full border border-white/12 bg-[#0C1220] text-xs text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8]"
+              />
             </div>
             <div className="flex items-center gap-1.5">
               {(['all', 'remaining', 'replied'] as const).map((filter) => (
@@ -440,7 +602,7 @@ export const AdminDashboard: React.FC = () => {
                   key={filter}
                   type="button"
                   onClick={() => setInquiryFilter(filter)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-colors cursor-pointer ${
                     inquiryFilter === filter
                       ? 'bg-[#2563EB] text-white'
                       : 'bg-white/5 border border-white/10 text-[#94A3B8] hover:text-white'
@@ -615,84 +777,7 @@ export const AdminDashboard: React.FC = () => {
             )}
           </div>
         </section>
-
-        {/* Recent Visitor Footprints Table */}
-        <div className="p-6 rounded-2xl border border-white/10 bg-[#0C1220] space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-semibold text-white">
-              Recent Visitor Footprints
-            </h2>
-            <span className="font-mono-meta text-xs text-[#94A3B8]">
-              {events.length} tracked events
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs min-w-[720px]">
-              <thead>
-                <tr className="border-b border-white/10 text-[#94A3B8] uppercase tracking-wider font-mono-meta">
-                  <th className="py-3 pr-4">Date &amp; Time</th>
-                  <th className="py-3 pr-4">IP Address</th>
-                  <th className="py-3 pr-4">Time Spent</th>
-                  <th className="py-3 pr-4">Device / OS</th>
-                  <th className="py-3 pr-4">Browser</th>
-                  <th className="py-3 pr-4">Screen</th>
-                  <th className="py-3 pr-4">Referrer</th>
-                  <th className="py-3">Sections Viewed</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/8 text-[#E2E8F0]">
-                {sessions.length === 0 ? (
-                  <tr>
-                    <td colSpan={8} className="py-8 text-center text-[#94A3B8]">
-                      No visitor footprints recorded yet. Open your homepage in a tab and scroll!
-                    </td>
-                  </tr>
-                ) : (
-                  sessions.map((s) => (
-                    <tr key={s.id} className="hover:bg-white/5 transition-colors">
-                      <td className="py-3 pr-4 whitespace-nowrap">
-                        {formatDateTime(s.started_at)}
-                      </td>
-                      <td className="py-3 pr-4 font-mono-meta text-[#94A3B8] whitespace-nowrap">
-                        {s.ip_address || '—'}
-                      </td>
-                      <td className="py-3 pr-4 font-mono-meta text-[#38BDF8] whitespace-nowrap">
-                        {formatDuration(s.duration_seconds || 0)}
-                      </td>
-                      <td className="py-3 pr-4 whitespace-nowrap">
-                        {s.device || '—'} · {s.os || '—'}
-                      </td>
-                      <td className="py-3 pr-4 whitespace-nowrap">{s.browser || '—'}</td>
-                      <td className="py-3 pr-4 font-mono-meta whitespace-nowrap">
-                        {s.screen_size || '—'}
-                      </td>
-                      <td className="py-3 pr-4 max-w-[160px] truncate">
-                        {s.referrer || 'Direct'}
-                      </td>
-                      <td className="py-3">
-                        <div className="flex flex-wrap gap-1">
-                          {(s.sections_viewed || []).length === 0 ? (
-                            <span className="text-[#64748B]">—</span>
-                          ) : (
-                            s.sections_viewed.map((sec) => (
-                              <span
-                                key={sec}
-                                className="px-2 py-0.5 rounded-full bg-white/8 border border-white/12 text-[10px] uppercase text-[#CBD5E1]"
-                              >
-                                {sec}
-                              </span>
-                            ))
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+        )}
       </div>
     </div>
   );
