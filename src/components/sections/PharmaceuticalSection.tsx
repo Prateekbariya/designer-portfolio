@@ -66,6 +66,11 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
                   variant={project.mockupVariant}
                   discipline="pharmaceutical"
                   imageSrc={project.imageSrc}
+                  fit={
+                    project.id === 'ph-real-couflex' || project.id === 'ph-real-candalix'
+                      ? 'cover'
+                      : 'contain'
+                  }
                 />
               </div>
 
