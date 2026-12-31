@@ -98,4 +98,23 @@ export const cosmeticProjects: ProjectItem[] = [
       { label: 'Eye Patch — 24K Gold Anti-Dark Spots', imageSrc: '/portfolio/cosmetics/eye-patch-gold.jpg' },
     ],
   },
+  {
+    id: 'cs-real-naturael-rose',
+    code: 'CS-04',
+    discipline: 'cosmetics',
+    title: 'Naturael Rose Petals Face Wash',
+    brand: 'Naturael',
+    category: 'Skincare Packaging',
+    description:
+      'Deep crimson 100ml face wash tube packaging featuring embossed wave texture, vertical luxury wordmark, and botanical skincare claim hierarchy.',
+    year: '2027',
+    packagingType: '100ml Flip-Top Squeeze Tube',
+    designConcept:
+      'Rich matte-crimson base paired with organic fluid linework and crisp white typography for strong retail shelf presence.',
+    deliverables: ['Tube Artwork Design', 'Lifestyle Product Render'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '100 ml / 3.38 fl. oz.',
+    mockupVariant: 'tube',
+    imageSrc: '/portfolio/cosmetics/naturael-rose-face-wash.jpg',
+  },
 ];

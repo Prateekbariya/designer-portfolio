@@ -104,4 +104,23 @@ export const nutraceuticalProjects: ProjectItem[] = [
       { label: 'Beach Splash Creative', imageSrc: '/portfolio/nutra/folic-beach.jpg' },
     ],
   },
+  {
+    id: 'nt-real-immune-booster',
+    code: 'NT-04',
+    discipline: 'nutraceutical',
+    title: 'Immune Booster — 8 in 1 Support',
+    brand: 'Food Supplement',
+    category: 'Immunity Booster Packaging',
+    description:
+      'Clean herbal-green 60-capsule bottle label design highlighting 8-in-1 immune support ingredients (Vitamin C, D3, K2, Zinc, Echinacea, Andrographis, Elderberry & Ginger).',
+    year: '2027',
+    packagingType: '60 Capsules Clear Jar Label',
+    designConcept:
+      'Fresh vibrant green gradient paired with bold sans-serif hierarchy and uncluttered benefit callouts for instant clinical clarity.',
+    deliverables: ['Supplement Bottle Label', '3D Jar Mockup Render'],
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    dimensions: '60 Capsules Jar',
+    mockupVariant: 'vitamin-jar',
+    imageSrc: '/portfolio/nutra/immune-booster-60.jpg',
+  },
 ];
