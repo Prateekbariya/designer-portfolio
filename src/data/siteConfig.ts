@@ -36,7 +36,7 @@ export const siteConfig: SiteConfig = {
     whatsappDigits: '919979317877',
     locationPlaceholder: 'Vadodara, Gujarat',
     socialLinks: {
-      facebook: 'https://www.facebook.com/pratik.baria.71',
+      facebook: 'https://www.facebook.com/MasterCreativeDesigner',
       instagram: 'https://www.instagram.com/prateek_baria',
       behance: 'https://www.behance.net/pratikbaria',
       youtube: 'https://www.youtube.com/@mastercreativedesigner',

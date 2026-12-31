@@ -6,14 +6,16 @@ import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 import { BrandLogo } from '../ui/BrandLogo';
 import { trackEvent } from '../../services/analyticsService';
+import type { SocialTarget } from '../ui/SocialGateModal';
 
 const sectionIds = navItems.map((i) => i.id);
 
 interface NavbarProps {
   onOpenCommandPalette?: () => void;
+  onSocialClick?: (target: SocialTarget, e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette, onSocialClick }) => {
   const [scrolled, setScrolled] = useState(false);
   const [navVisible, setNavVisible] = useState(true);
   const [nearTop, setNearTop] = useState(false);
@@ -199,9 +201,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           {/* CTA + YouTube Quick Link + Command Palette + Mobile Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <a
-              href="https://www.youtube.com/@mastercreativedesigner"
+              href="https://www.youtube.com/@mastercreativedesigner?sub_confirmation=1"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) =>
+                onSocialClick?.(
+                  {
+                    platform: 'YouTube',
+                    url: 'https://www.youtube.com/@mastercreativedesigner?sub_confirmation=1',
+                  },
+                  e
+                )
+              }
               aria-label="YouTube — Master Creative Designer"
               title="YouTube Channel"
               className="hidden sm:inline-flex w-9 h-9 rounded-full glass-pill hover:border-[#EF4444] hover:text-[#EF4444] text-[#CBD5E1] items-center justify-center transition-colors"

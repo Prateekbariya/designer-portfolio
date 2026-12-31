@@ -3,12 +3,14 @@ import { motion } from 'framer-motion';
 import { ArrowUp, Mail, Globe } from 'lucide-react';
 import { navItems, siteConfig } from '../../data/siteConfig';
 import { BrandLogo } from '../ui/BrandLogo';
+import type { SocialTarget } from '../ui/SocialGateModal';
 
 interface FooterProps {
   onOpenPrivacy: (tab: 'notice' | 'preferences') => void;
+  onSocialClick: (target: SocialTarget, e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
+export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy, onSocialClick }) => {
   const { socialLinks, emailPlaceholder } = siteConfig.contact;
 
   return (
@@ -30,6 +32,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
                   href={socialLinks.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) =>
+                    onSocialClick({ platform: 'Facebook', url: socialLinks.facebook }, e)
+                  }
                   aria-label="Facebook"
                   className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
                 >
@@ -43,6 +48,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
                   href={socialLinks.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) =>
+                    onSocialClick({ platform: 'Instagram', url: socialLinks.instagram }, e)
+                  }
                   aria-label="Instagram"
                   className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
                 >
@@ -58,6 +66,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
                   href={socialLinks.behance}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) =>
+                    onSocialClick({ platform: 'Behance', url: socialLinks.behance }, e)
+                  }
                   aria-label="Behance"
                   className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#2563EB] hover:border-[#2563EB] text-white flex items-center justify-center transition-colors"
                 >
@@ -65,9 +76,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
                 </a>
               )}
               <a
-                href="https://www.youtube.com/@mastercreativedesigner"
+                href="https://www.youtube.com/@mastercreativedesigner?sub_confirmation=1"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={(e) =>
+                  onSocialClick(
+                    {
+                      platform: 'YouTube',
+                      url: 'https://www.youtube.com/@mastercreativedesigner?sub_confirmation=1',
+                    },
+                    e
+                  )
+                }
                 aria-label="YouTube — Master Creative Designer"
                 className="w-10 h-10 rounded-full border border-white/15 bg-white/5 hover:bg-[#EF4444] hover:border-[#EF4444] text-white flex items-center justify-center transition-colors"
               >

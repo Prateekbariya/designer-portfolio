@@ -28,6 +28,11 @@ import { ScrollStage3D } from './components/ui/ScrollStage3D';
 import { MobileGlassDock } from './components/ui/MobileGlassDock';
 import { CookieBanner } from './components/ui/CookieBanner';
 import { PrivacyModal } from './components/ui/PrivacyModal';
+import {
+  SocialGateModal,
+  isSocialGateCompleted,
+  type SocialTarget,
+} from './components/ui/SocialGateModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { initAnalytics } from './services/analyticsService';
 import { CONSENT_EVENT_NAME, hasAnalyticsConsent } from './services/consentService';
@@ -66,9 +71,16 @@ export const App: React.FC = () => {
     open: boolean;
     tab: 'notice' | 'preferences';
   }>({ open: false, tab: 'notice' });
+  const [socialTarget, setSocialTarget] = useState<SocialTarget | null>(null);
 
   const openPrivacy = (tab: 'notice' | 'preferences' = 'notice') => {
     setPrivacyModal({ open: true, tab });
+  };
+
+  const handleSocialClick = (target: SocialTarget, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isSocialGateCompleted()) return;
+    e.preventDefault();
+    setSocialTarget(target);
   };
 
   const isAdminRoute =
@@ -145,7 +157,10 @@ export const App: React.FC = () => {
         <Preloader />
         <div className="min-h-screen w-full overflow-x-clip bg-[#07090E] text-[#111318] pb-24 lg:pb-0">
           <FuturisticChrome />
-          <Navbar onOpenCommandPalette={() => setPaletteOpen(true)} />
+          <Navbar
+            onOpenCommandPalette={() => setPaletteOpen(true)}
+            onSocialClick={handleSocialClick}
+          />
           <main>
             <HeroSection />
             <MarqueeStrip items={marqueeCapabilities} dark />
@@ -186,7 +201,7 @@ export const App: React.FC = () => {
             </ScrollStage3D>
             <ContactSection onOpenPrivacy={openPrivacy} />
           </main>
-          <Footer onOpenPrivacy={openPrivacy} />
+          <Footer onOpenPrivacy={openPrivacy} onSocialClick={handleSocialClick} />
 
           <MobileGlassDock onOpenCommandPalette={() => setPaletteOpen(true)} />
           <CookieBanner onOpenPrivacy={openPrivacy} />
@@ -195,6 +210,7 @@ export const App: React.FC = () => {
             initialTab={privacyModal.tab}
             onClose={() => setPrivacyModal((prev) => ({ ...prev, open: false }))}
           />
+          <SocialGateModal target={socialTarget} onClose={() => setSocialTarget(null)} />
 
           <ProjectModal
             project={selectedProject}
