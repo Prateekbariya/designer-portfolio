@@ -78,7 +78,8 @@ export const App: React.FC = () => {
   };
 
   const handleSocialClick = (target: SocialTarget, e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (isSocialGateCompleted()) return;
+    // Always open Behance directly so B2B/agency clients can inspect portfolio work immediately
+    if (target.platform === 'Behance' || isSocialGateCompleted()) return;
     e.preventDefault();
     setSocialTarget(target);
   };

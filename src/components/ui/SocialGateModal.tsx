@@ -50,8 +50,8 @@ export const SocialGateModal: React.FC<SocialGateModalProps> = ({ target, onClos
     if (platform === 'ig') setIgClicked(true);
   };
 
-  const handleContinue = () => {
-    if (!target || !unlocked) return;
+  const openTargetAndClose = () => {
+    if (!target) return;
     try {
       window.localStorage.setItem(SOCIAL_GATE_STORAGE_KEY, 'true');
     } catch {
@@ -60,6 +60,11 @@ export const SocialGateModal: React.FC<SocialGateModalProps> = ({ target, onClos
     const finalUrl = target.platform === 'YouTube' ? YOUTUBE_SUBSCRIBE_URL : target.url;
     window.open(finalUrl, '_blank', 'noopener,noreferrer');
     onClose();
+  };
+
+  const handleContinue = () => {
+    if (!unlocked) return;
+    openTargetAndClose();
   };
 
   return (
@@ -194,28 +199,40 @@ export const SocialGateModal: React.FC<SocialGateModalProps> = ({ target, onClos
               </button>
             </div>
 
-            <button
-              type="button"
-              disabled={!unlocked}
-              onClick={handleContinue}
-              className={`w-full py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 transition-all ${
-                unlocked
-                  ? 'bg-[#2563EB] hover:bg-[#3B82F6] text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] cursor-pointer'
-                  : 'bg-white/10 text-[#94A3B8] cursor-not-allowed'
-              }`}
-            >
-              {unlocked ? (
-                <>
-                  <Unlock className="w-4 h-4" />
-                  Continue to {target.platform}
-                </>
-              ) : (
-                <>
-                  <Lock className="w-4 h-4" />
-                  Complete Both Steps to Continue
-                </>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                disabled={!unlocked}
+                onClick={handleContinue}
+                className={`w-full py-3 rounded-full text-sm font-medium inline-flex items-center justify-center gap-2 transition-all ${
+                  unlocked
+                    ? 'bg-[#2563EB] hover:bg-[#3B82F6] text-white shadow-[0_0_24px_rgba(37,99,235,0.45)] cursor-pointer'
+                    : 'bg-white/10 text-[#94A3B8] cursor-not-allowed'
+                }`}
+              >
+                {unlocked ? (
+                  <>
+                    <Unlock className="w-4 h-4" />
+                    Continue to {target.platform}
+                  </>
+                ) : (
+                  <>
+                    <Lock className="w-4 h-4" />
+                    Complete Both Steps to Continue
+                  </>
+                )}
+              </button>
+
+              {!unlocked && (
+                <button
+                  type="button"
+                  onClick={openTargetAndClose}
+                  className="w-full py-1.5 text-xs text-[#94A3B8] hover:text-white transition-colors cursor-pointer"
+                >
+                  Skip &amp; Continue to {target.platform} →
+                </button>
               )}
-            </button>
+            </div>
           </motion.div>
         </motion.div>
       )}
