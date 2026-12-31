@@ -2,41 +2,33 @@ export interface TestimonialItem {
   id: string;
   quote: string;
   clientName: string;
-  roleCompany: string;
-  projectType: string;
+  meta: string;
+  source: string;
   rating: number;
 }
 
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/Cd1acb8pUIrSEAE/review';
+
 /**
- * Editable Client Testimonials
- * Replace each bracketed placeholder with real client feedback when ready.
+ * Verified Google Reviews for Master Creative Designer
+ * Exact client reviews from Google Business Profile.
  */
 export const testimonials: TestimonialItem[] = [
   {
-    id: 't-01',
+    id: 'gr-01',
     quote:
-      '[Add real client feedback here — e.g. how the pharmaceutical packaging design improved shelf clarity and print accuracy.]',
-    clientName: '[Client Name]',
-    roleCompany: '[Role, Pharmaceutical Company]',
-    projectType: 'Pharma Packaging',
+      'A professional team who made the perfect design in the first try itself. They are very reliable, fast and good in communication and responses. All the best.',
+    clientName: 'BHAVNEET SINGH',
+    meta: 'Google Review · 5.0 Rated',
+    source: 'Google',
     rating: 5,
   },
   {
-    id: 't-02',
-    quote:
-      '[Add real client feedback here — e.g. experience working on nutraceutical labels, FMCG pouches, or product branding.]',
-    clientName: '[Client Name]',
-    roleCompany: '[Founder, Nutraceutical / FMCG Brand]',
-    projectType: 'Product Packaging',
-    rating: 5,
-  },
-  {
-    id: 't-03',
-    quote:
-      '[Add real client feedback here — e.g. impact of social media creatives, carousels, or promotional campaigns.]',
-    clientName: '[Client Name]',
-    roleCompany: '[Marketing Head, Cosmetic Brand]',
-    projectType: 'Social Media & Branding',
+    id: 'gr-02',
+    quote: 'Very good service in terms of time as well as communication.',
+    clientName: 'Govind Pahadiya',
+    meta: 'Google Review · 28 Mar 2025',
+    source: 'Google',
     rating: 5,
   },
 ];
