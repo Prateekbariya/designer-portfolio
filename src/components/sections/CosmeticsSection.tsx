@@ -47,6 +47,7 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
 
         <FilterBar
           categories={cosmeticCategories}
+          items={cosmeticProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="cosmetic-filter"

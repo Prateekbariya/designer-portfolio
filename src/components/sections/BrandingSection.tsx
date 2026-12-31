@@ -47,6 +47,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({ onSelectProjec
 
         <FilterBar
           categories={brandingCategories}
+          items={brandingProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="branding-filter"

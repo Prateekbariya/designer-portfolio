@@ -6,6 +6,7 @@ interface FilterBarProps {
   activeCategory: string;
   onSelect: (category: string) => void;
   layoutGroupId: string;
+  items?: readonly { category: string }[];
   dark?: boolean;
 }
 
@@ -14,15 +15,26 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   activeCategory,
   onSelect,
   layoutGroupId,
+  items,
   dark = false,
 }) => {
+  const visibleCategories = items
+    ? categories.filter(
+        (category) => category === 'All' || items.some((item) => item.category === category)
+      )
+    : categories;
+
+  if (visibleCategories.length <= 2) {
+    return null;
+  }
+
   return (
     <div
       role="tablist"
       aria-label="Portfolio category filter"
       className="flex flex-wrap items-center gap-2 pb-2 mb-8"
     >
-      {categories.map((category) => {
+      {visibleCategories.map((category) => {
         const isActive = activeCategory === category;
         return (
           <button

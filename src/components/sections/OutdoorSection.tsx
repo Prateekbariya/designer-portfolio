@@ -47,6 +47,7 @@ export const OutdoorSection: React.FC<OutdoorSectionProps> = ({ onSelectProject 
 
         <FilterBar
           categories={outdoorCategories}
+          items={outdoorProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="outdoor-filter"

@@ -66,6 +66,7 @@ export const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
 
         <FilterBar
           categories={socialMediaCategories}
+          items={socialMediaCreatives}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="social-filter"

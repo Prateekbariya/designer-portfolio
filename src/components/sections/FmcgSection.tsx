@@ -43,6 +43,7 @@ export const FmcgSection: React.FC<FmcgSectionProps> = ({ onSelectProject }) => 
 
         <FilterBar
           categories={fmcgCategories}
+          items={fmcgProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="fmcg-filter"

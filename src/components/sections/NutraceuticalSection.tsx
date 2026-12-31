@@ -52,6 +52,7 @@ export const NutraceuticalSection: React.FC<NutraceuticalSectionProps> = ({
 
         <FilterBar
           categories={nutraceuticalCategories}
+          items={nutraceuticalProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="nutra-filter"

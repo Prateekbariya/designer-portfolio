@@ -45,6 +45,7 @@ export const PharmaceuticalSection: React.FC<PharmaceuticalSectionProps> = ({
 
         <FilterBar
           categories={pharmaceuticalCategories}
+          items={pharmaceuticalProjects}
           activeCategory={activeCategory}
           onSelect={setActiveCategory}
           layoutGroupId="pharma-filter"
