@@ -37,7 +37,7 @@ export const siteConfig: SiteConfig = {
     locationPlaceholder: 'Vadodara, Gujarat',
     socialLinks: {
       facebook: 'https://www.facebook.com/MasterCreativeDesigner',
-      instagram: 'https://www.instagram.com/prateek_baria',
+      instagram: 'https://www.instagram.com/master_creative_designer/',
       behance: 'https://www.behance.net/pratikbaria',
       youtube: 'https://www.youtube.com/@mastercreativedesigner',
       linkedin: '',

@@ -192,7 +192,7 @@ export const SocialGateModal: React.FC<SocialGateModalProps> = ({ target, onClos
                     <span className="block">
                       {igClicked ? 'Instagram Step Done' : '2. Follow on Instagram'}
                     </span>
-                    <span className="block text-[11px] opacity-75">@prateek_baria</span>
+                    <span className="block text-[11px] opacity-75">@master_creative_designer</span>
                   </span>
                 </span>
                 <ExternalLink className="w-4 h-4 opacity-70 shrink-0" />
