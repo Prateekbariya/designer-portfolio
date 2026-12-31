@@ -68,6 +68,10 @@ export const CosmeticsSection: React.FC<CosmeticsSectionProps> = ({ onSelectProj
                   variant={project.mockupVariant}
                   discipline="cosmetics"
                   imageSrc={project.imageSrc}
+                  fit="cover"
+                  objectPositionClass={
+                    project.id === 'cs-real-masks' ? 'object-bottom' : 'object-center'
+                  }
                 />
               </div>
 

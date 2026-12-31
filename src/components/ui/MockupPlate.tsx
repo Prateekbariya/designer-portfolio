@@ -8,6 +8,8 @@ interface MockupPlateProps {
   variant: MockupVariant;
   discipline: Discipline;
   imageSrc?: string;
+  fit?: 'contain' | 'cover';
+  objectPositionClass?: string;
   dark?: boolean;
   compact?: boolean;
   className?: string;
@@ -36,6 +38,8 @@ export const MockupPlate: React.FC<MockupPlateProps> = ({
   variant,
   discipline,
   imageSrc,
+  fit = 'contain',
+  objectPositionClass = 'object-center',
   dark = discipline === 'cosmetics',
   compact = false,
   className = '',
@@ -52,7 +56,9 @@ export const MockupPlate: React.FC<MockupPlateProps> = ({
           alt={title}
           loading="lazy"
           draggable={false}
-          className="w-full h-full object-contain pointer-events-none select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+          className={`w-full h-full ${
+            fit === 'cover' ? 'object-cover' : 'object-contain'
+          } ${objectPositionClass} pointer-events-none select-none transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
         />
         {/* Transparent anti-save/copy shield */}
         <div

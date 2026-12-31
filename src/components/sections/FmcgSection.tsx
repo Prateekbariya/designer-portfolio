@@ -64,6 +64,7 @@ export const FmcgSection: React.FC<FmcgSectionProps> = ({ onSelectProject }) => 
                   variant={project.mockupVariant}
                   discipline="branding"
                   imageSrc={project.imageSrc}
+                  fit={project.id === 'fm-real-sky-pure' ? 'cover' : 'contain'}
                 />
               </div>
 
