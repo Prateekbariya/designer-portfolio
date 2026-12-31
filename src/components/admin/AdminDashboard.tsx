@@ -9,6 +9,7 @@ import {
   Inbox,
   Lock,
   Mail,
+  MessageCircle,
   Monitor,
   RefreshCw,
   Reply,
@@ -40,6 +41,15 @@ function formatDuration(seconds: number): string {
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
   return `${m}m ${s}s`;
+}
+
+function formatWhatsAppUrl(phone: string | null, name: string, projectType: string | null): string | null {
+  if (!phone) return null;
+  let digits = phone.replace(/\D/g, '');
+  if (digits.length < 7) return null;
+  if (digits.length === 10) digits = `91${digits}`;
+  const text = `Hi ${name}, thank you for contacting Master Creative Designer regarding ${projectType || 'your project'}.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }
 
 function formatDateTime(iso: string): string {
@@ -150,6 +160,7 @@ export const AdminDashboard: React.FC = () => {
       return (
         i.name.toLowerCase().includes(q) ||
         i.email.toLowerCase().includes(q) ||
+        (i.phone || '').toLowerCase().includes(q) ||
         (i.company || '').toLowerCase().includes(q) ||
         (i.project_type || '').toLowerCase().includes(q) ||
         i.details.toLowerCase().includes(q)
@@ -727,6 +738,17 @@ export const AdminDashboard: React.FC = () => {
                           >
                             {item.email}
                           </a>
+                          {item.phone && (
+                            <>
+                              <span>·</span>
+                              <a
+                                href={`tel:${item.phone.replace(/\s+/g, '')}`}
+                                className="text-emerald-300 hover:underline font-mono-meta"
+                              >
+                                {item.phone}
+                              </a>
+                            </>
+                          )}
                           <span>·</span>
                           <span className="text-[#CBD5E1]">{item.project_type || 'General'}</span>
                           <span>·</span>
@@ -735,6 +757,17 @@ export const AdminDashboard: React.FC = () => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        {formatWhatsAppUrl(item.phone, item.name, item.project_type) && (
+                          <a
+                            href={formatWhatsAppUrl(item.phone, item.name, item.project_type)!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 text-[11px] text-emerald-200 transition-colors"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            WhatsApp
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleToggleReplied(item)}

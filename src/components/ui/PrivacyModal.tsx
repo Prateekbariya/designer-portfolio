@@ -157,9 +157,9 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({
                     <ul className="space-y-2 list-disc pl-5">
                       <li>
                         <strong className="text-white">Project Inquiry Form (Voluntary):</strong>{' '}
-                        Name, email address, optional company name, project type, and project
-                        details — collected strictly to reply to your inquiry and discuss design
-                        services. Stored in Supabase (AWS Mumbai, <code className="font-mono-meta">ap-south-1</code>)
+                        Name, email address, optional phone/WhatsApp number, optional company name,
+                        project type, and project details — collected strictly to reply to your
+                        inquiry and discuss design services. Stored in Supabase (AWS Mumbai, <code className="font-mono-meta">ap-south-1</code>)
                         and delivered via Web3Forms to{' '}
                         <code className="font-mono-meta">{siteConfig.contact.emailPlaceholder}</code>.
                       </li>

@@ -13,6 +13,7 @@ const supabaseHeaders: Record<string, string> = {
 export interface InquiryPayload {
   name: string;
   email: string;
+  phone: string;
   company: string;
   projectType: string;
   details: string;
@@ -23,6 +24,7 @@ export interface InquiryRecord {
   created_at: string;
   name: string;
   email: string;
+  phone: string | null;
   company: string | null;
   project_type: string | null;
   details: string;
@@ -46,6 +48,7 @@ export async function submitInquiry(payload: InquiryPayload): Promise<InquiryRes
       body: JSON.stringify({
         name: payload.name.trim(),
         email: payload.email.trim(),
+        phone: payload.phone.trim() || null,
         company: payload.company.trim() || null,
         project_type: payload.projectType.trim() || null,
         details: payload.details.trim(),
@@ -71,6 +74,7 @@ export async function submitInquiry(payload: InquiryPayload): Promise<InquiryRes
         from_name: 'Master Creative Designer Website',
         name: payload.name,
         email: payload.email,
+        phone: payload.phone.trim() || '—',
         company: payload.company || '—',
         project_type: payload.projectType,
         message: payload.details,

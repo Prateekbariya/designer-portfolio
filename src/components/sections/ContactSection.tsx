@@ -31,6 +31,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
   const [form, setForm] = useState({
     name: '',
     email: '',
+    phone: '',
     company: '',
     projectType: projectTypes[0],
     details: '',
@@ -53,6 +54,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
       next.email = 'Please enter your email address.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       next.email = 'Please enter a valid email address.';
+    }
+    if (form.phone.trim() && form.phone.replace(/\D/g, '').length < 7) {
+      next.phone = 'Please enter a valid phone or WhatsApp number.';
     }
     if (!form.details.trim() || form.details.trim().length < 10) {
       next.details = 'Please share a brief overview of your project (at least 10 characters).';
@@ -78,6 +82,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
         setForm({
           name: '',
           email: '',
+          phone: '',
           company: '',
           projectType: projectTypes[0],
           details: '',
@@ -263,6 +268,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
+                <label htmlFor="contact-phone" className="block text-xs font-medium text-[#111318] mb-2">
+                  Phone / WhatsApp <span className="text-[#64748B] font-normal">(Optional)</span>
+                </label>
+                <input
+                  id="contact-phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  placeholder="+91 98765 43210"
+                  className={`w-full px-4 py-3 rounded-xl border bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors ${errors.phone ? 'border-red-500' : 'border-[#E2E4E9]'
+                    }`}
+                />
+                {errors.phone && <p className="text-xs text-red-600 mt-1">{errors.phone}</p>}
+              </div>
+
+              <div>
                 <label htmlFor="contact-company" className="block text-xs font-medium text-[#111318] mb-2">
                   Company Name
                 </label>
@@ -275,24 +296,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
                   className="w-full px-4 py-3 rounded-xl border border-[#E2E4E9] bg-[#F7F7F5] text-sm text-[#111318] placeholder:text-[#8B92A2] focus:bg-white transition-colors"
                 />
               </div>
+            </div>
 
-              <div>
-                <label htmlFor="contact-type" className="block text-xs font-medium text-[#111318] mb-2">
-                  Project Type
-                </label>
-                <select
-                  id="contact-type"
-                  value={form.projectType}
-                  onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-                  className="w-full px-4 py-3 rounded-xl border border-[#E2E4E9] bg-[#F7F7F5] text-sm text-[#111318] focus:bg-white transition-colors"
-                >
-                  {projectTypes.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label htmlFor="contact-type" className="block text-xs font-medium text-[#111318] mb-2">
+                Project Type
+              </label>
+              <select
+                id="contact-type"
+                value={form.projectType}
+                onChange={(e) => setForm({ ...form, projectType: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl border border-[#E2E4E9] bg-[#F7F7F5] text-sm text-[#111318] focus:bg-white transition-colors"
+              >
+                {projectTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
