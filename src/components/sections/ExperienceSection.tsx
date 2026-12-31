@@ -58,7 +58,6 @@ export const ExperienceSection: React.FC = () => {
     <section id="experience" className="mesh-dark text-[#F8FAFC] pt-10 pb-14 md:pt-12 md:pb-16">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="08"
           eyebrow="Experience"
           title="10 Years of"
           italicAccent="Experience & Education."

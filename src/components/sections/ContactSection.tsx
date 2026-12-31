@@ -111,7 +111,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenPrivacy })
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="08"
           eyebrow="Contact"
           title="Have a Project in Mind?"
           italicAccent="Let's Create Something Amazing."

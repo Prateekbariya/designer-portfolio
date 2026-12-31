@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 interface SectionHeaderProps {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   italicAccent?: string;
@@ -32,13 +32,17 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     >
       <div className={rightSlot ? 'max-w-2xl' : 'w-full'}>
         <div className="flex items-center gap-3 mb-2">
-          <span className="font-mono-meta text-xs text-[#38BDF8] tracking-[0.14em]">
-            {index}
-          </span>
-          <span
-            className={`w-8 h-px ${dark ? 'bg-white/25' : 'bg-[#CBD0DA]'}`}
-            aria-hidden="true"
-          />
+          {index && (
+            <>
+              <span className="font-mono-meta text-xs text-[#38BDF8] tracking-[0.14em]">
+                {index}
+              </span>
+              <span
+                className={`w-8 h-px ${dark ? 'bg-white/25' : 'bg-[#CBD0DA]'}`}
+                aria-hidden="true"
+              />
+            </>
+          )}
           <span
             className={`font-mono-meta text-xs uppercase tracking-[0.16em] ${
               dark ? 'text-[#CBD5E1]' : 'text-[#525866]'

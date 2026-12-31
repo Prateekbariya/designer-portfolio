@@ -33,7 +33,6 @@ export const TestimonialsSection: React.FC = () => {
     >
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
         <SectionHeader
-          index="09"
           eyebrow="Client Testimonials"
           title="What clients"
           italicAccent="say."
