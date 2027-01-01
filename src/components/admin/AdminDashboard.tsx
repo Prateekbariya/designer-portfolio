@@ -32,10 +32,13 @@ import {
   type InquiryStatus,
 } from '../../services/contactService';
 import {
+  checkSessionValidity,
+  getLockoutRemainingMs,
   getStoredAuthSession,
   sendPasswordReset,
   signInWithPassword,
   signOut,
+  touchSessionActivity,
 } from '../../services/authService';
 import { BrandLogo } from '../ui/BrandLogo';
 
@@ -82,6 +85,8 @@ export const AdminDashboard: React.FC = () => {
   });
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
+  const [rememberMe, setRememberMe] = useState(false);
+  const [lockoutMs, setLockoutMs] = useState<number>(() => getLockoutRemainingMs());
   const [authLoading, setAuthLoading] = useState(false);
   const [pinError, setPinError] = useState('');
   const [resetNotice, setResetNotice] = useState('');
@@ -181,29 +186,99 @@ export const AdminDashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    if (unlocked) {
-      loadData();
-    }
+    if (!unlocked) return;
+    loadData();
   }, [unlocked, loadData]);
+
+  // Live lockout countdown timer (15 minutes after 5 failed attempts)
+  useEffect(() => {
+    if (unlocked || lockoutMs <= 0) return;
+    const timer = window.setInterval(() => {
+      const remaining = getLockoutRemainingMs();
+      setLockoutMs(remaining);
+      if (remaining === 0) {
+        setPinError('');
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [unlocked, lockoutMs]);
+
+  // Inactivity auto-logout (30 min) & maximum session lifetime (12h / 7d Remember Me)
+  useEffect(() => {
+    if (!unlocked) return;
+
+    const handleActivity = () => {
+      touchSessionActivity();
+    };
+
+    const enforcePolicy = async () => {
+      const check = checkSessionValidity();
+      if (!check.valid) {
+        await signOut();
+        setUnlocked(false);
+        setAdminEmail('');
+        setPasswordInput('');
+        setSessions([]);
+        setEvents([]);
+        setInquiries([]);
+        if (check.reason === 'inactive') {
+          setPinError('Session expired due to 30 minutes of inactivity. Please sign in again.');
+        } else if (check.reason === 'expired_lifetime') {
+          setPinError('Maximum session lifetime reached. Please sign in again.');
+        }
+      }
+    };
+
+    const activityEvents: (keyof WindowEventMap)[] = [
+      'mousemove',
+      'mousedown',
+      'keydown',
+      'scroll',
+      'touchstart',
+    ];
+    activityEvents.forEach((evt) => window.addEventListener(evt, handleActivity, { passive: true }));
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void enforcePolicy();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    const interval = window.setInterval(() => {
+      void enforcePolicy();
+    }, 15_000);
+
+    return () => {
+      activityEvents.forEach((evt) => window.removeEventListener(evt, handleActivity));
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.clearInterval(interval);
+    };
+  }, [unlocked]);
 
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     setPinError('');
     setResetNotice('');
+    const currentLock = getLockoutRemainingMs();
+    if (currentLock > 0) {
+      setLockoutMs(currentLock);
+      return;
+    }
     if (!emailInput.trim() || !passwordInput) {
       setPinError('Please enter your email address and password.');
       return;
     }
     setAuthLoading(true);
-    const res = await signInWithPassword(emailInput, passwordInput);
+    const res = await signInWithPassword(emailInput, passwordInput, rememberMe);
     setAuthLoading(false);
     if (res.ok && res.session) {
       setUnlocked(true);
+      setLockoutMs(0);
       setAdminEmail(res.session.user.email || emailInput.trim());
       setPasswordInput('');
       // Permanently exclude this owner browser/device from visitor footfall count
       window.localStorage.setItem('mcd_ignore_analytics', 'true');
     } else {
+      setLockoutMs(getLockoutRemainingMs());
       setPinError(res.error || 'Incorrect email or password. Please try again.');
     }
   };
@@ -307,19 +382,47 @@ export const AdminDashboard: React.FC = () => {
               onChange={(e) => setPasswordInput(e.target.value)}
               placeholder="Password"
               autoComplete="current-password"
-              className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
+              disabled={lockoutMs > 0}
+              className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm disabled:opacity-50"
             />
-            {pinError && <p className="text-xs text-rose-400 leading-relaxed">{pinError}</p>}
+            <label className="flex items-center gap-2 text-xs text-[#94A3B8] cursor-pointer select-none pt-0.5">
+              <input
+                type="checkbox"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+                disabled={lockoutMs > 0}
+                className="w-3.5 h-3.5 rounded border-white/20 accent-[#2563EB] cursor-pointer"
+              />
+              <span>Remember me on this device (7 days)</span>
+            </label>
+            {lockoutMs > 0 && (
+              <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/35 text-xs text-rose-200 font-mono-meta">
+                Account locked. Try again in{' '}
+                {String(Math.floor(lockoutMs / 60000)).padStart(2, '0')}:
+                {String(Math.floor((lockoutMs % 60000) / 1000)).padStart(2, '0')}
+              </div>
+            )}
+            {pinError && lockoutMs === 0 && (
+              <p className="text-xs text-rose-400 leading-relaxed">{pinError}</p>
+            )}
             {resetNotice && <p className="text-xs text-emerald-300 leading-relaxed">{resetNotice}</p>}
           </div>
 
           <button
             type="submit"
-            disabled={authLoading}
-            className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer"
+            disabled={authLoading || lockoutMs > 0}
+            className="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white text-sm font-semibold transition-colors cursor-pointer disabled:cursor-not-allowed"
           >
-            {authLoading ? 'Signing in...' : 'Login to Dashboard'}
+            {lockoutMs > 0
+              ? 'Temporarily Locked'
+              : authLoading
+                ? 'Signing in...'
+                : 'Login to Dashboard'}
           </button>
+
+          <p className="text-[10.5px] text-center text-[#64748B] leading-relaxed">
+            Auto logout after 30m idle · Max 12h session (7d w/ Remember Me) · 5 attempts lockout
+          </p>
 
           <div className="flex items-center justify-between text-xs text-[#94A3B8]">
             <button
