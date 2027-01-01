@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 68" fill="none">
-  <polygon points="32,4 58,15 32,26 6,15" fill="#329AD6"/>
-  <polygon points="6,17.5 30.5,28 30.5,63 6,52.5" fill="#2E96D3"/>
-  <polygon points="33.5,28 58,17.5 58,52.5 33.5,63" fill="#3BA4DF"/>
-  <text x="18.2" y="48" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Arial, sans-serif">C</text>
-  <text x="45.8" y="48" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="800" font-family="Arial, sans-serif">D</text>
-</svg>
