@@ -6,6 +6,7 @@ import {
   Clock,
   Clock3,
   Eye,
+  EyeOff,
   Inbox,
   Lock,
   Mail,
@@ -85,6 +86,7 @@ export const AdminDashboard: React.FC = () => {
   });
   const [emailInput, setEmailInput] = useState('');
   const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [lockoutMs, setLockoutMs] = useState<number>(() => getLockoutRemainingMs());
   const [authLoading, setAuthLoading] = useState(false);
@@ -376,15 +378,26 @@ export const AdminDashboard: React.FC = () => {
               autoComplete="email"
               className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm"
             />
-            <input
-              type="password"
-              value={passwordInput}
-              onChange={(e) => setPasswordInput(e.target.value)}
-              placeholder="Password"
-              autoComplete="current-password"
-              disabled={lockoutMs > 0}
-              className="w-full px-4 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm disabled:opacity-50"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={passwordInput}
+                onChange={(e) => setPasswordInput(e.target.value)}
+                placeholder="Password"
+                autoComplete="current-password"
+                disabled={lockoutMs > 0}
+                className="w-full pl-4 pr-11 py-3 rounded-xl bg-[#07090E] border border-white/15 text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#38BDF8] text-sm disabled:opacity-50"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                disabled={lockoutMs > 0}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-white transition-colors p-1 cursor-pointer disabled:opacity-50"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
             <label className="flex items-center gap-2 text-xs text-[#94A3B8] cursor-pointer select-none pt-0.5">
               <input
                 type="checkbox"
