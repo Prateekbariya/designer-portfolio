@@ -127,14 +127,23 @@ function readRawSession(): AuthSession | null {
       window.localStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<AuthSession>;
-    if (!parsed.access_token || !parsed.refresh_token || !parsed.user?.id) return null;
-    const now = Date.now();
+    if (
+      !parsed.access_token ||
+      !parsed.refresh_token ||
+      !parsed.user?.id ||
+      typeof parsed.session_started_at !== 'number' ||
+      typeof parsed.last_activity_at !== 'number'
+    ) {
+      // Clear legacy sessions created before inactivity/lifetime tracking was enabled
+      saveSession(null);
+      return null;
+    }
     return {
       access_token: parsed.access_token,
       refresh_token: parsed.refresh_token,
       expires_at: parsed.expires_at ?? 0,
-      session_started_at: parsed.session_started_at ?? now,
-      last_activity_at: parsed.last_activity_at ?? now,
+      session_started_at: parsed.session_started_at,
+      last_activity_at: parsed.last_activity_at,
       remember_me: Boolean(parsed.remember_me),
       user: parsed.user,
     };
